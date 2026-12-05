@@ -4,7 +4,8 @@
 - 生成: 機械的抽出（extract.py）＋ FlashNext（EVO-X3, qwen3.8-flash-next-iq3_s）による意味整理。生成物は実ファイルでサンプル検証済み（検証結果は EVALUATION.md）
 - 凡例: [事実]＝資料に直接記載・機械的に確認可能、[推測]＝名前・構造からの解釈
 - 注意: 本マップは読み取り専用の整理であり、設計判断・変更提案は含まない
-- 履歴: 第1〜3部は 2026-12-01 の PoC で生成（対象 commit は上記）。第4部（Issue/PR対応）を 2026-12-02 に追加
+- 履歴: 第1〜3部は 2026-12-01 の PoC で生成（対象 commit は上記）。第4部（Issue/PR対応）を 2026-12-02 に追加。2026-12-04 に敵対レビュー AR-111（PR #189 コメント 7320494484）への修正を反映（第4部 PR 表の機械実績化と推測の別欄隔離、#65/#188 行への所在コードと未決指摘 ID の記載、第3部観点1の訂正、第1部の依存展開と型の所在訂正）
+- 根拠ファイルについての注記: 本文で根拠として引用される `slice_src.md`、`slice_condition_excerpt.md`、`slice_docs_refs.md`、`slice_filelist.md`、`prs_files.md`、`prs_merged.md`、`issues_open.md`、`extract.py`、`EVALUATION.md` は生成作業フォルダの資料であり、本リポジトリには含まれない。[事実] の検証は、本文に挙げた実ファイルパス（リポジトリ内）と、第4部の「PR→変更ファイル実績（機械取得）」表および GitHub API の変更ファイル実績で行うこと
 
 
 # 第1部 モジュール役割マップ（FlashNext T1）
@@ -20,13 +21,13 @@
 
 **主要な型:**
 1. `BatchEvaluationRunner` (class) - 複数シナリオのバッチ評価実行エンジン [事実] `src/FootprintSim.Core/Evaluation/BatchEvaluation.cs`
-2. `PerRunEvaluator` (class) - 単一ランの評価指標計算（真値との比較） [事実] `src/FootprintSim.Core/Evaluation/GroundTruthEvaluation.cs`
+2. `PerRunEvaluator` (class) - 単一ランの評価指標計算（真値との比較）。所在は名前空間 `FootprintSim.Evaluation.Truth`（`GroundTruthEvaluation.cs:5`）であり、`FootprintSim.Evaluation` の型ではない [事実] `src/FootprintSim.Core/Evaluation/GroundTruthEvaluation.cs`
 3. `CausalTracingEvaluationBuilder` (class) - Causal Tracing戦略の結果評価とレポート生成 [事実] `src/FootprintSim.Core/Evaluation/CausalTracingEvaluation.cs`
 4. `PastStateReconstructionEvaluationBuilder` (class) - 過去状態再構成の評価とスコアリング [事実] `src/FootprintSim.Core/Evaluation/PastStateReconstructionEvaluation.cs`
 5. `SearchStrategyRegistry` (class) - 検索戦略の登録と解決 [事実] `src/FootprintSim.Core/Evaluation/SearchStrategies.cs`
 
 **他モジュールへの依存:**
-- `FootprintSim.Evaluation.Truth`, `FootprintSim.Events`, `FootprintSim.Evidence`, `FootprintSim.Hazards`, `FootprintSim.Inference*`, `FootprintSim.Interactions*`, `FootprintSim.Model`, `FootprintSim.Scenarios`, `FootprintSim.Serialization`, `FootprintSim.Simulation`, `FootprintSim.Telemetry` [事実] `slice_src.md` "Namespace dependency edges"
+- `FootprintSim.Evaluation.Truth`, `FootprintSim.Events`, `FootprintSim.Evidence`, `FootprintSim.Hazards`, `FootprintSim.Inference`, `FootprintSim.Inference.Derivation`, `FootprintSim.Inference.PastStates`, `FootprintSim.Inference.SearchProjection`, `FootprintSim.Interactions`, `FootprintSim.Interactions.CandidateWarps`, `FootprintSim.Interactions.Tracing`, `FootprintSim.Model`, `FootprintSim.Scenarios`, `FootprintSim.Serialization`, `FootprintSim.Simulation`, `FootprintSim.Telemetry` [事実] `slice_src.md` "Namespace dependency edges"
 
 **根拠:**
 - ファイルパス: `src/FootprintSim.Core/Evaluation/...` [事実]
@@ -42,7 +43,7 @@
 **主要な型:**
 1. `GroundTruthEvaluationContext` (record) - 評価時にのみ利用可能な正解データセット [事実] `src/FootprintSim.Core/Evaluation/GroundTruthEvaluation.cs`
 2. `PastStateTruthEvaluation` (record) - 過去状態再構成の正解評価結果 [事実] `src/FootprintSim.Core/Evaluation/Truth/PastStateTruthEvaluation.cs`
-3. `GuidanceMetrics` (record) - 検索ガイダンスに関する評価指標 [事実] `src/FootprintSim.Core/Evaluation/GroundTruthEvaluation.cs`
+3. `GuidanceMetrics` - 検索ガイダンスに関する評価指標。ただし `PerRunEvaluator` 内の `private sealed record`（`GroundTruthEvaluation.cs:451`）であり、「主要な型」ではない（内部の指標型） [事実] `src/FootprintSim.Core/Evaluation/GroundTruthEvaluation.cs`
 
 **他モジュールへの依存:**
 - `FootprintSim.Evidence`, `FootprintSim.Interactions.CandidateWarps`, `FootprintSim.Scenarios` [事実] `slice_src.md` "Namespace dependency edges"
@@ -117,7 +118,7 @@
 3. `SearchStrategyResult` (record) - 検索戦略の実行結果（候補領域等） [事実] `src/FootprintSim.Core/Evaluation/SearchStrategyContracts.cs` ※Evaluation名前空間だがInferenceの出力契約として参照されるため、推論境界の一部と解釈。ただし定義場所はEvaluation。
 
 **他モジュールへの依存:**
-- `FootprintSim.Evidence`, `FootprintSim.Hazards`, `FootprintSim.Interactions*`, `FootprintSim.Model` [事実] `slice_src.md` "Namespace dependency edges"
+- `FootprintSim.Evidence`, `FootprintSim.Hazards`, `FootprintSim.Interactions`, `FootprintSim.Interactions.CandidateWarps`, `FootprintSim.Model` [事実] `slice_src.md` "Namespace dependency edges"（`Interactions*` は機械抽出の名前空間依存辺で展開。`Interactions.Truth` は含まない）
 
 **根拠:**
 - アーキテクチャ: "`IRescueInference.Infer` が受け取れるのは `RescueContext` と `ObservationSet` だけです。" と記載 [事実]
@@ -135,7 +136,7 @@
 3. `EncounterParticipantLocationConstraintDeriver` (class) - 遭遇参加者の位置制約導出器 [事実] `src/FootprintSim.Core/Inference/Derivation/EncounterParticipantLocationConstraintDeriver.cs`
 
 **他モジュールへの依存:**
-- `FootprintSim.Evidence`, `FootprintSim.Inference.PastStates`, `FootprintSim.Interactions*` [事実] `slice_src.md` "Namespace dependency edges"
+- `FootprintSim.Evidence`, `FootprintSim.Inference.PastStates`, `FootprintSim.Interactions`, `FootprintSim.Interactions.CandidateWarps` [事実] `slice_src.md` "Namespace dependency edges"（`Interactions*` は機械抽出の名前空間依存辺で展開。`Interactions.Truth` は含まない）
 
 **根拠:**
 - ファイルパス: `src/FootprintSim.Core/Inference/Derivation/...` [事実]
@@ -153,7 +154,7 @@
 3. `TemporalSlice` (record) - 時間スライス単位の状態情報 [事実] `src/FootprintSim.Core/Inference/PastStates/PastStateReconstructor.cs`
 
 **他モジュールへの依存:**
-- `FootprintSim.Evidence`, `FootprintSim.Hazards`, `FootprintSim.Interactions*` [事実] `slice_src.md` "Namespace dependency edges"
+- `FootprintSim.Evidence`, `FootprintSim.Hazards`, `FootprintSim.Interactions`, `FootprintSim.Interactions.CandidateWarps`, `FootprintSim.Interactions.Tracing` [事実] `slice_src.md` "Namespace dependency edges"（`Interactions*` は機械抽出の名前空間依存辺で展開。`Interactions.Truth` は含まない）
 
 **根拠:**
 - ファイルパス: `src/FootprintSim.Core/Inference/PastStates/...` [事実]
@@ -278,7 +279,7 @@
 3. `PastStateReconstructionDefinition` (class) - 過去状態再構成の評価条件定義 [事実] `src/FootprintSim.Core/Scenarios/ScenarioDefinition.cs`
 
 **他モジュールへの依存:**
-- `FootprintSim.Events`, `FootprintSim.Evidence`, `FootprintSim.Hazards`, `FootprintSim.Interactions*`, `FootprintSim.Model`, `FootprintSim.Serialization` [事実] `slice_src.md` "Namespace dependency edges"
+- `FootprintSim.Events`, `FootprintSim.Evidence`, `FootprintSim.Hazards`, `FootprintSim.Interactions`, `FootprintSim.Interactions.CandidateWarps`, `FootprintSim.Interactions.Tracing`, `FootprintSim.Model`, `FootprintSim.Serialization` [事実] `slice_src.md` "Namespace dependency edges"（`Interactions*` は機械抽出の名前空間依存辺で展開。`Interactions.Truth` は含まない）
 
 **根拠:**
 - ファイルパス: `src/FootprintSim.Core/Scenarios/...` [事実]
@@ -312,7 +313,7 @@ JSON等のデフォルト設定を提供し、データ出力の一貫性を保�
 3. `SimulationRun` (record) - シミュレーション実行結果の集約 [事実] `src/FootprintSim.Core/Simulation/SimulationRun.cs`
 
 **他モジュールへの依存:**
-- `FootprintSim.Events`, `FootprintSim.Evidence`, `FootprintSim.Hazards`, `FootprintSim.Interactions*`, `FootprintSim.Model`, `FootprintSim.Scenarios` [事実] `slice_src.md` "Namespace dependency edges"
+- `FootprintSim.Events`, `FootprintSim.Evidence`, `FootprintSim.Hazards`, `FootprintSim.Interactions`, `FootprintSim.Interactions.Tracing`, `FootprintSim.Interactions.Truth`, `FootprintSim.Model`, `FootprintSim.Scenarios` [事実] `slice_src.md` "Namespace dependency edges"（`Interactions*` は機械抽出の名前空間依存辺で展開）
 
 **根拠:**
 - アーキテクチャ: "`SimulationEngine` は整数tickとscenario内の入力順を用いてイベントを安定整列します。" と記載 [事実]
@@ -330,7 +331,7 @@ JSON等のデフォルト設定を提供し、データ出力の一貫性を保�
 3. `WorldEventTelemetryRecord` (record) - 世界イベントのテレメトリ記録 [事実] `src/FootprintSim.Core/Telemetry/TelemetryContracts.cs`
 
 **他モジュールへの依存:**
-- `FootprintSim.Evaluation`, `FootprintSim.Events`, `FootprintSim.Evidence`, `FootprintSim.Inference.PastStates`, `FootprintSim.Interactions*`, `FootprintSim.Scenarios`, `FootprintSim.Serialization`, `FootprintSim.Simulation` [事実] `slice_src.md` "Namespace dependency edges"
+- `FootprintSim.Evaluation`, `FootprintSim.Events`, `FootprintSim.Evidence`, `FootprintSim.Inference.PastStates`, `FootprintSim.Interactions`, `FootprintSim.Interactions.CandidateWarps`, `FootprintSim.Interactions.Tracing`, `FootprintSim.Interactions.Truth`, `FootprintSim.Scenarios`, `FootprintSim.Serialization`, `FootprintSim.Simulation` [事実] `slice_src.md` "Namespace dependency edges"（`Interactions*` は機械抽出の名前空間依存辺で展開）
 
 **根拠:**
 - アーキテクチャ: "`NeutralTelemetryCollector`はbatch実行で既に生成された情報を... 3 streamへ投影します。" と記載 [事実]
@@ -434,8 +435,8 @@ JSON等のデフォルト設定を提供し、データ出力の一貫性を保�
 
 ### 観点1: AGENTS.md の作業ルールと README.md / architecture.md の記述の食い違い
 
-**候補なし**
-*   **理由**: `AGENTS.md` のルール（真値隔離、決定性、SplitMix64、CrossThreadConstraintの扱いなど）は、`architecture.md` の実装詳細や `README.md` の研究方針と整合しています。特に「Encounter constraintのanchor使用」に関する `AGENTS.md` の複雑な記述も、`architecture.md` のM1-C2/M1-Dセクションで述べられている制約適用プロセス（historical tickへの適用、forward propagation）と矛盾なく解釈可能です。
+**候補あり（観点3参照）**
+*   **理由**: `AGENTS.md` のルールのうち真値隔離・決定性・SplitMix64 などは `architecture.md`／`README.md` と整合していますが、「Encounter constraint の anchor 使用」については、`architecture.md`／`README.md` に関係アンカー（受領遭遇制約で候補生成を開始する／包絡を開く）の記述がなく、ヒットするのは `architecture.md:82` の「最終確認位置を anchor にした通常歩行半径」だけです。したがって anchor 使用については「整合・候補なし」とは言えず、観点3の「Encounter Constraint の用途」と総括1の「陳腐化の疑い」に合わせ、候補ありとします。
 
 ---
 
@@ -475,7 +476,7 @@ JSON等のデフォルト設定を提供し、データ出力の一貫性を保�
 
 - 対象: OPEN Issue 26件（2026-12-02 GitHub API取得）、マージ済みPR 20件（#168–#187）
 - 生成: FlashNext（T4/T4b）。対応表の行は FlashNext の整理。ただし PR の変更ファイルは機械取得（下記「PR→変更ファイル実績」）が正本であり、FlashNext の推測と異なる場合は実績を優先する。
-- 検証で判明した誤り（訂正済み）: PR #186 の対応は SearchStrategies.cs / WeftSearchStrategies.cs / SimulationEngine.cs / M1C3Tests.cs / M1T0Tests.cs / AGENTS.md（実績）。PR #183 の対応は Inference/PastStates/PastStateReconstructor.cs / M1ETests.cs / docs/m1d-causal-tracing.md（実績）。T4 原稿の該当行の推測は誤りだったため、本節末尾の実績表を正とする。PR #187 は T4 の推測（WeftSearchStrategies.cs / Ar101Tests.cs）が実績と一致。
+- 検証で判明した誤り（訂正済み）: PR #186 の対応は SearchStrategies.cs / WeftSearchStrategies.cs / SimulationEngine.cs / M1C3Tests.cs / M1T0Tests.cs / AGENTS.md（実績）。PR #183 の対応は Inference/PastStates/PastStateReconstructor.cs / M1ETests.cs / docs/m1d-causal-tracing.md（実績）。T4 原稿の該当行の推測は誤りだったため、本節末尾の実績表を正とする。PR #187 の実績は WeftSearchStrategies.cs / Ar101Tests.cs のみであり、T4 行にあった CrossThreadConstraint.cs / M1C3Tests.cs は実績に含まれない（旧版の「推測が実績と一致」という記述は誤りのため訂正）。
 
 ## PR→変更ファイル実績（機械取得・事実）
 
@@ -532,43 +533,43 @@ JSON等のデフォルト設定を提供し、データ出力の一貫性を保�
 | **#61** AutoDev R3: 初回実装とPR修復の予約を日8枠で一元管理する | `docs/autodev-hourly.md`<br>`docs/autodev-daily.md` | *(C#実装なし)*<br>`tools/local_autodev_status.py` (推測) | なし | Issue #61はAutoDev R3であり、時間管理・予約に関するもの。`docs/autodev-hourly.md`等の運用文書と関連するが、Issue番号の直接参照はない（R1-R5のグループとして推測）。 | [推測] (キーワード一致) |
 | **#62** AutoDev R4: 修復候補を既存PRへ一度だけ安全に反映する | `docs/autodev-pr-repair.md` | *(C#実装なし)*<br>`tools/pr_repair_publish.py` (推測) | なし | Issue #62が`slice_docs_refs.md`で`docs/autodev-pr-repair.md`のissuesリストに含まれる。PR修復パブリッシュはPythonスクリプト関連と推測される。 | [事実] (Issue参照)<br>[推測] (実装言語) |
 | **#63** AutoDev R5: 独立レビューから限定修復への引継ぎと導入を検証する | `docs/autodev-pr-repair.md`<br>`docs/autodev-hourly.md` | *(C#実装なし)*<br>`tools/pr_repair_handoff.py` (推測) | なし | Issue #63が`slice_docs_refs.md`で`docs/autodev-pr-repair.md`のissuesリストに含まれる。ハンドオフはPythonスクリプト関連と推測される。 | [事実] (Issue参照)<br>[推測] (実装言語) |
-| **#65** [研究継続] Footprint本体研究：F22限定成果と安全修正の進行管理 | `AGENTS.md`<br>`README.en.md`<br>`README.md`<br>`docs/weft-mathematical-foundations.md` | *(対応不明)* | なし | Issue #65が複数の文書（AGENTS, READMEs, Weft Math）のissuesリストに含まれる。研究進行管理であり、特定のコードファイルに対応しない可能性が高い。 | [事実] (Issue参照) |
+| **#65** [研究継続] Footprint本体研究：F22限定成果と安全修正の進行管理 | `AGENTS.md`<br>`README.en.md`<br>`README.md`<br>`docs/weft-mathematical-foundations.md` | `src/FootprintSim.Core/Evaluation/SearchStrategies.cs`（関係アンカー／HazardAware 分岐、main `dda4875` の85–157行）<br>`src/FootprintSim.Core/Evaluation/WeftSearchStrategies.cs`（B2 経路） | `tests/FootprintSim.Core.Tests/Ar101Tests.cs`<br>`tests/FootprintSim.Core.Tests/M1C3Tests.cs` | Issue #65が複数の文書のissuesリストに含まれる。進行管理の面もあるが、未決の安全指摘 **AR-102**（関係アンカーが発火すると normal-movement フォールバックを置き換え、`access-road` が outer から落ちる。#65 コメント 7206284506）の所在コードは左記のとおりであり、「特定のコードファイルに対応しない」分類は誤りのため訂正する（AR-111(a)）。 | [事実] (Issue参照／所在コード) |
 | **#71** R5a: GitHub読み取り証拠の照合を実機なしで実装・検証する | `docs/autodev-pr-repair.md`<br>`docs/autodev-hourly.md` | *(C#実装なし)*<br>`scripts/test_pr_repair_remote_audit.py` (推測) | なし | Issue #71が`slice_docs_refs.md`で`docs/autodev-pr-repair.md`と`docs/autodev-hourly.md`のissuesリストに含まれる。リモート監査はPythonスクリプト関連と推測される。 | [事実] (Issue参照)<br>[推測] (実装言語) |
 | **#78** 本体：救助者の明示受領timelineをCLI実行と決定的な結果出力へ接続 | `docs/condition-lens-integration.md`<br>`docs/rescuer-receipt-boundary.md` | `src/FootprintSim.Core/Evaluation/RescuerReceiptTimeline.cs`<br>`src/FootprintSim.Cli/CliApplication.cs` | `tests/FootprintSim.Core.Tests/RescuerReceiptTimelineTests.cs` | Issue #78が両文書のissuesリストに含まれる。救助者受領タイムラインは`RescuerReceiptTimeline`実装とテストに直接対応する。CLI実行は`CliApplication`に関連する可能性が高い。 | [事実] (Issue参照/ファイル名一致) |
 | **#88** Infra: K8の運用確認を自動実行し、GitHubへ結果を返す | `docs/autodev-hourly.md` | *(C#実装なし)*<br>`tools/install_local_autodev_hourly.ps1` (推測) | なし | Issue #88が`slice_docs_refs.md`で`docs/autodev-hourly.md`のissuesリストに含まれる。インフラ運用はスクリプト関連であり、C#実装との対応は見当たらない。 | [事実] (Issue参照) |
 | **#160** 優先実装：24因（24縁）の探索レンズを既存の受領・質問生成へ組み込む | `docs/condition-lens-integration.md` | `src/FootprintSim.Core/Evaluation/ConditionLensAnalysis.cs`<br>`src/FootprintSim.Cli/CliApplication.cs` (推測) | `tests/FootprintSim.Core.Tests/ConditionLensTests.cs` | Issue #160が`docs/condition-lens-integration.md`のissuesリストに含まれる。24因レンズは`ConditionLensAnalysis`実装とテストに直接対応する。 | [事実] (Issue参照/ファイル名一致) |
-| **#188** 段階A A2判定：測定結果（主指標33.8%）と閾値ゼロへの照合【敵対レビュー依頼】 | 対応不明 | *(対応不明)* | なし | Issue #188は「段階A A2判定」であり、特定のドキュメントやコードファイル名との直接的な参照が資料中に存在しない。研究評価結果のレビュー依頼と推測されるが、コードマッピング不可。 | [事実] (なし) |
+| **#188** 段階A A2判定：測定結果（主指標33.8%）と閾値ゼロへの照合【敵対レビュー依頼】 | 対応不明 | `src/FootprintSim.Core/Evaluation/SearchStrategies.cs`（HazardAware フォールバック。修正ループ1が隔離コピーで変更） | `tests/FootprintSim.Core.Tests/Ar101Tests.cs`（修正ループ1が隔離コピーで変更） | Issue #188は「段階A A2判定」のレビュー依頼だが、判定の過程で修正ループ1が HazardAware のフォールバック outer と `Ar101Tests.cs` を変更している（#188 コメント 7311159931／7306872946）。「コード変更を伴わない」分類は誤りのため訂正する（AR-111(a)）。 | [事実] (変更記録) |
 
 ## (2) マージ済みPR 20件の対応関係
 
-| PR番号・題名 | 関連する仕様文書（最大2） | 関連する実装ファイル（最大3） | 関連するテスト（最大2） | 根拠 | [事実]/[推測] |
+| PR番号・題名 | 関連する仕様文書（変更ファイル実績） | 関連する実装ファイル（変更ファイル実績） | 関連するテスト（変更ファイル実績） | 根拠 | [事実]/[推測]（[推測] は別欄に隔離） |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **PR #187** AR-101対応: own-evidenceのフォールバック経由の横糸漏れを修正 | *(AR-101対応のため特定ドキュメント参照なし)* | `src/FootprintSim.Core/Evaluation/WeftSearchStrategies.cs` (推測)<br>`src/FootprintSim.Core/Interactions/CrossThreadConstraint.cs` (推測) | `tests/FootprintSim.Core.Tests/Ar101Tests.cs`<br>`tests/FootprintSim.Core.Tests/M1C3Tests.cs` | PRタイトルに「AR-101」が含まれる。テストファイル名`Ar101Tests`が直接対応する。横糸（Weft）に関する修正であるため、WeftSearchStrategiesなどに関連すると推測される。 | [事実] (PRタイトル/テスト名一致)<br>[推測] (実装ファイル) |
-| **PR #186** Adopt relational anchor (B1+B2+H2) into mainline per owner decision O2 | *(特定ドキュメント参照なし)* | `src/FootprintSim.Core/Evaluation/CausalTracingStrategies.cs` (推測)<br>`src/FootprintSim.Core/Inference/RescueInference.cs` (推測) | `tests/FootprintSim.Core.Tests/M1DTests.cs`<br>`tests/FootprintSim.Core.Tests/SearchDomainTests.cs` | 「relational anchor」は因果追跡（Causal Tracing）や検索戦略に関連する可能性が高い。Owner decision O2は設計決定であり、ドキュメントID「B1+B2+H2」が資料中に明示されていないため推測となる。 | [推測] (キーワード一致) |
-| **PR #185** docs: README に候補エリア可視化（模式図）を追加 | `README.md`<br>`README.en.md` | *(ドキュメント変更のみ)* | なし | PRタイトルに「docs」「README」が含まれる。`slice_docs_refs.md`でREADMEがIssue #65と関連付けられているが、このPR自体はドキュメント追加でありコード変更を伴わない可能性が高い。 | [事実] (PRタイトル) |
-| **PR #184** docs: reconcile Footprint v1 reproduction and completion conditions (C5) | `docs/m0-validation-report.md`<br>`README.md` | *(ドキュメント変更のみ)* | なし | PRタイトルに「reconcile」「completion conditions」が含まれる。M0検証レポートやREADMEの更新と推測されるが、具体的なIssue参照はない。 | [推測] (キーワード一致) |
-| **PR #183** Guard interval Confirmed outer against disagreeing off-query points (AR-86) | `docs/condition-lens-integration.md`<br>`docs/m1f2-location-resolution.md` | `src/FootprintSim.Core/Evaluation/LocationResolutionEvaluation.cs` (推測)<br>`src/FootprintSim.Core/Evaluation/CommonWorldPlateauDomainAudit.cs` (推測) | `tests/FootprintSim.Core.Tests/M1F2Tests.cs`<br>`tests/FootprintSim.Core.Tests/M1F17Tests.cs` | PRタイトルに「AR-86」が含まれる。`slice_docs_refs.md`で`docs/condition-lens-integration.md`のARリストに86が含まれる。Interval Guardは位置解決やプラットフォーム監査に関連する可能性が高い。 | [事実] (PRタイトル/AR参照)<br>[推測] (実装ファイル) |
-| **PR #182** Rev19: audit question resolution separately from newly received evidence | `docs/condition-lens-integration.md`<br>`docs/rescuer-receipt-boundary.md` | `src/FootprintSim.Core/Evaluation/ConditionLensAnalysis.cs`<br>`src/FootprintSim.Core/Evidence/ObservationContracts.cs` (推測) | `tests/FootprintSim.Core.Tests/ConditionLensTests.cs`<br>`tests/FootprintSim.Core.Tests/RescuerEvidenceBoundaryTests.cs` | PRタイトルに「Rev19」「question resolution」が含まれる。Issue #182が`docs/condition-lens-integration.md`のissuesリストに含まれる。質問解決と証拠受信はConditionLensとRescuerBoundaryに関連する。 | [事実] (PRタイトル/Issue参照) |
-| **PR #181** Rev18: distinguish claimed source signatures from upstream independence | `docs/condition-lens-integration.md`<br>`docs/m1d-causal-tracing.md` | `src/FootprintSim.Core/Evaluation/ConditionLensAnalysis.cs`<br>`src/FootprintSim.Core/Interactions/Tracing/CausalTracingContracts.cs` (推測) | `tests/FootprintSim.Core.Tests/ConditionLensTests.cs`<br>`tests/FootprintSim.Core.Tests/M1DTests.cs` | PRタイトルに「Rev18」「source signatures」が含まれる。Issue #181が`docs/condition-lens-integration.md`のissuesリストに含まれる。ソース署名と独立性は因果追跡やレンズ分析に関連する。 | [事実] (PRタイトル/Issue参照) |
-| **PR #180** Audit 02/04/08/09/10/12/21/22 original conditional roles (Rev17) | `docs/condition-lens-integration.md` | `src/FootprintSim.Core/Evaluation/ConditionLensAnalysis.cs` | `tests/FootprintSim.Core.Tests/ConditionLensTests.cs` | PRタイトルに「conditional roles」「Rev17」が含まれる。Issue #180が`docs/condition-lens-integration.md`のissuesリストに含まれる。24因（条件）の監査はConditionLensAnalysisに対応する。 | [事実] (PRタイトル/Issue参照) |
-| **PR #179** Footprint #160 Rev16: audit original conditions 13–18 against received inputs | `docs/condition-lens-integration.md` | `src/FootprintSim.Core/Evaluation/ConditionLensAnalysis.cs` | `tests/FootprintSim.Core.Tests/ConditionLensTests.cs` | PRタイトルに「#160」「Rev16」「conditions」が含まれる。Issue #179が`docs/condition-lens-integration.md`のissuesリストに含まれる（※資料では179はlistされていないが、Rev16として記述あり）。条件監査はConditionLensAnalysisに対応する。 | [事実] (PRタイトル) |
-| **PR #178** Footprint #160 Rev15: audit 01/03/19/20 original conditions | `docs/condition-lens-integration.md` | `src/FootprintSim.Core/Evaluation/ConditionLensAnalysis.cs` | `tests/FootprintSim.Core.Tests/ConditionLensTests.cs` | PRタイトルに「#160」「Rev15」「conditions」が含まれる。Issue #178が`docs/condition-lens-integration.md`のissuesリストに含まれる（※資料では178はlistされていないが、Rev15として記述あり）。条件監査はConditionLensAnalysisに対応する。 | [事実] (PRタイトル) |
-| **PR #177** docs: Rev14 audit original-condition mismatches for five unassessed lenses | `docs/condition-lens-integration.md` | *(ドキュメント変更のみ)* | なし | PRタイトルに「docs」「Rev14」「audit」が含まれる。Issue #177が`docs/condition-lens-integration.md`のissuesリストに含まれる。監査結果のドキュメント化と推測される。 | [事実] (PRタイトル/Issue参照) |
-| **PR #176** fix: #160 Rev13 — ask about missing Person evidence after off-tick Device-only receipt | `docs/condition-lens-integration.md`<br>`docs/rescuer-receipt-boundary.md` | `src/FootprintSim.Core/Evaluation/ConditionLensAnalysis.cs`<br>`src/FootprintSim.Core/Evidence/ObservationContracts.cs` (推測) | `tests/FootprintSim.Core.Tests/ConditionLensTests.cs`<br>`tests/FootprintSim.Core.Tests/RescuerEvidenceBoundaryTests.cs` | PRタイトルに「#160」「Rev13」「Person evidence」「Device-only receipt」が含まれる。Issue #176が`docs/condition-lens-integration.md`のissuesリストに含まれる。証拠受信と質問生成はConditionLensとObservationContractsに関連する。 | [事実] (PRタイトル/Issue参照) |
-| **PR #175** feat: #160 Rev11 — distinguish 06 source analogy from verified conditional relations | `docs/condition-lens-integration.md` | `src/FootprintSim.Core/Evaluation/ConditionLensAnalysis.cs`<br>`src/FootprintSim.Core/Inference/Derivation/RelationObservationConstraintDerivationContracts.cs` (推測) | `tests/FootprintSim.Core.Tests/ConditionLensTests.cs`<br>`tests/FootprintSim.Core.Tests/M1F12Tests.cs` | PRタイトルに「#160」「Rev11」「conditional relations」が含まれる。Issue #175が`docs/condition-lens-integration.md`のissuesリストに含まれる。関係性（Relations）はRelationDerivationやConditionLensに関連する。 | [事実] (PRタイトル/Issue参照) |
-| **PR #174** feat: #160 Rev9 — 21 atthi distant received-Person temporal question | `docs/condition-lens-integration.md` | `src/FootprintSim.Core/Evaluation/ConditionLensAnalysis.cs`<br>`src/FootprintSim.Core/Evaluation/TimeResolutionEvaluation.cs` (推測) | `tests/FootprintSim.Core.Tests/ConditionLensTests.cs`<br>`tests/FootprintSim.Core.Tests/M1F3Tests.cs` | PRタイトルに「#160」「Rev9」「temporal question」が含まれる。Issue #174が`docs/condition-lens-integration.md`のissuesリストに含まれる。時間（Temporal）に関する質問はTimeResolutionEvaluationとConditionLensに関連する可能性がある。 | [事実] (PRタイトル/Issue参照)<br>[推測] (実装ファイル) |
-| **PR #173** feat: #160 Rev8 — 22 natthi no-receipt question (limited analogy) | `docs/condition-lens-integration.md` | `src/FootprintSim.Core/Evaluation/ConditionLensAnalysis.cs` | `tests/FootprintSim.Core.Tests/ConditionLensTests.cs` | PRタイトルに「#160」「Rev8」「no-receipt question」が含まれる。Issue #173が`docs/condition-lens-integration.md`のissuesリストに含まれる。質問生成はConditionLensAnalysisに対応する。 | [事実] (PRタイトル/Issue参照) |
-| **PR #172** feat(condition-lenses): 08 nissaya bounded upstream provenance question (Rev7, #160) | `docs/condition-lens-integration.md` | `src/FootprintSim.Core/Evaluation/ConditionLensAnalysis.cs`<br>`src/FootprintSim.Core/Interactions/CrossThreadConstraint.cs` (推測) | `tests/FootprintSim.Core.Tests/ConditionLensTests.cs`<br>`tests/FootprintSim.Core.Tests/CandidateWarpTests.cs` | PRタイトルに「condition-lenses」「#160」が含まれる。Issue #172が`docs/condition-lens-integration.md`のissuesリストに含まれる。Upstream provenance（上流由来）はクロススレッド制約やワープに関連する可能性がある。 | [事実] (PRタイトル/Issue参照)<br>[推測] (実装ファイル) |
-| **PR #171** feat(condition-lenses): add 12 āsevana received-observation question (Rev6) | `docs/condition-lens-integration.md` | `src/FootprintSim.Core/Evaluation/ConditionLensAnalysis.cs`<br>`src/FootprintSim.Core/Evidence/ObservationContracts.cs` (推測) | `tests/FootprintSim.Core.Tests/ConditionLensTests.cs`<br>`tests/FootprintSim.Core.Tests/M1F8Tests.cs` | PRタイトルに「condition-lenses」「received-observation」が含まれる。Issue #171が`docs/condition-lens-integration.md`のissuesリストに含まれる。観測（Observation）はObservationContractsとConditionLensに関連する。 | [事実] (PRタイトル/Issue参照)<br>[推測] (実装ファイル) |
-| **PR #170** Footprint #160 Rev5: question conflicting independent roots (AR-88) | `docs/condition-lens-integration.md` | `src/FootprintSim.Core/Evaluation/ConditionLensAnalysis.cs`<br>`src/FootprintSim.Core/Inference/PastStates/PastStateReconstructor.cs` (推測) | `tests/FootprintSim.Core.Tests/ConditionLensTests.cs`<br>`tests/FootprintSim.Core.Tests/M1ETests.cs` | PRタイトルに「#160」「Rev5」「independent roots」が含まれる。AR-88が`docs/condition-lens-integration.md`のARリストに含まれる。独立ルートは過去状態再構築（PastState）に関連する可能性がある。 | [事実] (PRタイトル/AR参照)<br>[推測] (実装ファイル) |
-| **PR #169** Footprint #160 Rev4: 10 purejāta prior-tick receipt question | `docs/condition-lens-integration.md`<br>`docs/rescuer-receipt-boundary.md` | `src/FootprintSim.Core/Evaluation/ConditionLensAnalysis.cs`<br>`src/FootprintSim.Core/Evidence/ObservationContracts.cs` (推測) | `tests/FootprintSim.Core.Tests/ConditionLensTests.cs`<br>`tests/FootprintSim.Core.Tests/RescuerEvidenceBoundaryTests.cs` | PRタイトルに「#160」「Rev4」「prior-tick receipt」が含まれる。Issue #169が`docs/condition-lens-integration.md`のissuesリストに含まれる。受信（Receipt）はRescuerBoundaryとObservationContractsに関連する。 | [事実] (PRタイトル/Issue参照) |
-| **PR #168** Footprint #160 Rev3: 09 received-root dependence question and M1-D/E ablation | `docs/condition-lens-integration.md`<br>`docs/m1d-causal-tracing.md`<br>`docs/m1e-past-state-reconstruction.md` | `src/FootprintSim.Core/Evaluation/ConditionLensAnalysis.cs`<br>`src/FootprintSim.Core/Evaluation/CausalTracingEvaluation.cs` (推測)<br>`src/FootprintSim.Core/Evaluation/PastStateReconstructionEvaluation.cs` (推測) | `tests/FootprintSim.Core.Tests/ConditionLensTests.cs`<br>`tests/FootprintSim.Core.Tests/M1DTests.cs`<br>`tests/FootprintSim.Core.Tests/M1ETests.cs` | PRタイトルに「#160」「Rev3」「M1-D/E ablation」が含まれる。Issue #168が`docs/condition-lens-integration.md`のissuesリストに含まれる。M1-D（因果追跡）とM1-E（過去状態再構築）のアブレーションは、それぞれの実装・テストファイルに対応する。 | [事実] (PRタイトル/Issue参照) |
+| **PR #187** AR-101対応: own-evidenceのフォールバック経由の横糸漏れを修正 | なし | `src/FootprintSim.Core/Evaluation/WeftSearchStrategies.cs` | `tests/FootprintSim.Core.Tests/Ar101Tests.cs` | GitHub API `pulls/187/files` の変更ファイル実績（2026-12-04 に再照合し、本節冒頭の実績表と全20行一致） | [事実] (変更ファイル実績)<br>[推測] 関連候補（実績外）: `src/FootprintSim.Core/Interactions/CrossThreadConstraint.cs`<br>`tests/FootprintSim.Core.Tests/M1C3Tests.cs` |
+| **PR #186** Adopt relational anchor (B1+B2+H2) into mainline per owner decision O2 | `AGENTS.md` | `src/FootprintSim.Core/Evaluation/SearchStrategies.cs`<br>`src/FootprintSim.Core/Evaluation/WeftSearchStrategies.cs`<br>`src/FootprintSim.Core/Simulation/SimulationEngine.cs` | `tests/FootprintSim.Core.Tests/M1C3Tests.cs`<br>`tests/FootprintSim.Core.Tests/M1T0Tests.cs` | GitHub API `pulls/186/files` の変更ファイル実績（2026-12-04 に再照合し、本節冒頭の実績表と全20行一致） | [事実] (変更ファイル実績)<br>[推測] 関連候補（実績外）: `src/FootprintSim.Core/Evaluation/CausalTracingStrategies.cs`<br>`src/FootprintSim.Core/Inference/RescueInference.cs`<br>`tests/FootprintSim.Core.Tests/M1DTests.cs`<br>`tests/FootprintSim.Core.Tests/SearchDomainTests.cs` |
+| **PR #185** docs: README に候補エリア可視化（模式図）を追加 | `README.md`<br>`docs/images/footprint-map.svg` | なし | なし | GitHub API `pulls/185/files` の変更ファイル実績（2026-12-04 に再照合し、本節冒頭の実績表と全20行一致） | [事実] (変更ファイル実績)<br>[推測] 関連候補（実績外）: `README.en.md` |
+| **PR #184** docs: reconcile Footprint v1 reproduction and completion conditions (C5) | `docs/condition-lens-integration.md` | なし | なし | GitHub API `pulls/184/files` の変更ファイル実績（2026-12-04 に再照合し、本節冒頭の実績表と全20行一致） | [事実] (変更ファイル実績)<br>[推測] 関連候補（実績外）: `docs/m0-validation-report.md`<br>`README.md` |
+| **PR #183** Guard interval Confirmed outer against disagreeing off-query points (AR-86) | `docs/m1d-causal-tracing.md` | `src/FootprintSim.Core/Inference/PastStates/PastStateReconstructor.cs` | `tests/FootprintSim.Core.Tests/M1ETests.cs` | GitHub API `pulls/183/files` の変更ファイル実績（2026-12-04 に再照合し、本節冒頭の実績表と全20行一致） | [事実] (変更ファイル実績)<br>[推測] 関連候補（実績外）: `docs/condition-lens-integration.md`<br>`docs/m1f2-location-resolution.md`<br>`src/FootprintSim.Core/Evaluation/LocationResolutionEvaluation.cs`<br>`src/FootprintSim.Core/Evaluation/CommonWorldPlateauDomainAudit.cs`<br>`tests/FootprintSim.Core.Tests/M1F2Tests.cs`<br>`tests/FootprintSim.Core.Tests/M1F17Tests.cs` |
+| **PR #182** Rev19: audit question resolution separately from newly received evidence | `docs/condition-lens-integration.md` | `src/FootprintSim.Core/Evaluation/ConditionLensAnalysis.cs` | `tests/FootprintSim.Core.Tests/ConditionLensTests.cs` | GitHub API `pulls/182/files` の変更ファイル実績（2026-12-04 に再照合し、本節冒頭の実績表と全20行一致） | [事実] (変更ファイル実績)<br>[推測] 関連候補（実績外）: `docs/rescuer-receipt-boundary.md`<br>`src/FootprintSim.Core/Evidence/ObservationContracts.cs`<br>`tests/FootprintSim.Core.Tests/RescuerEvidenceBoundaryTests.cs` |
+| **PR #181** Rev18: distinguish claimed source signatures from upstream independence | `docs/condition-lens-integration.md` | `src/FootprintSim.Core/Evaluation/ConditionLensAnalysis.cs` | `tests/FootprintSim.Core.Tests/ConditionLensTests.cs` | GitHub API `pulls/181/files` の変更ファイル実績（2026-12-04 に再照合し、本節冒頭の実績表と全20行一致） | [事実] (変更ファイル実績)<br>[推測] 関連候補（実績外）: `docs/m1d-causal-tracing.md`<br>`src/FootprintSim.Core/Interactions/Tracing/CausalTracingContracts.cs`<br>`tests/FootprintSim.Core.Tests/M1DTests.cs` |
+| **PR #180** Audit 02/04/08/09/10/12/21/22 original conditional roles (Rev17) | `docs/condition-lens-integration.md` | `src/FootprintSim.Core/Evaluation/ConditionLensAnalysis.cs` | `tests/FootprintSim.Core.Tests/ConditionLensTests.cs` | GitHub API `pulls/180/files` の変更ファイル実績（2026-12-04 に再照合し、本節冒頭の実績表と全20行一致） | [事実] (変更ファイル実績)<br>[推測] 関連候補（実績外）: なし |
+| **PR #179** Footprint #160 Rev16: audit original conditions 13–18 against received inputs | `docs/condition-lens-integration.md` | `src/FootprintSim.Core/Evaluation/ConditionLensAnalysis.cs` | `tests/FootprintSim.Core.Tests/ConditionLensTests.cs` | GitHub API `pulls/179/files` の変更ファイル実績（2026-12-04 に再照合し、本節冒頭の実績表と全20行一致） | [事実] (変更ファイル実績)<br>[推測] 関連候補（実績外）: なし |
+| **PR #178** Footprint #160 Rev15: audit 01/03/19/20 original conditions | `docs/condition-lens-integration.md` | `src/FootprintSim.Core/Evaluation/ConditionLensAnalysis.cs` | `tests/FootprintSim.Core.Tests/ConditionLensTests.cs` | GitHub API `pulls/178/files` の変更ファイル実績（2026-12-04 に再照合し、本節冒頭の実績表と全20行一致） | [事実] (変更ファイル実績)<br>[推測] 関連候補（実績外）: なし |
+| **PR #177** docs: Rev14 audit original-condition mismatches for five unassessed lenses | `docs/condition-lens-integration.md` | `src/FootprintSim.Core/Evaluation/ConditionLensAnalysis.cs` | `tests/FootprintSim.Core.Tests/ConditionLensTests.cs` | GitHub API `pulls/177/files` の変更ファイル実績（2026-12-04 に再照合し、本節冒頭の実績表と全20行一致） | [事実] (変更ファイル実績)<br>[推測] 関連候補（実績外）: なし |
+| **PR #176** fix: #160 Rev13 — ask about missing Person evidence after off-tick Device-only receipt | `docs/condition-lens-integration.md` | `src/FootprintSim.Core/Evaluation/ConditionLensAnalysis.cs` | `tests/FootprintSim.Core.Tests/ConditionLensTests.cs` | GitHub API `pulls/176/files` の変更ファイル実績（2026-12-04 に再照合し、本節冒頭の実績表と全20行一致） | [事実] (変更ファイル実績)<br>[推測] 関連候補（実績外）: `docs/rescuer-receipt-boundary.md`<br>`src/FootprintSim.Core/Evidence/ObservationContracts.cs`<br>`tests/FootprintSim.Core.Tests/RescuerEvidenceBoundaryTests.cs` |
+| **PR #175** feat: #160 Rev11 — distinguish 06 source analogy from verified conditional relations | `docs/condition-lens-integration.md` | `src/FootprintSim.Core/Evaluation/ConditionLensAnalysis.cs` | `tests/FootprintSim.Core.Tests/ConditionLensTests.cs` | GitHub API `pulls/175/files` の変更ファイル実績（2026-12-04 に再照合し、本節冒頭の実績表と全20行一致） | [事実] (変更ファイル実績)<br>[推測] 関連候補（実績外）: `src/FootprintSim.Core/Inference/Derivation/RelationObservationConstraintDerivationContracts.cs`<br>`tests/FootprintSim.Core.Tests/M1F12Tests.cs` |
+| **PR #174** feat: #160 Rev9 — 21 atthi distant received-Person temporal question | `docs/condition-lens-integration.md` | `src/FootprintSim.Core/Evaluation/ConditionLensAnalysis.cs` | `tests/FootprintSim.Core.Tests/ConditionLensTests.cs` | GitHub API `pulls/174/files` の変更ファイル実績（2026-12-04 に再照合し、本節冒頭の実績表と全20行一致）<br>その他: `experiments/condition_lenses/fixture.json` | [事実] (変更ファイル実績)<br>[推測] 関連候補（実績外）: `src/FootprintSim.Core/Evaluation/TimeResolutionEvaluation.cs`<br>`tests/FootprintSim.Core.Tests/M1F3Tests.cs` |
+| **PR #173** feat: #160 Rev8 — 22 natthi no-receipt question (limited analogy) | `docs/condition-lens-integration.md` | `src/FootprintSim.Core/Evaluation/ConditionLensAnalysis.cs` | `tests/FootprintSim.Core.Tests/ConditionLensTests.cs` | GitHub API `pulls/173/files` の変更ファイル実績（2026-12-04 に再照合し、本節冒頭の実績表と全20行一致）<br>その他: `experiments/condition_lenses/fixture.json` | [事実] (変更ファイル実績)<br>[推測] 関連候補（実績外）: なし |
+| **PR #172** feat(condition-lenses): 08 nissaya bounded upstream provenance question (Rev7, #160) | `docs/condition-lens-integration.md` | `src/FootprintSim.Core/Evaluation/ConditionLensAnalysis.cs` | `tests/FootprintSim.Core.Tests/ConditionLensTests.cs` | GitHub API `pulls/172/files` の変更ファイル実績（2026-12-04 に再照合し、本節冒頭の実績表と全20行一致）<br>その他: `experiments/condition_lenses/fixture.json` | [事実] (変更ファイル実績)<br>[推測] 関連候補（実績外）: `src/FootprintSim.Core/Interactions/CrossThreadConstraint.cs`<br>`tests/FootprintSim.Core.Tests/CandidateWarpTests.cs` |
+| **PR #171** feat(condition-lenses): add 12 āsevana received-observation question (Rev6) | `docs/condition-lens-integration.md` | `src/FootprintSim.Core/Evaluation/ConditionLensAnalysis.cs` | `tests/FootprintSim.Core.Tests/ConditionLensTests.cs` | GitHub API `pulls/171/files` の変更ファイル実績（2026-12-04 に再照合し、本節冒頭の実績表と全20行一致）<br>その他: `experiments/condition_lenses/fixture.json` | [事実] (変更ファイル実績)<br>[推測] 関連候補（実績外）: `src/FootprintSim.Core/Evidence/ObservationContracts.cs`<br>`tests/FootprintSim.Core.Tests/M1F8Tests.cs` |
+| **PR #170** Footprint #160 Rev5: question conflicting independent roots (AR-88) | `docs/condition-lens-integration.md` | `src/FootprintSim.Core/Evaluation/ConditionLensAnalysis.cs` | `tests/FootprintSim.Core.Tests/ConditionLensTests.cs` | GitHub API `pulls/170/files` の変更ファイル実績（2026-12-04 に再照合し、本節冒頭の実績表と全20行一致）<br>その他: `experiments/condition_lenses/fixture.json` | [事実] (変更ファイル実績)<br>[推測] 関連候補（実績外）: `src/FootprintSim.Core/Inference/PastStates/PastStateReconstructor.cs`<br>`tests/FootprintSim.Core.Tests/M1ETests.cs` |
+| **PR #169** Footprint #160 Rev4: 10 purejāta prior-tick receipt question | `docs/condition-lens-integration.md` | `src/FootprintSim.Core/Evaluation/ConditionLensAnalysis.cs` | `tests/FootprintSim.Core.Tests/ConditionLensTests.cs` | GitHub API `pulls/169/files` の変更ファイル実績（2026-12-04 に再照合し、本節冒頭の実績表と全20行一致）<br>その他: `experiments/condition_lenses/fixture.json` | [事実] (変更ファイル実績)<br>[推測] 関連候補（実績外）: `docs/rescuer-receipt-boundary.md`<br>`src/FootprintSim.Core/Evidence/ObservationContracts.cs`<br>`tests/FootprintSim.Core.Tests/RescuerEvidenceBoundaryTests.cs` |
+| **PR #168** Footprint #160 Rev3: 09 received-root dependence question and M1-D/E ablation | `docs/condition-lens-integration.md` | `src/FootprintSim.Core/Evaluation/ConditionLensAnalysis.cs` | `tests/FootprintSim.Core.Tests/ConditionLensTests.cs` | GitHub API `pulls/168/files` の変更ファイル実績（2026-12-04 に再照合し、本節冒頭の実績表と全20行一致）<br>その他: `experiments/condition_lenses/fixture.json` | [事実] (変更ファイル実績)<br>[推測] 関連候補（実績外）: `docs/m1d-causal-tracing.md`<br>`docs/m1e-past-state-reconstruction.md`<br>`src/FootprintSim.Core/Evaluation/CausalTracingEvaluation.cs`<br>`src/FootprintSim.Core/Evaluation/PastStateReconstructionEvaluation.cs`<br>`tests/FootprintSim.Core.Tests/M1DTests.cs`<br>`tests/FootprintSim.Core.Tests/M1ETests.cs` |
 
 ## (3) 対応不明・コード無関係 Issue と ホットスポット
 
 ### A. 対応不明・コードと無関係とみられる Issue（運用・プロセス系など）
 
-以下のIssueは、C#実装ファイル（`src/FootprintSim.Core`, `src/FootprintSim.Cli`）との直接的なマッピングが困難、またはスクリプト/ドキュメント管理のみに関わるものです。
+以下のIssueは、C#実装ファイル（`src/FootprintSim.Core`, `src/FootprintSim.Cli`）との直接的なマッピングが困難、またはスクリプト/ドキュメント管理のみに関わるものです。なお #65 と #188 は、未決指摘 AR-102 の所在コードと修正ループ1のコード変更があるため、本一覧からは外し、(1) の各行に所在コードと指摘 ID を記載した（AR-111(a)）。
 
 1.  **#1** AutoDev MVP (AutoDevプロセス設定)
 2.  **#8** Local AutoDev phase 2 (AutoDevキュー管理)
@@ -579,10 +580,8 @@ JSON等のデフォルト設定を提供し、データ出力の一貫性を保�
 7.  **#61** AutoDev R3: 予約管理 (スケジューリング)
 8.  **#62** AutoDev R4: PR反映 (デプロイ/マージプロセス)
 9.  **#63** AutoDev R5: レビュー引継ぎ (レビューワークフロー)
-10. **#65** [研究継続] Footprint本体研究：F22限定成果と安全修正の進行管理 (プロジェクト管理・研究計画)
-11. **#71** R5a: GitHub読み取り証拠照合 (監査プロセス)
-12. **#88** Infra: K8運用確認 (インフラ自動化)
-13. **#188** 段階A A2判定：測定結果と閾値ゼロへの照合【敵対レビュー依頼】 (評価結果のレビュー・判定。コード変更を伴わない可能性が高い)
+10. **#71** R5a: GitHub読み取り証拠照合 (監査プロセス)
+11. **#88** Infra: K8運用確認 (インフラ自動化)
 
 ### B. 複数の Issue が集中している実装領域（ホットスポット）
 
@@ -597,7 +596,8 @@ JSON等のデフォルト設定を提供し、データ出力の一貫性を保�
 
 2.  **Rescuer Receipt & Evidence Boundary (救助者受領境界)**
     *   **関連Issue**: #78, #56 (PR#183のAR-86経由など), #44 (M1-F19関連)
-    *   **関連PR**: #176, #1
+    *   **関連PR**: #176（旧記述の #1 は PR ではなく Issue のため除去）
+    *   **注記**: 本項目は旧版で途中で切れていた。関連の確定情報は (2) の機械実績表を正とし、本項目の関連付け自体は [推測] として扱う。
 
 ## 総括（FlashNext T4b：対応不明一覧とホットスポット）
 
@@ -618,10 +618,8 @@ JSON等のデフォルト設定を提供し、データ出力の一貫性を保�
 | **#61** | AutoDev R3: 初回実装とPR修復の予約... | [推測] タイトルからスケジューリング・予約管理であり、ドキュメントやスクリプトでの対応が中心と推測されるが、直接的なコード参照はない。 |
 | **#62** | AutoDev R4: 修復候補を既存PRへ... | [事実] `docs/autodev-pr-repair.md`と関連。デプロイ・マージプロセスの制御Issue。 |
 | **#63** | AutoDev R5: 独立レビューから限定修復... | [事実] `docs/autodev-pr-repair.md`と関連。レビュー引継ぎワークフロー。 |
-| **#65** | [研究継続] Footprint本体研究...進行管理 | [事実] `AGENTS.md`, `README`等と関連付けられているが、特定の機能実装Issueではなくプロジェクト・研究の進行管理タスク。 |
 | **#71** | R5a: GitHub読み取り証拠の照合... | [事実] `docs/autodev-pr-repair.md`と関連。監査プロセスの実装であり、コアシミュレーションコードとは無関係。 |
 | **#88** | Infra: K8の運用確認を自動実行... | [事実] `docs/autodev-hourly.md`と関連。Kubernetes環境でのインフラ自動化タスク。 |
-| **#188** | 段階A A2判定：測定結果...【敵対レビュー依頼】 | [推測] 「判定」「レビュー依頼」というキーワードから、既存の実装に対する評価・検証プロセスであり、新規コード変更を伴わない可能性が高い。資料中に直接リンクするファイルがない。 |
 
 ## (2) 複数の Issue・PR が集中している実装領域（ホットスポット）
 
