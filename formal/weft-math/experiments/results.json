@@ -1,1 +1,153 @@
-ewogICJzZWVkIjogMjAyNjEyMTcsCiAgImV4cDFfa2ZhdWx0X3RvbGVyYW5jZSI6IHsKICAgICJlcXVpdmFsZW5jZV90cmlhbHMiOiAxMDAsCiAgICAiZXhhY3RfbWF0Y2hlcyI6IDEwMCwKICAgICJiZW5jaG1hcmtfRzE4X2szX09tZWdhNjQiOiB7CiAgICAgICJzdWJzZXRzX2VudW1lcmF0ZWRfbmFpdmUiOiA5ODgsCiAgICAgICJuYWl2ZV9tcyI6IDE5LjY3LAogICAgICAiZmFzdF9tcyI6IDAuMDM1LAogICAgICAic3BlZWR1cF9mYWN0b3IiOiA1NjguMSwKICAgICAgIm91dHB1dHNfaWRlbnRpY2FsIjogdHJ1ZQogICAgfSwKICAgICJzYWZldHlfdnNfc2l6ZV90cmFkZW9mZiI6IHsKICAgICAgIms9MCI6IHsKICAgICAgICAidHJ1dGhfcmV0ZW50aW9uX3JhdGUiOiB7CiAgICAgICAgICAiYWN0dWFsX2ZhdWx0cz0wIjogMS4wLAogICAgICAgICAgImFjdHVhbF9mYXVsdHM9MSI6IDAuMDMsCiAgICAgICAgICAiYWN0dWFsX2ZhdWx0cz0yIjogMC4wNDUsCiAgICAgICAgICAiYWN0dWFsX2ZhdWx0cz0zIjogMC4wNAogICAgICAgIH0sCiAgICAgICAgImF2Z19vdXRlcl91bml0X2NvdW50X2F0XzFfZmF1bHQiOiAwLjQ2NQogICAgICB9LAogICAgICAiaz0xIjogewogICAgICAgICJ0cnV0aF9yZXRlbnRpb25fcmF0ZSI6IHsKICAgICAgICAgICJhY3R1YWxfZmF1bHRzPTAiOiAxLjAsCiAgICAgICAgICAiYWN0dWFsX2ZhdWx0cz0xIjogMS4wLAogICAgICAgICAgImFjdHVhbF9mYXVsdHM9MiI6IDAuMjUsCiAgICAgICAgICAiYWN0dWFsX2ZhdWx0cz0zIjogMC4zMQogICAgICAgIH0sCiAgICAgICAgImF2Z19vdXRlcl91bml0X2NvdW50X2F0XzFfZmF1bHQiOiAzLjU2CiAgICAgIH0sCiAgICAgICJrPTIiOiB7CiAgICAgICAgInRydXRoX3JldGVudGlvbl9yYXRlIjogewogICAgICAgICAgImFjdHVhbF9mYXVsdHM9MCI6IDEuMCwKICAgICAgICAgICJhY3R1YWxfZmF1bHRzPTEiOiAxLjAsCiAgICAgICAgICAiYWN0dWFsX2ZhdWx0cz0yIjogMS4wLAogICAgICAgICAgImFjdHVhbF9mYXVsdHM9MyI6IDAuNTIKICAgICAgICB9LAogICAgICAgICJhdmdfb3V0ZXJfdW5pdF9jb3VudF9hdF8xX2ZhdWx0IjogNy4wOTUKICAgICAgfSwKICAgICAgIms9MyI6IHsKICAgICAgICAidHJ1dGhfcmV0ZW50aW9uX3JhdGUiOiB7CiAgICAgICAgICAiYWN0dWFsX2ZhdWx0cz0wIjogMS4wLAogICAgICAgICAgImFjdHVhbF9mYXVsdHM9MSI6IDEuMCwKICAgICAgICAgICJhY3R1YWxfZmF1bHRzPTIiOiAxLjAsCiAgICAgICAgICAiYWN0dWFsX2ZhdWx0cz0zIjogMS4wCiAgICAgICAgfSwKICAgICAgICAiYXZnX291dGVyX3VuaXRfY291bnRfYXRfMV9mYXVsdCI6IDkuODgKICAgICAgfQogICAgfQogIH0sCiAgImV4cDJfc2hlYWZfbG9jYWxfdnNfZ2xvYmFsIjogewogICAgImN5Y2xlX2hvbG9ub215X2NoZWNrcyI6IHsKICAgICAgIkNfMyI6IHsKICAgICAgICAiYWxsX2VkZ2VzX2xvY2FsbHlfY29uc2lzdGVudCI6IHRydWUsCiAgICAgICAgImhhc19nbG9iYWxfc2VjdGlvbiI6IGZhbHNlCiAgICAgIH0sCiAgICAgICJDXzQiOiB7CiAgICAgICAgImFsbF9lZGdlc19sb2NhbGx5X2NvbnNpc3RlbnQiOiB0cnVlLAogICAgICAgICJoYXNfZ2xvYmFsX3NlY3Rpb24iOiB0cnVlCiAgICAgIH0sCiAgICAgICJDXzUiOiB7CiAgICAgICAgImFsbF9lZGdlc19sb2NhbGx5X2NvbnNpc3RlbnQiOiB0cnVlLAogICAgICAgICJoYXNfZ2xvYmFsX3NlY3Rpb24iOiBmYWxzZQogICAgICB9LAogICAgICAiQ182IjogewogICAgICAgICJhbGxfZWRnZXNfbG9jYWxseV9jb25zaXN0ZW50IjogdHJ1ZSwKICAgICAgICAiaGFzX2dsb2JhbF9zZWN0aW9uIjogdHJ1ZQogICAgICB9CiAgICB9LAogICAgInJhbmRvbV9ncmFwaF9sb2NhbF92c19nbG9iYWwiOiB7CiAgICAgICJwPTAuMTAiOiB7CiAgICAgICAgIm5fZ3JhcGhzIjogMzAwLAogICAgICAgICJhbGxfbG9jYWxseV9jb25zaXN0ZW50IjogMzAwLAogICAgICAgICJnbG9iYWxseV9pbmNvbnNpc3RlbnRfcmF0ZSI6IDAuMjMzMwogICAgICB9LAogICAgICAicD0wLjIwIjogewogICAgICAgICJuX2dyYXBocyI6IDMwMCwKICAgICAgICAiYWxsX2xvY2FsbHlfY29uc2lzdGVudCI6IDMwMCwKICAgICAgICAiZ2xvYmFsbHlfaW5jb25zaXN0ZW50X3JhdGUiOiAwLjgxCiAgICAgIH0sCiAgICAgICJwPTAuMzAiOiB7CiAgICAgICAgIm5fZ3JhcGhzIjogMzAwLAogICAgICAgICJhbGxfbG9jYWxseV9jb25zaXN0ZW50IjogMzAwLAogICAgICAgICJnbG9iYWxseV9pbmNvbnNpc3RlbnRfcmF0ZSI6IDAuOTkKICAgICAgfSwKICAgICAgInA9MC40MCI6IHsKICAgICAgICAibl9ncmFwaHMiOiAzMDAsCiAgICAgICAgImFsbF9sb2NhbGx5X2NvbnNpc3RlbnQiOiAzMDAsCiAgICAgICAgImdsb2JhbGx5X2luY29uc2lzdGVudF9yYXRlIjogMS4wCiAgICAgIH0KICAgIH0KICB9LAogICJleHAzX3BpZF92c19jb21wbGVtZW50YXJpdHkiOiB7CiAgICAiY2FzZV8zYV9mb290cHJpbnRfNGhpc3RfMnVuaXRfdW5pZm9ybSI6IHsKICAgICAgInNldF90aGVvcmV0aWNfc3RyaWN0X2NvbXBsZW1lbnRhcml0eV9vbl8xXzEiOiB0cnVlLAogICAgICAicGlkIjogewogICAgICAgICJJKFU7RTEpIjogMC4wLAogICAgICAgICJJKFU7RTIpIjogMC4wLAogICAgICAgICJJKFU7RTEsRTIpIjogMS4wLAogICAgICAgICJSZWR1bmRhbmN5IjogMC4wLAogICAgICAgICJVbmlxdWUxIjogMC4wLAogICAgICAgICJVbmlxdWUyIjogMC4wLAogICAgICAgICJTeW5lcmd5IjogMS4wCiAgICAgIH0KICAgIH0sCiAgICAiY2FzZV8zYl9ub2lzeV94b3JfZnVsbF9zdXBwb3J0IjogewogICAgICAic2V0X3RoZW9yZXRpY19zdHJpY3RfY29tcGxlbWVudGFyaXR5IjogZmFsc2UsCiAgICAgICJzZXRfdGhlb3JldGljX2VsaW1pbmF0aW9uX2NvdW50X2Zvcl9hbGxfb3V0Y29tZXMiOiAwLAogICAgICAicGlkIjogewogICAgICAgICJJKFU7RTEpIjogMC4wLAogICAgICAgICJJKFU7RTIpIjogMC4wLAogICAgICAgICJJKFU7RTEsRTIpIjogMC4yNzgwNzIsCiAgICAgICAgIlJlZHVuZGFuY3kiOiAwLjAsCiAgICAgICAgIlVuaXF1ZTEiOiAwLjAsCiAgICAgICAgIlVuaXF1ZTIiOiAwLjAsCiAgICAgICAgIlN5bmVyZ3kiOiAwLjI3ODA3MgogICAgICB9LAogICAgICAiY29uY2x1c2lvbiI6ICJQSUQgU3luZXJneSA+IDAgZG9lcyBOT1QgaW1wbHkgc2V0LXRoZW9yZXRpYyBjYW5kaWRhdGUgZWxpbWluYXRpb24uIgogICAgfSwKICAgICJjYXNlXzNjX3NrZXdlZF80aGlzdF8ydW5pdCI6IHsKICAgICAgInNldF90aGVvcmV0aWNfc3RyaWN0X2NvbXBsZW1lbnRhcml0eV9vbl8xXzEiOiB0cnVlLAogICAgICAicGlkIjogewogICAgICAgICJJKFU7RTEpIjogMC4wNzMxMDQsCiAgICAgICAgIkkoVTtFMikiOiAwLjA3MzEwNCwKICAgICAgICAiSShVO0UxLEUyKSI6IDEuMCwKICAgICAgICAiUmVkdW5kYW5jeSI6IDAuMDczMTA0LAogICAgICAgICJVbmlxdWUxIjogMC4wLAogICAgICAgICJVbmlxdWUyIjogLTAuMCwKICAgICAgICAiU3luZXJneSI6IDAuOTI2ODk2CiAgICAgIH0sCiAgICAgICJjb25jbHVzaW9uIjogIlN0cmljdCBjb21wbGVtZW50YXJpdHkgb24gYSByZWFsaXplZCBvdXRjb21lIGNhbiBjb2V4aXN0IHdpdGggSShVO0UxKT4wIGFuZCBJKFU7RTIpPjAuIgogICAgfQogIH0sCiAgImV4cDRfZ3JlZWR5X3ZzX29wdGltYWwiOiB7CiAgICAiY2FzZV80YV9pbmplY3RpdmVfc3VibW9kdWxhciI6IHsKICAgICAgIm5fdHJpYWxzIjogMjAwLAogICAgICAibWluX2dyZWVkeV90b19vcHRfcmF0aW8iOiAwLjksCiAgICAgICJtZWFuX2dyZWVkeV90b19vcHRfcmF0aW8iOiAwLjk4OTgsCiAgICAgICJ0aGVvcmV0aWNhbF9sb3dlcl9ib3VuZF8xX21pbnVzXzFfb3Zlcl9lIjogMC42MzIxLAogICAgICAiYWxsX2Fib3ZlX3RoZW9yZXRpY2FsX2JvdW5kIjogdHJ1ZQogICAgfSwKICAgICJjYXNlXzRiX21hbnlfdG9fb25lX2FkdmVyc2FyaWFsIjogewogICAgICAibl9oaXN0b3JpZXMiOiAxMSwKICAgICAgIm5fdW5pdHMiOiA2LAogICAgICAiYnVkZ2V0IjogMiwKICAgICAgImdyZWVkeV9lbGltaW5hdGVkX3VuaXRzIjogMCwKICAgICAgIm9wdGltYWxfZWxpbWluYXRlZF91bml0cyI6IDUsCiAgICAgICJncmVlZHlfdG9fb3B0X3JhdGlvIjogMC4wLAogICAgICAiY29uY2x1c2lvbiI6ICJVbmRlciBmaWJlciBtdWx0aXBsaWNpdHkgPj0gMiwgbXlvcGljIDEtc3RlcCBncmVlZHkgcmF0aW8gY29sbGFwc2VzIHRvIDAuMC4iCiAgICB9CiAgfQp9Cg==
+{
+  "seed": 20261217,
+  "exp1_kfault_tolerance": {
+    "equivalence_trials": 100,
+    "exact_matches": 100,
+    "benchmark_G18_k3_Omega64": {
+      "subsets_enumerated_naive": 988,
+      "naive_ms": 19.67,
+      "fast_ms": 0.035,
+      "speedup_factor": 568.1,
+      "outputs_identical": true
+    },
+    "safety_vs_size_tradeoff": {
+      "k=0": {
+        "truth_retention_rate": {
+          "actual_faults=0": 1.0,
+          "actual_faults=1": 0.03,
+          "actual_faults=2": 0.045,
+          "actual_faults=3": 0.04
+        },
+        "avg_outer_unit_count_at_1_fault": 0.465
+      },
+      "k=1": {
+        "truth_retention_rate": {
+          "actual_faults=0": 1.0,
+          "actual_faults=1": 1.0,
+          "actual_faults=2": 0.25,
+          "actual_faults=3": 0.31
+        },
+        "avg_outer_unit_count_at_1_fault": 3.56
+      },
+      "k=2": {
+        "truth_retention_rate": {
+          "actual_faults=0": 1.0,
+          "actual_faults=1": 1.0,
+          "actual_faults=2": 1.0,
+          "actual_faults=3": 0.52
+        },
+        "avg_outer_unit_count_at_1_fault": 7.095
+      },
+      "k=3": {
+        "truth_retention_rate": {
+          "actual_faults=0": 1.0,
+          "actual_faults=1": 1.0,
+          "actual_faults=2": 1.0,
+          "actual_faults=3": 1.0
+        },
+        "avg_outer_unit_count_at_1_fault": 9.88
+      }
+    }
+  },
+  "exp2_sheaf_local_vs_global": {
+    "cycle_holonomy_checks": {
+      "C_3": {
+        "all_edges_locally_consistent": true,
+        "has_global_section": false
+      },
+      "C_4": {
+        "all_edges_locally_consistent": true,
+        "has_global_section": true
+      },
+      "C_5": {
+        "all_edges_locally_consistent": true,
+        "has_global_section": false
+      },
+      "C_6": {
+        "all_edges_locally_consistent": true,
+        "has_global_section": true
+      }
+    },
+    "random_graph_local_vs_global": {
+      "p=0.10": {
+        "n_graphs": 300,
+        "all_locally_consistent": 300,
+        "globally_inconsistent_rate": 0.2333
+      },
+      "p=0.20": {
+        "n_graphs": 300,
+        "all_locally_consistent": 300,
+        "globally_inconsistent_rate": 0.81
+      },
+      "p=0.30": {
+        "n_graphs": 300,
+        "all_locally_consistent": 300,
+        "globally_inconsistent_rate": 0.99
+      },
+      "p=0.40": {
+        "n_graphs": 300,
+        "all_locally_consistent": 300,
+        "globally_inconsistent_rate": 1.0
+      }
+    }
+  },
+  "exp3_pid_vs_complementarity": {
+    "case_3a_footprint_4hist_2unit_uniform": {
+      "set_theoretic_strict_complementarity_on_1_1": true,
+      "pid": {
+        "I(U;E1)": 0.0,
+        "I(U;E2)": 0.0,
+        "I(U;E1,E2)": 1.0,
+        "Redundancy": 0.0,
+        "Unique1": 0.0,
+        "Unique2": 0.0,
+        "Synergy": 1.0
+      }
+    },
+    "case_3b_noisy_xor_full_support": {
+      "set_theoretic_strict_complementarity": false,
+      "set_theoretic_elimination_count_for_all_outcomes": 0,
+      "pid": {
+        "I(U;E1)": 0.0,
+        "I(U;E2)": 0.0,
+        "I(U;E1,E2)": 0.278072,
+        "Redundancy": 0.0,
+        "Unique1": 0.0,
+        "Unique2": 0.0,
+        "Synergy": 0.278072
+      },
+      "conclusion": "PID Synergy > 0 does NOT imply set-theoretic candidate elimination."
+    },
+    "case_3c_skewed_4hist_2unit": {
+      "set_theoretic_strict_complementarity_on_1_1": true,
+      "pid": {
+        "I(U;E1)": 0.073104,
+        "I(U;E2)": 0.073104,
+        "I(U;E1,E2)": 1.0,
+        "Redundancy": 0.073104,
+        "Unique1": 0.0,
+        "Unique2": -0.0,
+        "Synergy": 0.926896
+      },
+      "conclusion": "Strict complementarity on a realized outcome can coexist with I(U;E1)>0 and I(U;E2)>0."
+    }
+  },
+  "exp4_greedy_vs_optimal": {
+    "case_4a_injective_submodular": {
+      "n_trials": 200,
+      "min_greedy_to_opt_ratio": 0.9,
+      "mean_greedy_to_opt_ratio": 0.9898,
+      "theoretical_lower_bound_1_minus_1_over_e": 0.6321,
+      "all_above_theoretical_bound": true
+    },
+    "case_4b_many_to_one_adversarial": {
+      "n_histories": 11,
+      "n_units": 6,
+      "budget": 2,
+      "greedy_eliminated_units": 0,
+      "optimal_eliminated_units": 5,
+      "greedy_to_opt_ratio": 0.0,
+      "conclusion": "Under fiber multiplicity >= 2, myopic 1-step greedy ratio collapses to 0.0."
+    }
+  }
+}
