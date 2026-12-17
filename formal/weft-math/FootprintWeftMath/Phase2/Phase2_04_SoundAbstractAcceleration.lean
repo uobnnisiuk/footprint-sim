@@ -1,1 +1,158 @@
-aW1wb3J0IE1hdGhsaWIuRGF0YS5TZXQuQmFzaWMKaW1wb3J0IE1hdGhsaWIuRGF0YS5GaW5zZXQuQmFzaWMKaW1wb3J0IE1hdGhsaWIuT3JkZXIuR2Fsb2lzQ29ubmVjdGlvbi5CYXNpYwppbXBvcnQgRm9vdHByaW50V2VmdE1hdGguQmFzaWMKaW1wb3J0IEZvb3RwcmludFdlZnRNYXRoLkFkdmFuY2VkLlRoZW1lQV9BYnN0cmFjdEludGVycHJldGF0aW9uCmltcG9ydCBGb290cHJpbnRXZWZ0TWF0aC5QaGFzZTIuUGhhc2UyXzAyX0NvbW1vbkNhdXNlRmF1bHRNb2RlbHMKaW1wb3J0IEZvb3RwcmludFdlZnRNYXRoLlBoYXNlMi5QaGFzZTJfMDNfRmF1bHRUb2xlcmFudFByb29mQ2FycnlpbmcKCi8tIQojIFBoYXNlIDIgLyBSZXNlYXJjaCA0OiBTb3VuZCBBYnN0cmFjdCBBY2NlbGVyYXRpb24sIFByb29mLUNhcnJ5aW5nIFBydW5pbmcgJiBDRUdBUgoKQWRkcmVzc2VzIElzc3VlICMxOTAgKENvbW1lbnQgNzgwNzQ4Njc5OCkgY3JpdGlxdWUgb2YgUGhhc2UgMSBUaGVtZSBBICYgY29ubmVjdHMgQWJzdHJhY3QKSW50ZXJwcmV0YXRpb24gZGlyZWN0bHkgdG8gRmF1bHQtVG9sZXJhbnQgUHJvb2YtQ2FycnlpbmcgRXhjbHVzaW9uOgoxLiAqKkV4cGxpY2l0bHkgc2VwYXJhdGVzIENFR0FSIFNvdW5kbmVzcyB2cyBNb25vdG9uZSBSZWZpbmVtZW50Kio6CiAgIC0gUHJvdmVzIGBjb3VudGVyZXhhbXBsZV9zb3VuZF93aXRob3V0X25lc3Rpbmdfbm90X21vbm90b25lYDogdHdvIHNvdW5kIGFic3RyYWN0aW9ucwogICAgIGBIIOKKhiDOsyBh4oKAYCBhbmQgYEgg4oqGIM6zIGHigoFgIGRvIE5PVCBhdXRvbWF0aWNhbGx5IHNhdGlzZnkgYM6zIGHigoEg4oqGIM6zIGHigoBgIHVubGVzcyBleHBsaWNpdAogICAgIG5lc3RpbmcgKGBh4oKBIOKJpCBh4oKAYCkgaXMgbWFpbnRhaW5lZCEKICAgLSBEZWZpbmVzIGBOZXN0ZWRSZWZpbmVtZW50U2VxYCByZXF1aXJpbmcgQk9USCBzb3VuZG5lc3MgKGBIIOKKhiDOsyAoYSBuKWApIGFuZCBuZXN0aW5nCiAgICAgKGBhIChuICsgMSkg4omkIGEgbmApLCBwcm92aW5nIG1vbm90b25lIHNocmlua2luZyBib3VuZGVkIGJlbG93IGJ5IGBDKihIKWAuCjIuICoqUHJvb2YtQ2FycnlpbmcgQWJzdHJhY3QgUHJ1bmluZyBVbmRlciBDb21tb24tQ2F1c2UgRmF1bHRzKio6CiAgIC0gUHJvdmVzIGBhYnN0cmFjdF9rRmF1bHRfcHJ1bmluZ19zb3VuZGA6IElmIGFuIGFic3RyYWN0IGJsb2NrIGBiYCBoYXMgYSB2ZXJpZmllZAogICAgIGAoaysxKWAtY2F1c2UtZGlzam9pbnQgcmVmdXRhdGlvbiAoYOKIgCB3IOKIiCBXLCBEaXNqb2ludCAozrMgYikgKFMgdylgKSwgdGhlbiBwcnVuaW5nCiAgICAgYM6zIGJgIGZyb20gYM6zIGFgIHByZXNlcnZlcyBgSF9rXntjYXVzZX0oRykg4oqGIM6zIGEgXCDOsyBiYCAqKndpdGhvdXQgZW51bWVyYXRpbmcgYW55CiAgICAgaW5kaXZpZHVhbCBoaXN0b3JpZXMqKiEKMy4gKipOZWdhdGl2ZSBSZXN1bHQgKENvYXJzZSBBYnN0cmFjdGlvbiBMb3NlcyBGYXVsdC1Ub2xlcmFudCBQcnVuaW5nKSoqOgogICAtIFByb3ZlcyBgY291bnRlcmV4YW1wbGVfY29hcnNlX2Fic3RyYWN0aW9uX2Jsb2Nrc19mdF9wcnVuaW5nYDogSWYgYM6zIGJgIG1lcmdlcyBhCiAgICAgcmVmdXRlZCBoaXN0b3J5IHdpdGggYSBzdXJ2aXZpbmcgaGlzdG9yeSwgTk8gc291bmQgYWJzdHJhY3QgcmVmdXRlciBjYW4gcHJ1bmUgYGJgCiAgICAgdW50aWwgQ0VHQVIgc3BsaXRzIGBiYC4KCiMjIEVwaXN0ZW1pYyBDbGFzc2lmaWNhdGlvbgotICoqS25vd24gVGhlb3JlbSBBcHBsaWNhdGlvbioqOiBOZXN0ZWQgYWJzdHJhY3QgcmVmaW5lbWVudCBzZXF1ZW5jZXMgaW4gQ0VHQVIgKENsYXJrZSBldCBhbC4gMjAwMCkuCi0gKipGb290cHJpbnQgRXh0ZW5zaW9uKio6IExpZnRpbmcgcHJvb2YtY2FycnlpbmcgcHJ1bmluZyBmcm9tIGBrID0gMGAgdG8gYENhdXNlTW9kZWxgIHdpdGgKICBgKGsrMSlgLWNhdXNlLWRpc2pvaW50IGFic3RyYWN0LWJsb2NrIHJlZnV0YXRpb24uCi0gKipOZXcgUHJvcG9zaXRpb24gLyBUaGVvcmVtKio6CiAgMS4gYG5lc3RlZF9yZWZpbmVtZW50X21vbm90b25lX2FuZF9ib3VuZGVkX2JlbG93YAogIDIuIGBhYnN0cmFjdF9rRmF1bHRfYmxvY2tfZGlzam9pbnRfb2Zfd2l0bmVzc2VzYAogIDMuIGBhYnN0cmFjdF9rRmF1bHRfcHJ1bmluZ19zb3VuZGAKLSAqKk5ldyBDb3VudGVyZXhhbXBsZSAvIFdpdG5lc3MqKjoKICAxLiBgY291bnRlcmV4YW1wbGVfc291bmRfd2l0aG91dF9uZXN0aW5nX25vdF9tb25vdG9uZWAKICAyLiBgY291bnRlcmV4YW1wbGVfY29hcnNlX2Fic3RyYWN0aW9uX2Jsb2Nrc19mdF9wcnVuaW5nYAotLwoKbmFtZXNwYWNlIEZvb3RwcmludFdlZnRNYXRoLlBoYXNlMi5Tb3VuZEFjY2VsZXJhdGlvbgoKb3BlbiBGb290cHJpbnRXZWZ0TWF0aApvcGVuIEZvb3RwcmludFdlZnRNYXRoLkFkdmFuY2VkLlRoZW1lQQpvcGVuIEZvb3RwcmludFdlZnRNYXRoLlBoYXNlMi5Db21tb25DYXVzZUZhdWx0cwpvcGVuIEZvb3RwcmludFdlZnRNYXRoLlBoYXNlMi5GYXVsdFRvbGVyYW50UENFCgovLSEgIyMgUGFydCAxOiBTdHJpY3QgU2VwYXJhdGlvbiBvZiBTb3VuZG5lc3MgdnMgTW9ub3RvbmUgUmVmaW5lbWVudCAoQWRkcmVzc2luZyBBdWRpdCkgLS8KCi8tLSBBICoqTmVzdGVkIFNvdW5kIFJlZmluZW1lbnQgU2VxdWVuY2UqKiBleHBsaWNpdGx5IHJlcXVpcmVzIEJPVEg6CiAgICAoMSkgc291bmRuZXNzIGF0IGV2ZXJ5IHN0ZXAgKGBIIOKKhiBELs6zIChzZXEgbilgKSwgQU5ECiAgICAoMikgbW9ub3RvbmUgbmVzdGluZyAoYHNlcSAobiArIDEpIOKJpCBzZXEgbmApLiAtLwpzdHJ1Y3R1cmUgTmVzdGVkUmVmaW5lbWVudFNlcSB7zqkgQSA6IFR5cGUqfSBbUHJlb3JkZXIgQV0KICAgIChEIDogQWJzdHJhY3RIaXN0b3J5RG9tYWluIM6pIEEpIChIIDogU2V0IM6pKSB3aGVyZQogIHNlcSA6IE5hdCDihpIgQQogIHNvdW5kIDog4oiAIG4sIEgg4oqGIEQuzrMgKHNlcSBuKQogIG5lc3RlZCA6IOKIgCBuLCBzZXEgKG4gKyAxKSDiiaQgc2VxIG4KCi8tLSBbRm9vdHByaW50IEV4dGVuc2lvbl0gQSBgTmVzdGVkUmVmaW5lbWVudFNlcWAgcHJvZHVjZXMgbW9ub3RvbmljYWxseSBzaHJpbmtpbmcgb3V0ZXIKICAgIHVuaXQgc2V0cyBgQ19hbGcoc2VxIChuKzEpKSDiioYgQ19hbGcoc2VxIG4pYCB0aGF0IHJlbWFpbiBib3VuZGVkIGJlbG93IGJ5IGBDKihIKWAuIC0vCnRoZW9yZW0gbmVzdGVkX3JlZmluZW1lbnRfbW9ub3RvbmVfYW5kX2JvdW5kZWRfYmVsb3cge86pIFUgQSA6IFR5cGUqfSBbUHJlb3JkZXIgQV0KICAgIChEIDogQWJzdHJhY3RIaXN0b3J5RG9tYWluIM6pIEEpIChxIDogzqkg4oaSIFNldCBVKSB7SCA6IFNldCDOqX0KICAgIChSIDogTmVzdGVkUmVmaW5lbWVudFNlcSBEIEgpIChuIDogTmF0KSA6CiAgICBpZGVhbE91dGVyVW5pdHMgcSBIIOKKhiBhYnN0cmFjdE91dGVyVW5pdHMgRCBxIChSLnNlcSAobiArIDEpKSDiiKcKICAgIGFic3RyYWN0T3V0ZXJVbml0cyBEIHEgKFIuc2VxIChuICsgMSkpIOKKhiBhYnN0cmFjdE91dGVyVW5pdHMgRCBxIChSLnNlcSBuKSA6PQogIOKfqGFic3RyYWN0T3V0ZXJVbml0c19jb250YWluc19pZGVhbCBEIHEgKFIuc291bmQgKG4gKyAxKSksCiAgIGNlZ2FyX3JlZmluZW1lbnRfbW9ub3RvbmUgRCBxIChSLm5lc3RlZCBuKeKfqQoKLy0tIFtOZXcgQ291bnRlcmV4YW1wbGUgLyBXaXRuZXNzXSAqKlNvdW5kbmVzcyBBbG9uZSBEb2VzIE5PVCBJbXBseSBNb25vdG9uZSBTaHJpbmtpbmcqKjoKICAgIExldCBgzqkgPSBGaW4gM2AsIGBIID0gezB9YCwgYW5kIGBEYCBiZSB0aGUgaWRlbnRpdHkgR2Fsb2lzIGNvbm5lY3Rpb24gb24gYFNldCAoRmluIDMpYC4KICAgIEJvdGggYGHigoAgPSB7MCwgMX1gIGFuZCBgYeKCgSA9IHswLCAyfWAgYXJlIHNvdW5kIChgSCDiioYgYeKCgGAgYW5kIGBIIOKKhiBh4oKBYCksIHlldAogICAgYMKsIChh4oKBIOKKhiBh4oKAKWAgYW5kIGDCrCAoYeKCgCDiioYgYeKCgSlgLiBUaHVzLCBtb25vdG9uZSBDRUdBUiBzaHJpbmtpbmcgcmVxdWlyZXMgYW4gZXhwbGljaXQKICAgIG5lc3RpbmcvaW50ZXJzZWN0aW9uIHN0ZXAgKGBhJyA9IGEg4oqTIHJlZmApLCBub3QgbWVyZWx5IHNvdW5kbmVzcyEgLS8KdGhlb3JlbSBjb3VudGVyZXhhbXBsZV9zb3VuZF93aXRob3V0X25lc3Rpbmdfbm90X21vbm90b25lIDoKICAgIOKIgyAoSCBh4oKAIGHigoEgOiBTZXQgKEZpbiAzKSksCiAgICAgIEgg4oqGIGHigoAg4oinIEgg4oqGIGHigoEg4oinIMKsIChh4oKBIOKKhiBh4oKAKSDiiKcgwqwgKGHigoAg4oqGIGHigoEpIDo9IGJ5CiAgcmVmaW5lIOKfqHswfSwgezAsIDF9LCB7MCwgMn0sID9fLCA/XywgP18sID9f4p+pCiAgwrcgaW50cm8geCBoeDsgcncgW1NldC5tZW1fc2luZ2xldG9uX2lmZl0gYXQgaHg7IHN1YnN0IGh4OyBleGFjdCBPci5pbmwgcmZsCiAgwrcgaW50cm8geCBoeDsgcncgW1NldC5tZW1fc2luZ2xldG9uX2lmZl0gYXQgaHg7IHN1YnN0IGh4OyBleGFjdCBPci5pbmwgcmZsCiAgwrcgaW50cm8gaHN1YgogICAgaGF2ZSBoMiA6ICgyIDogRmluIDMpIOKIiCAoezAsIDF9IDogU2V0IChGaW4gMykpIDo9IGhzdWIgKE9yLmluciByZmwpCiAgICByY2FzZXMgaDIgd2l0aCBoMjAgfCBoMjEKICAgIMK3IGV4YWN0IGFic3VyZCBoMjAgKGJ5IGRlY2lkZSkKICAgIMK3IGV4YWN0IGFic3VyZCBoMjEgKGJ5IGRlY2lkZSkKICDCtyBpbnRybyBoc3ViCiAgICBoYXZlIGgxIDogKDEgOiBGaW4gMykg4oiIICh7MCwgMn0gOiBTZXQgKEZpbiAzKSkgOj0gaHN1YiAoT3IuaW5yIHJmbCkKICAgIHJjYXNlcyBoMSB3aXRoIGgxMCB8IGgxMgogICAgwrcgZXhhY3QgYWJzdXJkIGgxMCAoYnkgZGVjaWRlKQogICAgwrcgZXhhY3QgYWJzdXJkIGgxMiAoYnkgZGVjaWRlKQoKLy0hICMjIFBhcnQgMjogRmF1bHQtVG9sZXJhbnQgUHJvb2YtQ2FycnlpbmcgQWJzdHJhY3QgUHJ1bmluZyAtLwoKc2VjdGlvbiBBYnN0cmFjdEZUUHJ1bmluZwoKdmFyaWFibGUge86pIFUgQSBDIM65IDogVHlwZSp9IFtQcmVvcmRlciBBXSBbRGVjaWRhYmxlRXEgQ10gW0RlY2lkYWJsZUVxIM65XQoKLy0tIFtOZXcgUHJvcG9zaXRpb25dICoqQWJzdHJhY3QgQmxvY2sgRGlzam9pbnRuZXNzIGZyb20gYEhfa157Y2F1c2V9KEcpYCoqOgogICAgSWYgYW4gYWJzdHJhY3QgYmxvY2sgYGIgOiBBYCBoYXMgYSBgKGsrMSlgLWNhdXNlLWRpc2pvaW50IHdpdG5lc3Mgc2V0IGBXIOKKhiBHYCBzdWNoIHRoYXQKICAgIGV2ZXJ5IGB3IOKIiCBXYCBpcyBkaXNqb2ludCBmcm9tIGBELs6zIGJgIChgRGlzam9pbnQgKEQuzrMgYikgKFMgdylgKSwgdGhlbiB0aGUgZW50aXJlCiAgICBjb25jcmV0ZSBibG9jayBgRC7OsyBiYCBpcyBkaXNqb2ludCBmcm9tIGBIX2tee2NhdXNlfShHKWAg4oCUIHdpdGhvdXQgaW5zcGVjdGluZyBpbmRpdmlkdWFsCiAgICBoaXN0b3JpZXMgaW5zaWRlIGBELs6zIGJgISAtLwp0aGVvcmVtIGFic3RyYWN0X2tGYXVsdF9ibG9ja19kaXNqb2ludF9vZl93aXRuZXNzZXMKICAgIChEIDogQWJzdHJhY3RIaXN0b3J5RG9tYWluIM6pIEEpIChDTSA6IENhdXNlTW9kZWwgQyDOuSkKICAgIChtb2RlbFNwYWNlIDogU2V0IM6pKSAoUyA6IM65IOKGkiBTZXQgzqkpIChHIDogRmluc2V0IM65KSAoayA6IE5hdCkKICAgIChiIDogQSkgKFcgOiBGaW5zZXQgzrkpCiAgICAoaFdHIDogVyDiioYgRykKICAgIChoY2FyZCA6IGsgKyAxIOKJpCBXLmNhcmQpCiAgICAoaGRpc2ogOiBQYWlyd2lzZUNhdXNlRGlzam9pbnQgQ00gVykKICAgIChoYmxvY2tSZWYgOiDiiIAgdyDiiIggVywgRGlzam9pbnQgKEQuzrMgYikgKFMgdykpIDoKICAgIERpc2pvaW50IChjYXVzZUZhdWx0SGlzdG9yaWVzIENNIG1vZGVsU3BhY2UgUyBHIGspIChELs6zIGIpIDo9IGJ5CiAgcncgW1NldC5kaXNqb2ludF9sZWZ0XQogIGludHJvIGggaGggaGIKICBydyBbY2F1c2VfZmF1bHRfaWZmX3NldF9jb3Zlcl9jYXVzZXNdIGF0IGhoCiAgcmNhc2VzIGhoIHdpdGgg4p+oXywgRiwgaEZDLCBoRmNhcmQsIGhjb3bin6kKICBoYXZlIGhXc3ViViA6IFcg4oqGIHZpb2xhdGVkRXZpZGVuY2UgUyBHIGggOj0gYnkKICAgIGludHJvIHcgaHcKICAgIHJ3IFttZW1fdmlvbGF0ZWRFdmlkZW5jZV0KICAgIGV4YWN0IOKfqGhXRyBodywgU2V0LmRpc2pvaW50X2xlZnQubXAgKGhibG9ja1JlZiB3IGh3KSBoYuKfqQogIGV4YWN0IHBpZ2VvbmhvbGVfY2F1c2VfZGlzam9pbnRfbm90X2NvdmVyZWQgQ00gaGNhcmQgaGRpc2ogaEZDIGhGY2FyZCAoaFdzdWJWLnRyYW5zIGhjb3YpCgovLS0gW05ldyBQcm9wb3NpdGlvbl0gKipTb3VuZCBGYXVsdC1Ub2xlcmFudCBQcm9vZi1DYXJyeWluZyBBYnN0cmFjdCBQcnVuaW5nKio6CiAgICBTdGFydGluZyBmcm9tIGFueSBzb3VuZCBhYnN0cmFjdCBvdXRlciBzdGF0ZSBgYWAgKGBIX2tee2NhdXNlfShHKSDiioYgRC7OsyBhYCksIHBydW5pbmcKICAgIGFueSBhYnN0cmFjdCBzdWItYmxvY2sgYGJgIGVxdWlwcGVkIHdpdGggYSBgKGsrMSlgLWNhdXNlLWRpc2pvaW50IHdpdG5lc3Mgc2V0IGBXIOKKhiBHYAogICAgc3RyaWN0bHkgcHJlc2VydmVzIGBDX2tee2NhdXNlfShHKSDiioYgcHJvaiBxIChELs6zIGEgXCBELs6zIGIpYC4gLS8KdGhlb3JlbSBhYnN0cmFjdF9rRmF1bHRfcHJ1bmluZ19zb3VuZAogICAgKEQgOiBBYnN0cmFjdEhpc3RvcnlEb21haW4gzqkgQSkgKENNIDogQ2F1c2VNb2RlbCBDIM65KQogICAgKHEgOiDOqSDihpIgU2V0IFUpIChtb2RlbFNwYWNlIDogU2V0IM6pKSAoUyA6IM65IOKGkiBTZXQgzqkpIChHIDogRmluc2V0IM65KSAoayA6IE5hdCkKICAgIHthIGIgOiBBfSAoVyA6IEZpbnNldCDOuSkKICAgIChoY292IDogY2F1c2VGYXVsdEhpc3RvcmllcyBDTSBtb2RlbFNwYWNlIFMgRyBrIOKKhiBELs6zIGEpCiAgICAoaFdHIDogVyDiioYgRykKICAgIChoY2FyZCA6IGsgKyAxIOKJpCBXLmNhcmQpCiAgICAoaGRpc2ogOiBQYWlyd2lzZUNhdXNlRGlzam9pbnQgQ00gVykKICAgIChoYmxvY2tSZWYgOiDiiIAgdyDiiIggVywgRGlzam9pbnQgKEQuzrMgYikgKFMgdykpIDoKICAgIGNhdXNlRmF1bHRPdXRlclVuaXRzIENNIHEgbW9kZWxTcGFjZSBTIEcgayDiioYgcHJvaiBxIChELs6zIGEgXCBELs6zIGIpIDo9CiAgc2FmZV9wcnVuaW5nX3N1ZmZpY2llbnQgRCBxIGhjb3YKICAgIChhYnN0cmFjdF9rRmF1bHRfYmxvY2tfZGlzam9pbnRfb2Zfd2l0bmVzc2VzIEQgQ00gbW9kZWxTcGFjZSBTIEcgayBiIFcgaFdHIGhjYXJkIGhkaXNqIGhibG9ja1JlZikKCmVuZCBBYnN0cmFjdEZUUHJ1bmluZwoKLy0tIFtOZXcgQ291bnRlcmV4YW1wbGUgLyBXaXRuZXNzXSAqKkNvYXJzZSBBYnN0cmFjdGlvbiBCbG9ja3MgRmF1bHQtVG9sZXJhbnQgUHJ1bmluZyoqOgogICAgU3VwcG9zZSBgzqkgPSBGaW4gMmAsIGBoID0gMGAgc2F0aXNmaWVzIGFsbCBldmlkZW5jZSBgUyB3ID0gezB9YCB3aGlsZSBgaCA9IDFgIGlzIHJlZnV0ZWQKICAgIGJ5IGBrICsgMSA9IDJgIGNhdXNlLWRpc2pvaW50IHdpdG5lc3NlcyBgezAsIDF9YC4gSWYgYW4gYWJzdHJhY3QgYmxvY2sgYGJgIGlzIHRvbyBjb2Fyc2UKICAgIChgzrMgYiA9IHswLCAxfWApLCB0aGVuIE5PIHdpdG5lc3MgYHdgIGlzIGRpc2pvaW50IGZyb20gYM6zIGJgIChgwqwgRGlzam9pbnQgKM6zIGIpIChTIHcpYCksCiAgICBzbyBhYnN0cmFjdCBwcnVuaW5nIGNhbm5vdCBlbGltaW5hdGUgYGggPSAxYCB1bnRpbCBDRUdBUiBzcGxpdHMgYGJgIGludG8gYHswfWAgYW5kIGB7MX1gISAtLwp0aGVvcmVtIGNvdW50ZXJleGFtcGxlX2NvYXJzZV9hYnN0cmFjdGlvbl9ibG9ja3NfZnRfcHJ1bmluZyA6CiAgICDiiIMgKM6zYiA6IFNldCAoRmluIDIpKSAoUyA6IEZpbiAyIOKGkiBTZXQgKEZpbiAyKSksCiAgICAgICjiiIAgdyA6IEZpbiAyLCAoMSA6IEZpbiAyKSDiiIkgUyB3KSDiiKcKICAgICAgKOKIgCB3IDogRmluIDIsIMKsIERpc2pvaW50IM6zYiAoUyB3KSkgOj0gYnkKICByZWZpbmUg4p+oU2V0LnVuaXYsIGZ1biBfID0+IHswfSwgP18sID9f4p+pCiAgwrcgaW50cm8gdyBoCiAgICBydyBbU2V0Lm1lbV9zaW5nbGV0b25faWZmXSBhdCBoCiAgICBleGFjdCBhYnN1cmQgaCAoYnkgZGVjaWRlKQogIMK3IGludHJvIHcgaGRpc2oKICAgIGV4YWN0IFNldC5kaXNqb2ludF9sZWZ0Lm1wIGhkaXNqIChTZXQubWVtX3VuaXYgMCkgKFNldC5tZW1fc2luZ2xldG9uIDApCgplbmQgRm9vdHByaW50V2VmdE1hdGguUGhhc2UyLlNvdW5kQWNjZWxlcmF0aW9uCg==
+import Mathlib.Data.Set.Basic
+import Mathlib.Data.Finset.Basic
+import Mathlib.Order.GaloisConnection.Basic
+import FootprintWeftMath.Basic
+import FootprintWeftMath.Advanced.ThemeA_AbstractInterpretation
+import FootprintWeftMath.Phase2.Phase2_02_CommonCauseFaultModels
+import FootprintWeftMath.Phase2.Phase2_03_FaultTolerantProofCarrying
+
+/-!
+# Phase 2 / Research 4: Sound Abstract Acceleration, Proof-Carrying Pruning & CEGAR
+
+Addresses Issue #190 (Comment 7807486798) critique of Phase 1 Theme A & connects Abstract
+Interpretation directly to Fault-Tolerant Proof-Carrying Exclusion:
+1. **Explicitly separates CEGAR Soundness vs Monotone Refinement**:
+   - Proves `counterexample_sound_without_nesting_not_monotone`: two sound abstractions
+     `H ⊆ γ a₀` and `H ⊆ γ a₁` do NOT automatically satisfy `γ a₁ ⊆ γ a₀` unless explicit
+     nesting (`a₁ ≤ a₀`) is maintained!
+   - Defines `NestedRefinementSeq` requiring BOTH soundness (`H ⊆ γ (a n)`) and nesting
+     (`a (n + 1) ≤ a n`), proving monotone shrinking bounded below by `C*(H)`.
+2. **Proof-Carrying Abstract Pruning Under Common-Cause Faults**:
+   - Proves `abstract_kFault_pruning_sound`: If an abstract block `b` has a verified
+     `(k+1)`-cause-disjoint refutation (`∀ w ∈ W, Disjoint (γ b) (S w)`), then pruning
+     `γ b` from `γ a` preserves `H_k^{cause}(G) ⊆ γ a \ γ b` **without enumerating any
+     individual histories**!
+3. **Negative Result (Coarse Abstraction Loses Fault-Tolerant Pruning)**:
+   - Proves `counterexample_coarse_abstraction_blocks_ft_pruning`: If `γ b` merges a
+     refuted history with a surviving history, NO sound abstract refuter can prune `b`
+     until CEGAR splits `b`.
+
+## Epistemic Classification
+- **Known Theorem Application**: Nested abstract refinement sequences in CEGAR (Clarke et al. 2000).
+- **Footprint Extension**: Lifting proof-carrying pruning from `k = 0` to `CauseModel` with
+  `(k+1)`-cause-disjoint abstract-block refutation.
+- **New Proposition / Theorem**:
+  1. `nested_refinement_monotone_and_bounded_below`
+  2. `abstract_kFault_block_disjoint_of_witnesses`
+  3. `abstract_kFault_pruning_sound`
+- **New Counterexample / Witness**:
+  1. `counterexample_sound_without_nesting_not_monotone`
+  2. `counterexample_coarse_abstraction_blocks_ft_pruning`
+-/
+
+namespace FootprintWeftMath.Phase2.SoundAcceleration
+
+open FootprintWeftMath
+open FootprintWeftMath.Advanced.ThemeA
+open FootprintWeftMath.Phase2.CommonCauseFaults
+open FootprintWeftMath.Phase2.FaultTolerantPCE
+
+/-! ## Part 1: Strict Separation of Soundness vs Monotone Refinement (Addressing Audit) -/
+
+/-- A **Nested Sound Refinement Sequence** explicitly requires BOTH:
+    (1) soundness at every step (`H ⊆ D.γ (seq n)`), AND
+    (2) monotone nesting (`seq (n + 1) ≤ seq n`). -/
+structure NestedRefinementSeq {Ω A : Type*} [Preorder A]
+    (D : AbstractHistoryDomain Ω A) (H : Set Ω) where
+  seq : Nat → A
+  sound : ∀ n, H ⊆ D.γ (seq n)
+  nested : ∀ n, seq (n + 1) ≤ seq n
+
+/-- [Footprint Extension] A `NestedRefinementSeq` produces monotonically shrinking outer
+    unit sets `C_alg(seq (n+1)) ⊆ C_alg(seq n)` that remain bounded below by `C*(H)`. -/
+theorem nested_refinement_monotone_and_bounded_below {Ω U A : Type*} [Preorder A]
+    (D : AbstractHistoryDomain Ω A) (q : Ω → Set U) {H : Set Ω}
+    (R : NestedRefinementSeq D H) (n : Nat) :
+    idealOuterUnits q H ⊆ abstractOuterUnits D q (R.seq (n + 1)) ∧
+    abstractOuterUnits D q (R.seq (n + 1)) ⊆ abstractOuterUnits D q (R.seq n) :=
+  ⟨abstractOuterUnits_contains_ideal D q (R.sound (n + 1)),
+   cegar_refinement_monotone D q (R.nested n)⟩
+
+/-- [New Counterexample / Witness] **Soundness Alone Does NOT Imply Monotone Shrinking**:
+    Let `Ω = Fin 3`, `H = {0}`, and `D` be the identity Galois connection on `Set (Fin 3)`.
+    Both `a₀ = {0, 1}` and `a₁ = {0, 2}` are sound (`H ⊆ a₀` and `H ⊆ a₁`), yet
+    `¬ (a₁ ⊆ a₀)` and `¬ (a₀ ⊆ a₁)`. Thus, monotone CEGAR shrinking requires an explicit
+    nesting/intersection step (`a' = a ⊓ ref`), not merely soundness! -/
+theorem counterexample_sound_without_nesting_not_monotone :
+    ∃ (H a₀ a₁ : Set (Fin 3)),
+      H ⊆ a₀ ∧ H ⊆ a₁ ∧ ¬ (a₁ ⊆ a₀) ∧ ¬ (a₀ ⊆ a₁) := by
+  refine ⟨{0}, {0, 1}, {0, 2}, ?_, ?_, ?_, ?_⟩
+  · intro x hx; rw [Set.mem_singleton_iff] at hx; subst hx; exact Or.inl rfl
+  · intro x hx; rw [Set.mem_singleton_iff] at hx; subst hx; exact Or.inl rfl
+  · intro hsub
+    have h2 : (2 : Fin 3) ∈ ({0, 1} : Set (Fin 3)) := hsub (Or.inr rfl)
+    rcases h2 with h20 | h21
+    · exact absurd h20 (by decide)
+    · exact absurd h21 (by decide)
+  · intro hsub
+    have h1 : (1 : Fin 3) ∈ ({0, 2} : Set (Fin 3)) := hsub (Or.inr rfl)
+    rcases h1 with h10 | h12
+    · exact absurd h10 (by decide)
+    · exact absurd h12 (by decide)
+
+/-! ## Part 2: Fault-Tolerant Proof-Carrying Abstract Pruning -/
+
+section AbstractFTPruning
+
+variable {Ω U A C ι : Type*} [Preorder A] [DecidableEq C] [DecidableEq ι]
+
+/-- [New Proposition] **Abstract Block Disjointness from `H_k^{cause}(G)`**:
+    If an abstract block `b : A` has a `(k+1)`-cause-disjoint witness set `W ⊆ G` such that
+    every `w ∈ W` is disjoint from `D.γ b` (`Disjoint (D.γ b) (S w)`), then the entire
+    concrete block `D.γ b` is disjoint from `H_k^{cause}(G)` — without inspecting individual
+    histories inside `D.γ b`! -/
+theorem abstract_kFault_block_disjoint_of_witnesses
+    (D : AbstractHistoryDomain Ω A) (CM : CauseModel C ι)
+    (modelSpace : Set Ω) (S : ι → Set Ω) (G : Finset ι) (k : Nat)
+    (b : A) (W : Finset ι)
+    (hWG : W ⊆ G)
+    (hcard : k + 1 ≤ W.card)
+    (hdisj : PairwiseCauseDisjoint CM W)
+    (hblockRef : ∀ w ∈ W, Disjoint (D.γ b) (S w)) :
+    Disjoint (causeFaultHistories CM modelSpace S G k) (D.γ b) := by
+  rw [Set.disjoint_left]
+  intro h hh hb
+  rw [cause_fault_iff_set_cover_causes] at hh
+  rcases hh with ⟨_, F, hFC, hFcard, hcov⟩
+  have hWsubV : W ⊆ violatedEvidence S G h := by
+    intro w hw
+    rw [mem_violatedEvidence]
+    exact ⟨hWG hw, Set.disjoint_left.mp (hblockRef w hw) hb⟩
+  exact pigeonhole_cause_disjoint_not_covered CM hcard hdisj hFC hFcard (hWsubV.trans hcov)
+
+/-- [New Proposition] **Sound Fault-Tolerant Proof-Carrying Abstract Pruning**:
+    Starting from any sound abstract outer state `a` (`H_k^{cause}(G) ⊆ D.γ a`), pruning
+    any abstract sub-block `b` equipped with a `(k+1)`-cause-disjoint witness set `W ⊆ G`
+    strictly preserves `C_k^{cause}(G) ⊆ proj q (D.γ a \ D.γ b)`. -/
+theorem abstract_kFault_pruning_sound
+    (D : AbstractHistoryDomain Ω A) (CM : CauseModel C ι)
+    (q : Ω → Set U) (modelSpace : Set Ω) (S : ι → Set Ω) (G : Finset ι) (k : Nat)
+    {a b : A} (W : Finset ι)
+    (hcov : causeFaultHistories CM modelSpace S G k ⊆ D.γ a)
+    (hWG : W ⊆ G)
+    (hcard : k + 1 ≤ W.card)
+    (hdisj : PairwiseCauseDisjoint CM W)
+    (hblockRef : ∀ w ∈ W, Disjoint (D.γ b) (S w)) :
+    causeFaultOuterUnits CM q modelSpace S G k ⊆ proj q (D.γ a \ D.γ b) :=
+  safe_pruning_sufficient D q hcov
+    (abstract_kFault_block_disjoint_of_witnesses D CM modelSpace S G k b W hWG hcard hdisj hblockRef)
+
+end AbstractFTPruning
+
+/-- [New Counterexample / Witness] **Coarse Abstraction Blocks Fault-Tolerant Pruning**:
+    Suppose `Ω = Fin 2`, `h = 0` satisfies all evidence `S w = {0}` while `h = 1` is refuted
+    by `k + 1 = 2` cause-disjoint witnesses `{0, 1}`. If an abstract block `b` is too coarse
+    (`γ b = {0, 1}`), then NO witness `w` is disjoint from `γ b` (`¬ Disjoint (γ b) (S w)`),
+    so abstract pruning cannot eliminate `h = 1` until CEGAR splits `b` into `{0}` and `{1}`! -/
+theorem counterexample_coarse_abstraction_blocks_ft_pruning :
+    ∃ (γb : Set (Fin 2)) (S : Fin 2 → Set (Fin 2)),
+      (∀ w : Fin 2, (1 : Fin 2) ∉ S w) ∧
+      (∀ w : Fin 2, ¬ Disjoint γb (S w)) := by
+  refine ⟨Set.univ, fun _ => {0}, ?_, ?_⟩
+  · intro w h
+    rw [Set.mem_singleton_iff] at h
+    exact absurd h (by decide)
+  · intro w hdisj
+    exact Set.disjoint_left.mp hdisj (Set.mem_univ 0) (Set.mem_singleton 0)
+
+end FootprintWeftMath.Phase2.SoundAcceleration
