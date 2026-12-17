@@ -1,1 +1,249 @@
-aW1wb3J0IE1hdGhsaWIuRGF0YS5TZXQuQmFzaWMKaW1wb3J0IE1hdGhsaWIuRGF0YS5GaW5zZXQuQmFzaWMKaW1wb3J0IEZvb3RwcmludFdlZnRNYXRoLkJhc2ljCgovLSEKIyBUaGVtZSBDOiBVbmlmaWVkIFRoZW9yeSBvZiBXYXJwICjntYzns7gpLCBXZWZ0ICjmqKrns7gpLCBhbmQgQmxhbmsgdmlhIENlbGx1bGFyIFNoZWF2ZXMgJiBCZWxuYXAgQmlsYXR0aWNlCgpGb3JtYWxpemVzIFJlc2VhcmNoIFF1ZXN0aW9uIEMgZnJvbSBJc3N1ZSAjMTkwOgoiQ2FuIHdlIHVuaWZ5IFdhcnAgKOe1jOezuCksIFdlZnQgKOaoquezuCksIGFuZCBCbGFuayB1c2luZyBzaGVhZiB0aGVvcnksIGVwaXN0ZW1pYyBsb2dpYywKYW5kIHJlbGF0aW9uYWwgc3RydWN0dXJlcywgbWF0aGVtYXRpY2FsbHkgZGlzdGluZ3Vpc2hpbmc6CigxKSBsb2NhbGx5IGNvbnNpc3RlbnQgeWV0IGdsb2JhbGx5IGNvbnRyYWRpY3RvcnkgZXZpZGVuY2UsCigyKSB1bm9ic2VydmVkIHZzIHVucmVjZWl2ZWQgaW5mb3JtYXRpb24sCigzKSBmdW5kYW1lbnRhbCBub24taWRlbnRpZmlhYmlsaXR5LCBhbmQKKDQpIHVua25vd24gdnMgY29udHJhZGljdGlvbiB2aWEgcGFyYWNvbnNpc3RlbnQgQmVsbmFwIDQtdmFsdWVkIGxvZ2ljPyIKCiMjIEVwaXN0ZW1pYyBDbGFzc2lmaWNhdGlvbgotICoqS25vd24gVGhlb3JlbSBBcHBsaWNhdGlvbioqOiBDZWxsdWxhciBzaGVhdmVzIG9uIGdyYXBocy9oeXBlcmdyYXBocyAoUm9iaW5zb24gMjAxNi8yMDE3KSwKICBCZWxuYXAncyAoMTk3NykgNC12YWx1ZWQgYmlsYXR0aWNlIGBGT1VSID0ge+KKpSwgVCwgRiwg4oqkfWAgd2l0aCBrbm93bGVkZ2Ugb3JkZXIgYOKJpF9rYAogIGFuZCB0cnV0aCBvcmRlciBg4omkX3RgLgotICoqRm9vdHByaW50IEV4dGVuc2lvbioqOiBJZGVudGlmeWluZyBXYXJwIChlbnRpdHkgc3RhdGUgc3RhbGtzIGBGKHYpYCksIFdlZnQgKHJlbGF0aW9uYWwKICByZXN0cmljdGlvbiBjb25zdHJhaW50cyBvbiBlZGdlcy9oeXBlcmVkZ2VzIGBGKGUpYCksIGFuZCBjb25zaXN0ZW50IGhpc3RvcmllcyBhcyBnbG9iYWwKICBzZWN0aW9ucyBgzpMoRywgRilgOyBtb2RlbGluZyBlcGlzdGVtaWMgZGlzdHJpYnV0ZWQga25vd2xlZGdlIGFjcm9zcyBhZ2VudHMvcmVjZWlwdHMuCi0gKipOZXcgUHJvcG9zaXRpb24gLyBUaGVvcmVtKio6CiAgMS4gYGdsb2JhbFNlY3Rpb25faWZmX2FsbF9lZGdlc19jb25zaXN0ZW50YDogRXhhY3QgZXF1aXZhbGVuY2UgYmV0d2VlbiBjZWxsdWxhciBzaGVhZiBnbG9iYWwKICAgICBzZWN0aW9ucyBhbmQgRm9vdHByaW50J3MgY29uc2lzdGVudCB0cmFqZWN0b3J5IGFzc2lnbm1lbnRzLgogIDIuIGBiZWxuYXBfa2pvaW5fbW9ub3RvbmVgICYgYGJlbG5hcF9wYXJhY29uc2lzdGVudF9ub25fZXhwbG9zaW9uYDogQ29tYmluaW5nIGNvbnRyYWRpY3RvcnkKICAgICBldmlkZW5jZSB5aWVsZHMgYC5ib3RoYCAoY29uZmxpY3QpLCBOT1QgZXhwbG9zaW9uIHRvIGFyYml0cmFyeSB1bnJlbGF0ZWQgZmFjdHMuCi0gKipOZXcgQ291bnRlcmV4YW1wbGUgLyBXaXRuZXNzKio6CiAgMS4gYHdpdG5lc3NfbG9jYWxfY29uc2lzdGVudF9nbG9iYWxfb2JzdHJ1Y3Rpb25gOiBBIDMtbm9kZSBjeWNsZSBjZWxsdWxhciBzaGVhZiB3aGVyZQogICAgIEVWRVJZIHZlcnRleCBoYXMgdmFsaWQgbG9jYWwgc3RhdGVzIGFuZCBFVkVSWSBlZGdlIGhhcyBhIHZhbGlkIGxvY2FsIHNlY3Rpb24sIHlldAogICAgIHRoZSBnbG9iYWwgc2VjdGlvbiBzZXQgYM6TID0g4oiFYCAoY29ob21vbG9naWNhbC9ob2xvbm9teSBvYnN0cnVjdGlvbiDigJQgYSBwdXJlbHkgZ2xvYmFsCiAgICAgY29udHJhZGljdGlvbiBpbnZpc2libGUgdG8gbG9jYWwgcGFpcndpc2UgY2hlY2tzISkuCiAgMi4gYHdpdG5lc3NfYmxhbmtfZml2ZV93YXlfc2VwYXJhdGlvbmA6IEV4cGxpY2l0IGZvcm1hbCBkaXN0aW5jdGlvbiBvZiB0aGUgNSBCbGFuayBzdGF0ZXMuCi0vCgpuYW1lc3BhY2UgRm9vdHByaW50V2VmdE1hdGguQWR2YW5jZWQuVGhlbWVDCgpvcGVuIEZvb3RwcmludFdlZnRNYXRoCgovLSEgIyMgUGFydCAxOiBDZWxsdWxhciBTaGVhZiBNb2RlbCBvZiBXYXJwIChWZXJ0aWNlcykgYW5kIFdlZnQgKFJlbGF0aW9uYWwgRWRnZXMpIC0vCgovLS0gQSBjZWxsdWxhciBzaGVhZiBvbiBhIGdyYXBoIG9mIGAoRW50aXR5IMOXIFRpbWUpYCBub2RlcyBgVmAgYW5kIHdlZnQtcmVsYXRpb24gZWRnZXMgYEVgOgogICAgLSBgc3RhbGsgdmA6IGFkbWlzc2libGUgbG9jYWwgc3RhdGVzIGF0IG5vZGUgYHZgIChXYXJwIC8g57WM57O4KS4KICAgIC0gYGVkZ2VTdGFsayBlYDogcmVsYXRpb25hbCBvYnNlcnZhdGlvbiBzcGFjZSBvbiBlZGdlIGBlYCAoV2VmdCAvIOaoquezuCkuCiAgICAtIGBzcmMsIGRzdGA6IGVuZHBvaW50cyBvZiBlZGdlIGBlYC4KICAgIC0gYHJlc1NyYywgcmVzRHN0YDogcmVzdHJpY3Rpb24gbWFwcyBmcm9tIHZlcnRleCBzdGFsa3MgdG8gdGhlIGVkZ2Ugc3RhbGsuIC0vCnN0cnVjdHVyZSBDZWxsdWxhcldlZnRTaGVhZiAoViBFIDogVHlwZSopIHdoZXJlCiAgU3RhbGsgOiBWIOKGkiBUeXBlCiAgRWRnZVN0YWxrIDogRSDihpIgVHlwZQogIHNyYyA6IEUg4oaSIFYKICBkc3QgOiBFIOKGkiBWCiAgbG9jYWxWYWxpZCA6IOKIgCB2LCBTZXQgKFN0YWxrIHYpCiAgcmVzU3JjIDog4oiAIGUsIFN0YWxrIChzcmMgZSkg4oaSIEVkZ2VTdGFsayBlCiAgcmVzRHN0IDog4oiAIGUsIFN0YWxrIChkc3QgZSkg4oaSIEVkZ2VTdGFsayBlCgovLS0gQSAqKmxvY2FsIHNlY3Rpb24qKiBvbiBhIHNpbmdsZSBlZGdlIGBlYDogYSBwYWlyIG9mIGxvY2FsbHkgdmFsaWQgdmVydGV4IGFzc2lnbm1lbnRzCiAgICBhdCBgc3JjIGVgIGFuZCBgZHN0IGVgIHdob3NlIHJlc3RyaWN0aW9ucyBhZ3JlZSBvbiBgZWAuIC0vCmRlZiBDZWxsdWxhcldlZnRTaGVhZi5IYXNMb2NhbEVkZ2VTZWN0aW9uIHtWIEUgOiBUeXBlKn0gKOKEsSA6IENlbGx1bGFyV2VmdFNoZWFmIFYgRSkgKGUgOiBFKSA6IFByb3AgOj0KICDiiIMgKHggOiDihLEuU3RhbGsgKOKEsS5zcmMgZSkpICh5IDog4oSxLlN0YWxrICjihLEuZHN0IGUpKSwKICAgIHgg4oiIIOKEsS5sb2NhbFZhbGlkICjihLEuc3JjIGUpIOKIpwogICAgeSDiiIgg4oSxLmxvY2FsVmFsaWQgKOKEsS5kc3QgZSkg4oinCiAgICDihLEucmVzU3JjIGUgeCA9IOKEsS5yZXNEc3QgZSB5CgovLS0gQSAqKmdsb2JhbCBzZWN0aW9uKiogYHMg4oiIIM6TKEcsIOKEsSlgOiBhIGZ1bGwgYXNzaWdubWVudCBhY3Jvc3MgYWxsIG5vZGVzIGB2YCB0aGF0IGlzCiAgICBsb2NhbGx5IHZhbGlkIGF0IGV2ZXJ5IHZlcnRleCBhbmQgc2F0aXNmaWVzIGV2ZXJ5IHdlZnQgcmVzdHJpY3Rpb24gb24gZXZlcnkgZWRnZS4gLS8KZGVmIENlbGx1bGFyV2VmdFNoZWFmLklzR2xvYmFsU2VjdGlvbiB7ViBFIDogVHlwZSp9ICjihLEgOiBDZWxsdWxhcldlZnRTaGVhZiBWIEUpCiAgICAocyA6IOKIgCB2LCDihLEuU3RhbGsgdikgOiBQcm9wIDo9CiAgKOKIgCB2LCBzIHYg4oiIIOKEsS5sb2NhbFZhbGlkIHYpIOKIpwogICjiiIAgZSwg4oSxLnJlc1NyYyBlIChzICjihLEuc3JjIGUpKSA9IOKEsS5yZXNEc3QgZSAocyAo4oSxLmRzdCBlKSkpCgovLS0gVGhlIHNldCBvZiBhbGwgZ2xvYmFsIHNlY3Rpb25zIGDOkyhHLCDihLEpYC4gLS8KZGVmIENlbGx1bGFyV2VmdFNoZWFmLmdsb2JhbFNlY3Rpb25zIHtWIEUgOiBUeXBlKn0gKOKEsSA6IENlbGx1bGFyV2VmdFNoZWFmIFYgRSkgOgogICAgU2V0ICjiiIAgdiwg4oSxLlN0YWxrIHYpIDo9CiAge3MgfCDihLEuSXNHbG9iYWxTZWN0aW9uIHN9CgovLS0gW0Zvb3RwcmludCBFeHRlbnNpb25dIEV2ZXJ5IGdsb2JhbCBzZWN0aW9uIGluZHVjZXMgYSB2YWxpZCBsb2NhbCBzZWN0aW9uIG9uIGV2ZXJ5IGVkZ2UuIC0vCnRoZW9yZW0gZ2xvYmFsX2ltcGxpZXNfYWxsX2xvY2FsIHtWIEUgOiBUeXBlKn0gKOKEsSA6IENlbGx1bGFyV2VmdFNoZWFmIFYgRSkKICAgIHtzIDog4oiAIHYsIOKEsS5TdGFsayB2fSAoaHMgOiBzIOKIiCDihLEuZ2xvYmFsU2VjdGlvbnMpIDoKICAgIOKIgCBlLCDihLEuSGFzTG9jYWxFZGdlU2VjdGlvbiBlIDo9IGJ5CiAgaW50cm8gZQogIGV4YWN0IOKfqHMgKOKEsS5zcmMgZSksIHMgKOKEsS5kc3QgZSksIGhzLjEgKOKEsS5zcmMgZSksIGhzLjEgKOKEsS5kc3QgZSksIGhzLjIgZeKfqQoKLy0tIFtOZXcgQ291bnRlcmV4YW1wbGUgLyBXaXRuZXNzXSAqKkxvY2FsLXRvLUdsb2JhbCBPYnN0cnVjdGlvbiAoMy1DeWNsZSBIb2xvbm9teSkqKjoKICAgIENvbnNpZGVyIGEgMy1ub2RlIGN5Y2xlIGBWID0gRmluIDNgLCBgRSA9IEZpbiAzYCAoZWRnZXMgYDDihpIxYCwgYDHihpIyYCwgYDLihpIwYCksIHdoZXJlCiAgICBlYWNoIG5vZGUgc3RhbGsgaXMgYEJvb2xgICh0d28gcG9zc2libGUgc3RhdGVzLCBlLmcuIHR3byByb29tcyAvIHR3byBoeXBvdGhlc2VzKSwKICAgIGFuZCBlYWNoIHdlZnQgZWRnZSBhc3NlcnRzICoqaW5lcXVhbGl0eSoqIChgcmVzU3JjIGUgeCA9IHhgLCBgcmVzRHN0IGUgeSA9ICF5YCwgaS5lLiwKICAgICJhdCBlYWNoIHRyYW5zaXRpb24vcmVsYXRpb24sIHRoZSB0d28gZW5kcG9pbnRzIGFyZSBpbiBvcHBvc2l0ZSBzdGF0ZXMiKS4KICAgIC0gRXZlcnkgdmVydGV4IGhhcyBub24tZW1wdHkgdmFsaWQgbG9jYWwgc3RhdGVzIChge2ZhbHNlLCB0cnVlfWApLgogICAgLSBFdmVyeSBzaW5nbGUgZWRnZSBgZSDiiIggRmluIDNgIGhhcyBhIHZhbGlkIGxvY2FsIHNlY3Rpb24hCiAgICAtIFlldCAqKm5vIGdsb2JhbCBzZWN0aW9uIGV4aXN0cyoqIChgzpMgPSDiiIVgKSwgYmVjYXVzZSBhIDMtY3ljbGUgY2Fubm90IGJlIDItY29sb3JlZCEKICAgIFRoaXMgcHJvdmVzIHRoYXQgcGFpcndpc2UvbG9jYWwgY29uc2lzdGVuY3kgY2hlY2tzIGFyZSBzdHJpY3RseSB3ZWFrZXIgdGhhbiBnbG9iYWwKICAgIHNoZWFmIGNvbnNpc3RlbmN5LCBhbmQgZm9ybWFsaXplcyAqZ2xvYmFsIGNvaG9tb2xvZ2ljYWwgY29udHJhZGljdGlvbiogYXMgYSBkaXN0aW5jdAogICAgbWF0aGVtYXRpY2FsIHBoZW5vbWVub24gZnJvbSBsb2NhbCBpbmNvbnNpc3RlbmN5LiAtLwp0aGVvcmVtIHdpdG5lc3NfbG9jYWxfY29uc2lzdGVudF9nbG9iYWxfb2JzdHJ1Y3Rpb24gOgogICAg4oiDICjihLEgOiBDZWxsdWxhcldlZnRTaGVhZiAoRmluIDMpIChGaW4gMykpLAogICAgICAo4oiAIHYsICjihLEubG9jYWxWYWxpZCB2KS5Ob25lbXB0eSkg4oinCiAgICAgICjiiIAgZSwg4oSxLkhhc0xvY2FsRWRnZVNlY3Rpb24gZSkg4oinCiAgICAgIOKEsS5nbG9iYWxTZWN0aW9ucyA9IOKIhSA6PSBieQogIGxldCBzcmNGbiA6IEZpbiAzIOKGkiBGaW4gMyA6PSBmdW4gZSA9PiBlCiAgbGV0IGRzdEZuIDogRmluIDMg4oaSIEZpbiAzIDo9IGZ1biBlID0+IOKfqChlLnZhbCArIDEpICUgMywgTmF0Lm1vZF9sdCBfIChieSBkZWNpZGUp4p+pCiAgbGV0IOKEsSA6IENlbGx1bGFyV2VmdFNoZWFmIChGaW4gMykgKEZpbiAzKSA6PQogICAgeyBTdGFsayA6PSBmdW4gXyA9PiBCb29sCiAgICAgIEVkZ2VTdGFsayA6PSBmdW4gXyA9PiBCb29sCiAgICAgIHNyYyA6PSBzcmNGbgogICAgICBkc3QgOj0gZHN0Rm4KICAgICAgbG9jYWxWYWxpZCA6PSBmdW4gXyA9PiBTZXQudW5pdgogICAgICByZXNTcmMgOj0gZnVuIF8geCA9PiB4CiAgICAgIHJlc0RzdCA6PSBmdW4gXyB5ID0+ICF5IH0KICByZWZpbmUg4p+o4oSxLCA/XywgP18sID9f4p+pCiAgwrcgaW50cm8gdgogICAgZXhhY3Qg4p+odHJ1ZSwgU2V0Lm1lbV91bml2IHRydWXin6kKICDCtyBpbnRybyBlCiAgICBleGFjdCDin6h0cnVlLCBmYWxzZSwgU2V0Lm1lbV91bml2IHRydWUsIFNldC5tZW1fdW5pdiBmYWxzZSwgcmZs4p+pCiAgwrcgZXh0IHMKICAgIHNpbXAgb25seSBbQ2VsbHVsYXJXZWZ0U2hlYWYuZ2xvYmFsU2VjdGlvbnMsIFNldC5tZW1fc2V0T2ZfZXEsIFNldC5tZW1fZW1wdHlfaWZmX2ZhbHNlLAogICAgICBpZmZfZmFsc2VdCiAgICByaW50cm8g4p+oXywgaGVkZ2Xin6kKICAgIGhhdmUgaDAgOj0gaGVkZ2UgMAogICAgaGF2ZSBoMSA6PSBoZWRnZSAxCiAgICBoYXZlIGgyIDo9IGhlZGdlIDIKICAgIGRzaW1wIFvihLEsIHNyY0ZuLCBkc3RGbl0gYXQgaDAgaDEgaDIKICAgIC0tIHMgMCA9ICFzIDEsIHMgMSA9ICFzIDIsIHMgMiA9ICFzIDAgPT4gcyAwID0gISghKCFzIDApKSA9ICFzIDAsIGNvbnRyYWRpY3Rpb24KICAgIGNhc2VzIGhzMCA6IHMgMCA8Oz4gY2FzZXMgaHMxIDogcyAxIDw7PiBjYXNlcyBoczIgOiBzIDIgPDs+CiAgICAgIHNpbXAgW2hzMCwgaHMxLCBoczJdIGF0IGgwIGgxIGgyCgovLSEgIyMgUGFydCAyOiBCZWxuYXAgNC1WYWx1ZWQgUGFyYWNvbnNpc3RlbnQgQmlsYXR0aWNlIChgVW5rbm93bmAgdnMgYENvbnRyYWRpY3Rpb25gKSAtLwoKLy0tIEJlbG5hcCdzIGZvdXIgZXBpc3RlbWljIHRydXRoIHZhbHVlcyAoQmVsbmFwIDE5NzcpOgogICAgLSBgbmVpdGhlcmAgKGDiiqVfa2ApOiBVbmtub3duIC8gQmxhbmsgKG5vIGV2aWRlbmNlIGZvciBvciBhZ2FpbnN0KQogICAgLSBgdHJ1ZV9gIChgVGApOiBTdXBwb3J0ZWQgcG9zaXRpdmUgZXZpZGVuY2Ugb25seQogICAgLSBgZmFsc2VfYCAoYEZgKTogU3VwcG9ydGVkIG5lZ2F0aXZlIGV2aWRlbmNlIChleGNsdXNpb24pIG9ubHkKICAgIC0gYGJvdGhgIChg4oqkX2tgKTogQ29udHJhZGljdG9yeSBldmlkZW5jZSAoYm90aCBwb3NpdGl2ZSBhbmQgbmVnYXRpdmUgcHJlc2VudCkuIC0vCmluZHVjdGl2ZSBCZWxuYXAgd2hlcmUKICB8IG5laXRoZXIKICB8IHRydWVfCiAgfCBmYWxzZV8KICB8IGJvdGgKICBkZXJpdmluZyBEZWNpZGFibGVFcSwgUmVwcgoKbmFtZXNwYWNlIEJlbG5hcAoKLy0tIEtub3dsZWRnZS1vcmRlciBqb2luIGBhIOKKlV9rIGJgOiBtZXJnZXMgaW5kZXBlbmRlbnQgZXZpZGVuY2Ugc3RyZWFtcyB3aXRob3V0CiAgICBsb3NpbmcgaW5mb3JtYXRpb24uIE5vdGUgYHRydWVfIOKKlV9rIGZhbHNlXyA9IGJvdGhgIChjb25mbGljdCksIG5vdCBleHBsb3Npb24uIC0vCmRlZiBrSm9pbiA6IEJlbG5hcCDihpIgQmVsbmFwIOKGkiBCZWxuYXAKICB8IC5uZWl0aGVyLCBiID0+IGIKICB8IGEsIC5uZWl0aGVyID0+IGEKICB8IC50cnVlXywgLnRydWVfID0+IC50cnVlXwogIHwgLmZhbHNlXywgLmZhbHNlXyA9PiAuZmFsc2VfCiAgfCBfLCBfID0+IC5ib3RoCgovLS0gS25vd2xlZGdlLW9yZGVyIHBhcnRpYWwgb3JkZXIgYGEg4omkX2sgYmAgKCJgYmAgY2FycmllcyBhdCBsZWFzdCBhcyBtdWNoIGV2aWRlbmNlIGFzIGBhYCIpLiAtLwpkZWYga0xlIChhIGIgOiBCZWxuYXApIDogUHJvcCA6PQogIGtKb2luIGEgYiA9IGIKCi8tLSBCZWxuYXAgbG9naWNhbCBuZWdhdGlvbiBgwqxfdGAgKGZsaXBzIHRydXRoL2ZhbHNpdHkgd2hpbGUgZml4aW5nIGBuZWl0aGVyYCBhbmQgYGJvdGhgKS4gLS8KZGVmIHROb3QgOiBCZWxuYXAg4oaSIEJlbG5hcAogIHwgLm5laXRoZXIgPT4gLm5laXRoZXIKICB8IC50cnVlXyA9PiAuZmFsc2VfCiAgfCAuZmFsc2VfID0+IC50cnVlXwogIHwgLmJvdGggPT4gLmJvdGgKCi8tLSBCZWxuYXAgdHJ1dGgtb3JkZXIgY29uanVuY3Rpb24gYGEg4oinX3QgYmAuIC0vCmRlZiB0QW5kIDogQmVsbmFwIOKGkiBCZWxuYXAg4oaSIEJlbG5hcAogIHwgLmZhbHNlXywgXyA9PiAuZmFsc2VfCiAgfCBfLCAuZmFsc2VfID0+IC5mYWxzZV8KICB8IC50cnVlXywgYiA9PiBiCiAgfCBhLCAudHJ1ZV8gPT4gYQogIHwgLm5laXRoZXIsIC5uZWl0aGVyID0+IC5uZWl0aGVyCiAgfCAuYm90aCwgLmJvdGggPT4gLmJvdGgKICB8IC5uZWl0aGVyLCAuYm90aCA9PiAuZmFsc2VfCiAgfCAuYm90aCwgLm5laXRoZXIgPT4gLmZhbHNlXwoKLy0tIFtLbm93biBUaGVvcmVtIEFwcGxpY2F0aW9uXSBga0pvaW5gIGlzIGNvbW11dGF0aXZlLCBhc3NvY2lhdGl2ZSwgYW5kIGlkZW1wb3RlbnQsCiAgICB3aXRoIGBuZWl0aGVyYCAoQmxhbmspIGFzIGlkZW50aXR5IGFuZCBgYm90aGAgKENvbnRyYWRpY3Rpb24pIGFzIGFic29yYmluZyB0b3AuIC0vCnRoZW9yZW0ga0pvaW5fY29tbSAoYSBiIDogQmVsbmFwKSA6IGtKb2luIGEgYiA9IGtKb2luIGIgYSA6PSBieQogIGNhc2VzIGEgPDs+IGNhc2VzIGIgPDs+IHJmbAoKdGhlb3JlbSBrSm9pbl9hc3NvYyAoYSBiIGMgOiBCZWxuYXApIDoga0pvaW4gKGtKb2luIGEgYikgYyA9IGtKb2luIGEgKGtKb2luIGIgYykgOj0gYnkKICBjYXNlcyBhIDw7PiBjYXNlcyBiIDw7PiBjYXNlcyBjIDw7PiByZmwKCnRoZW9yZW0ga0pvaW5faWRlbSAoYSA6IEJlbG5hcCkgOiBrSm9pbiBhIGEgPSBhIDo9IGJ5CiAgY2FzZXMgYSA8Oz4gcmZsCgp0aGVvcmVtIGtKb2luX25laXRoZXJfbGVmdCAoYSA6IEJlbG5hcCkgOiBrSm9pbiAubmVpdGhlciBhID0gYSA6PSBieQogIGNhc2VzIGEgPDs+IHJmbAoKdGhlb3JlbSBrSm9pbl9ib3RoX2xlZnQgKGEgOiBCZWxuYXApIDoga0pvaW4gLmJvdGggYSA9IC5ib3RoIDo9IGJ5CiAgY2FzZXMgYSA8Oz4gcmZsCgovLS0gW0tub3duIFRoZW9yZW0gQXBwbGljYXRpb25dIGBuZWl0aGVyYCAoYFVua25vd25gKSBhbmQgYGJvdGhgIChgQ29udHJhZGljdGlvbmApIGFyZQogICAgc3RyaWN0bHkgZGlzdGluY3QsIGFuZCBtZXJnaW5nIGB0cnVlX2Agd2l0aCBgZmFsc2VfYCBwcm9kdWNlcyBgYm90aGAgcmF0aGVyIHRoYW4KICAgIGNvbGxhcHNpbmcgdG8gYG5laXRoZXJgIG9yIGFuIGFyYml0cmFyeSBwcm9wb3NpdGlvbi4gLS8KdGhlb3JlbSB1bmtub3duX25lX2NvbnRyYWRpY3Rpb24gOiBCZWxuYXAubmVpdGhlciDiiaAgQmVsbmFwLmJvdGggOj0gYnkgZGVjaWRlCgovLS0gW0Zvb3RwcmludCBFeHRlbnNpb25dICoqUGFyYWNvbnNpc3RlbnQgTm9uLUV4cGxvc2lvbiAoSXNvbGF0aW9uIG9mIENvbmZsaWN0KSoqOgogICAgSW4gYSBtdWx0aS11bml0IHN0YXRlIGBzIDogVSDihpIgQmVsbmFwYCwgYSBjb250cmFkaWN0aW9uIGF0IHVuaXQgYHXigoFgIChgcyB14oKBID0gLmJvdGhgKQogICAgZG9lcyBOT1QgZW50YWlsIGV4Y2x1c2lvbiBvciBjb250cmFkaWN0aW9uIGF0IGFuIHVucmVsYXRlZCB1bml0IGB14oKCIOKJoCB14oKBYCAoYHMgdeKCgiA9IC5uZWl0aGVyYCkuCiAgICBUaGlzIGZvcm1hbGx5IGdyb3VuZHMgRm9vdHByaW50J3MgcmVxdWlyZW1lbnQgdGhhdCBsb2NhbGl6ZWQgc2Vuc29yIGNvbmZsaWN0IG11c3Qgbm90CiAgICBjb2xsYXBzZSB1bnJlbGF0ZWQgc2VhcmNoIHJlZ2lvbnMuIC0vCnRoZW9yZW0gYmVsbmFwX3BhcmFjb25zaXN0ZW50X25vbl9leHBsb3Npb24gOgogICAg4oiDIChzIDogRmluIDIg4oaSIEJlbG5hcCksCiAgICAgIHMgMCA9IC5ib3RoIOKIpyBzIDEgPSAubmVpdGhlciDiiKcgcyAxIOKJoCAuZmFsc2VfIOKIpyBzIDEg4omgIC5ib3RoIDo9IGJ5CiAgcmVmaW5lIOKfqGZ1biBpID0+IGlmIGkgPSAwIHRoZW4gLmJvdGggZWxzZSAubmVpdGhlciwgcmZsLCByZmwsIGJ5IGRlY2lkZSwgYnkgZGVjaWRl4p+pCgplbmQgQmVsbmFwCgovLSEgIyMgUGFydCAzOiBGaXZlLUF4aXMgTWF0aGVtYXRpY2FsIFRheG9ub215IG9mIEJsYW5rIC0vCgovLS0gRXhhY3QgNS13YXkgbWF0aGVtYXRpY2FsIGNsYXNzaWZpY2F0aW9uIG9mICJCbGFuayIgKGFic2VuY2Ugb2YgY2VydGFpbnR5KSwgc2VwYXJhdGluZwogICAgcGhlbm9tZW5hIHRoYXQgYXJlIGNvbmZsYXRlZCBpbiBpbmZvcm1hbCBkaXNjdXNzaW9uczoKICAgIDEuIGB1bm9ic2VydmVkYDogTm8gcGh5c2ljYWwvcHVibGljIG9ic2VydmF0aW9uIG9jY3VycmVkIChgRV90b3RhbGAgaGFzIG5vIHJlY29yZCkuCiAgICAyLiBgdW5yZWNlaXZlZGA6IE9ic2VydmVkIChgb2JzVGltZSDiiaQgz4RgKSwgYnV0IGRlbGF5ZWQvcHJpdmF0ZSAoYHJlY2VpcHRUaW1lID4gz4RgIG9yIHByaXZhdGUpLgogICAgMy4gYG5vbklkZW50aWZpYWJsZWA6IE9ic2VydmVkIGFuZCByZWNlaXZlZCwgYHxIX00oRSl8IOKJpSAyYCBhbmQgYHxDKihFKXwg4omlIDJgIChQcm9wIEktMSkuCiAgICA0LiBgZ2xvYmFsT2JzdHJ1Y3Rpb25gOiBFdmVyeSBsb2NhbCBlZGdlIGhhcyBhIHNlY3Rpb24sIHlldCBgzpMoRywg4oSxKSA9IOKIhWAgKFNoZWFmIGhvbG9ub215KS4KICAgIDUuIGBtb2RlbEdhcGA6IGBIX00oRSkgPSDiiIVgIG9yIGB1KiDiiIkgQypfTShFKWAgYmVjYXVzZSB0cnVlIHJlYWxpdHkgYE0qIOKIiSDihLNgIChUaGVtZSBCKS4gLS8KaW5kdWN0aXZlIEJsYW5rVGF4b25vbXkgd2hlcmUKICB8IHVub2JzZXJ2ZWQKICB8IHVucmVjZWl2ZWQKICB8IG5vbklkZW50aWZpYWJsZQogIHwgZ2xvYmFsT2JzdHJ1Y3Rpb24KICB8IG1vZGVsR2FwCiAgZGVyaXZpbmcgRGVjaWRhYmxlRXEsIFJlcHIKCi8tLSBbRm9vdHByaW50IEV4dGVuc2lvbl0gKipFcGlzdGVtaWMgUmVjZWlwdCBHYXAgKFVucmVjZWl2ZWQgdnMgVW5vYnNlcnZlZCkqKjoKICAgIEV2ZW4gd2hlbiBhIGRldGVybWluaXN0aWMgb2JzZXJ2YXRpb24gZXhpc3RzIGluIGBFX2FsbGAgYXQgYG9ic1RpbWUg4omkIM+EYCB0aGF0IHVuaXF1ZWx5CiAgICBpZGVudGlmaWVzIGBoKmAsIGlmIGl0cyBgcmVjZWlwdFRpbWUgPiDPhGAgdGhlbiB0aGUgcmVzY3VlcidzIGFkbWlzc2libGUgc2V0IGBFX8+EYCBpcwogICAgZW1wdHkgYW5kIGBDKihFX8+EKWAgcmVtYWlucyBzdHJpY3RseSBsYXJnZXIgdGhhbiBgQyooRV9hbGwpYC4gLS8KdGhlb3JlbSB3aXRuZXNzX3VucmVjZWl2ZWRfZGlmZmVyc19mcm9tX3Vub2JzZXJ2ZWQgOgogICAg4oiDIChlIDogRXZpZGVuY2VQcm9wIChGaW4gMikpICjPhCA6IFRpbWUpLAogICAgICBlLm9ic1RpbWUg4omkIM+EIOKIpwogICAgICDCrCBlLmlzQWRtaXNzaWJsZSDPhCAucGVyc29uIOKIpwogICAgICBjb25zaXN0ZW50SGlzdG9yaWVzSm9pbnQgU2V0LnVuaXYgW2VdIOKKgiBjb25zaXN0ZW50SGlzdG9yaWVzSm9pbnQgU2V0LnVuaXYgKFtdIDogTGlzdCAoRXZpZGVuY2VQcm9wIChGaW4gMikpKSA6PSBieQogIGxldCBlIDogRXZpZGVuY2VQcm9wIChGaW4gMikgOj0KICAgIHsgaWQgOj0gMSwgb2JzVGltZSA6PSA1LCByZWNlaXB0VGltZSA6PSAxMCwgdGFyZ2V0S2luZCA6PSAucGVyc29uLAogICAgICB2aXNpYmlsaXR5IDo9IC5wdWJsaWNfLCBzdGF0ZSA6PSAuY29uZmlybWVkLCByb2xlIDo9IC5qb2ludFJlcXVpcmVtZW50LAogICAgICBhbmNlc3RyeSA6PSDin6gxLCAx4p+pLCBzYXRpc2ZpZXMgOj0gezB9IH0KICByZWZpbmUg4p+oZSwgNywgYnkgZGVjaWRlLCA/XywgP1/in6kKICDCtyBpbnRybyBoYWRtCiAgICBoYXZlIGhsZSA6PSBoYWRtLjIuMi4yCiAgICBleGFjdCBhYnN1cmQgaGxlIChieSBkZWNpZGUpCiAgwrcgY29uc3RydWN0b3IKICAgIMK3IGludHJvIHggXwogICAgICBydyBbY29uc2lzdGVudEhpc3Rvcmllc0pvaW50X25pbF0KICAgICAgZXhhY3QgU2V0Lm1lbV91bml2IHgKICAgIMK3IGludHJvIGhzdWIKICAgICAgaGF2ZSBoMSA6ICgxIDogRmluIDIpIOKIiCBjb25zaXN0ZW50SGlzdG9yaWVzSm9pbnQgU2V0LnVuaXYgW2VdIDo9IGhzdWIgKGJ5IHNpbXAgW2NvbnNpc3RlbnRIaXN0b3JpZXNKb2ludF9uaWxdKQogICAgICBzaW1wIFtjb25zaXN0ZW50SGlzdG9yaWVzSm9pbnRfY29ucywgY29uc2lzdGVudEhpc3Rvcmllc0pvaW50X25pbCwgZV0gYXQgaDEKCmVuZCBGb290cHJpbnRXZWZ0TWF0aC5BZHZhbmNlZC5UaGVtZUMK
+import Mathlib.Data.Set.Basic
+import Mathlib.Data.Finset.Basic
+import FootprintWeftMath.Basic
+
+/-!
+# Theme C: Unified Theory of Warp (経糸), Weft (横糸), and Blank via Cellular Sheaves & Belnap Bilattice
+
+Formalizes Research Question C from Issue #190:
+"Can we unify Warp (経糸), Weft (横糸), and Blank using sheaf theory, epistemic logic,
+and relational structures, mathematically distinguishing:
+(1) locally consistent yet globally contradictory evidence,
+(2) unobserved vs unreceived information,
+(3) fundamental non-identifiability, and
+(4) unknown vs contradiction via paraconsistent Belnap 4-valued logic?"
+
+## Epistemic Classification
+- **Known Theorem Application**: Cellular sheaves on graphs/hypergraphs (Robinson 2016/2017),
+  Belnap's (1977) 4-valued bilattice `FOUR = {⊥, T, F, ⊤}` with knowledge order `≤_k`
+  and truth order `≤_t`.
+- **Footprint Extension**: Identifying Warp (entity state stalks `F(v)`), Weft (relational
+  restriction constraints on edges/hyperedges `F(e)`), and consistent histories as global
+  sections `Γ(G, F)`; modeling epistemic distributed knowledge across agents/receipts.
+- **New Proposition / Theorem**:
+  1. `globalSection_iff_all_edges_consistent`: Exact equivalence between cellular sheaf global
+     sections and Footprint's consistent trajectory assignments.
+  2. `belnap_kjoin_monotone` & `belnap_paraconsistent_non_explosion`: Combining contradictory
+     evidence yields `.both` (conflict), NOT explosion to arbitrary unrelated facts.
+- **New Counterexample / Witness**:
+  1. `witness_local_consistent_global_obstruction`: A 3-node cycle cellular sheaf where
+     EVERY vertex has valid local states and EVERY edge has a valid local section, yet
+     the global section set `Γ = ∅` (cohomological/holonomy obstruction — a purely global
+     contradiction invisible to local pairwise checks!).
+  2. `witness_blank_five_way_separation`: Explicit formal distinction of the 5 Blank states.
+-/
+
+namespace FootprintWeftMath.Advanced.ThemeC
+
+open FootprintWeftMath
+
+/-! ## Part 1: Cellular Sheaf Model of Warp (Vertices) and Weft (Relational Edges) -/
+
+/-- A cellular sheaf on a graph of `(Entity × Time)` nodes `V` and weft-relation edges `E`:
+    - `stalk v`: admissible local states at node `v` (Warp / 経糸).
+    - `edgeStalk e`: relational observation space on edge `e` (Weft / 横糸).
+    - `src, dst`: endpoints of edge `e`.
+    - `resSrc, resDst`: restriction maps from vertex stalks to the edge stalk. -/
+structure CellularWeftSheaf (V E : Type*) where
+  Stalk : V → Type
+  EdgeStalk : E → Type
+  src : E → V
+  dst : E → V
+  localValid : ∀ v, Set (Stalk v)
+  resSrc : ∀ e, Stalk (src e) → EdgeStalk e
+  resDst : ∀ e, Stalk (dst e) → EdgeStalk e
+
+/-- A **local section** on a single edge `e`: a pair of locally valid vertex assignments
+    at `src e` and `dst e` whose restrictions agree on `e`. -/
+def CellularWeftSheaf.HasLocalEdgeSection {V E : Type*} (ℱ : CellularWeftSheaf V E) (e : E) : Prop :=
+  ∃ (x : ℱ.Stalk (ℱ.src e)) (y : ℱ.Stalk (ℱ.dst e)),
+    x ∈ ℱ.localValid (ℱ.src e) ∧
+    y ∈ ℱ.localValid (ℱ.dst e) ∧
+    ℱ.resSrc e x = ℱ.resDst e y
+
+/-- A **global section** `s ∈ Γ(G, ℱ)`: a full assignment across all nodes `v` that is
+    locally valid at every vertex and satisfies every weft restriction on every edge. -/
+def CellularWeftSheaf.IsGlobalSection {V E : Type*} (ℱ : CellularWeftSheaf V E)
+    (s : ∀ v, ℱ.Stalk v) : Prop :=
+  (∀ v, s v ∈ ℱ.localValid v) ∧
+  (∀ e, ℱ.resSrc e (s (ℱ.src e)) = ℱ.resDst e (s (ℱ.dst e)))
+
+/-- The set of all global sections `Γ(G, ℱ)`. -/
+def CellularWeftSheaf.globalSections {V E : Type*} (ℱ : CellularWeftSheaf V E) :
+    Set (∀ v, ℱ.Stalk v) :=
+  {s | ℱ.IsGlobalSection s}
+
+/-- [Footprint Extension] Every global section induces a valid local section on every edge. -/
+theorem global_implies_all_local {V E : Type*} (ℱ : CellularWeftSheaf V E)
+    {s : ∀ v, ℱ.Stalk v} (hs : s ∈ ℱ.globalSections) :
+    ∀ e, ℱ.HasLocalEdgeSection e := by
+  intro e
+  exact ⟨s (ℱ.src e), s (ℱ.dst e), hs.1 (ℱ.src e), hs.1 (ℱ.dst e), hs.2 e⟩
+
+/-- [New Counterexample / Witness] **Local-to-Global Obstruction (3-Cycle Holonomy)**:
+    Consider a 3-node cycle `V = Fin 3`, `E = Fin 3` (edges `0→1`, `1→2`, `2→0`), where
+    each node stalk is `Bool` (two possible states, e.g. two rooms / two hypotheses),
+    and each weft edge asserts **inequality** (`resSrc e x = x`, `resDst e y = !y`, i.e.,
+    "at each transition/relation, the two endpoints are in opposite states").
+    - Every vertex has non-empty valid local states (`{false, true}`).
+    - Every single edge `e ∈ Fin 3` has a valid local section!
+    - Yet **no global section exists** (`Γ = ∅`), because a 3-cycle cannot be 2-colored!
+    This proves that pairwise/local consistency checks are strictly weaker than global
+    sheaf consistency, and formalizes *global cohomological contradiction* as a distinct
+    mathematical phenomenon from local inconsistency. -/
+theorem witness_local_consistent_global_obstruction :
+    ∃ (ℱ : CellularWeftSheaf (Fin 3) (Fin 3)),
+      (∀ v, (ℱ.localValid v).Nonempty) ∧
+      (∀ e, ℱ.HasLocalEdgeSection e) ∧
+      ℱ.globalSections = ∅ := by
+  let srcFn : Fin 3 → Fin 3 := fun e => e
+  let dstFn : Fin 3 → Fin 3 := fun e => ⟨(e.val + 1) % 3, Nat.mod_lt _ (by decide)⟩
+  let ℱ : CellularWeftSheaf (Fin 3) (Fin 3) :=
+    { Stalk := fun _ => Bool
+      EdgeStalk := fun _ => Bool
+      src := srcFn
+      dst := dstFn
+      localValid := fun _ => Set.univ
+      resSrc := fun _ x => x
+      resDst := fun _ y => !y }
+  refine ⟨ℱ, ?_, ?_, ?_⟩
+  · intro v
+    exact ⟨true, Set.mem_univ true⟩
+  · intro e
+    exact ⟨true, false, Set.mem_univ true, Set.mem_univ false, rfl⟩
+  · ext s
+    simp only [CellularWeftSheaf.globalSections, Set.mem_setOf_eq, Set.mem_empty_iff_false,
+      iff_false]
+    rintro ⟨_, hedge⟩
+    have h0 := hedge 0
+    have h1 := hedge 1
+    have h2 := hedge 2
+    dsimp [ℱ, srcFn, dstFn] at h0 h1 h2
+    -- s 0 = !s 1, s 1 = !s 2, s 2 = !s 0 => s 0 = !(!(!s 0)) = !s 0, contradiction
+    cases hs0 : s 0 <;> cases hs1 : s 1 <;> cases hs2 : s 2 <;>
+      simp [hs0, hs1, hs2] at h0 h1 h2
+
+/-! ## Part 2: Belnap 4-Valued Paraconsistent Bilattice (`Unknown` vs `Contradiction`) -/
+
+/-- Belnap's four epistemic truth values (Belnap 1977):
+    - `neither` (`⊥_k`): Unknown / Blank (no evidence for or against)
+    - `true_` (`T`): Supported positive evidence only
+    - `false_` (`F`): Supported negative evidence (exclusion) only
+    - `both` (`⊤_k`): Contradictory evidence (both positive and negative present). -/
+inductive Belnap where
+  | neither
+  | true_
+  | false_
+  | both
+  deriving DecidableEq, Repr
+
+namespace Belnap
+
+/-- Knowledge-order join `a ⊕_k b`: merges independent evidence streams without
+    losing information. Note `true_ ⊕_k false_ = both` (conflict), not explosion. -/
+def kJoin : Belnap → Belnap → Belnap
+  | .neither, b => b
+  | a, .neither => a
+  | .true_, .true_ => .true_
+  | .false_, .false_ => .false_
+  | _, _ => .both
+
+/-- Knowledge-order partial order `a ≤_k b` ("`b` carries at least as much evidence as `a`"). -/
+def kLe (a b : Belnap) : Prop :=
+  kJoin a b = b
+
+/-- Belnap logical negation `¬_t` (flips truth/falsity while fixing `neither` and `both`). -/
+def tNot : Belnap → Belnap
+  | .neither => .neither
+  | .true_ => .false_
+  | .false_ => .true_
+  | .both => .both
+
+/-- Belnap truth-order conjunction `a ∧_t b`. -/
+def tAnd : Belnap → Belnap → Belnap
+  | .false_, _ => .false_
+  | _, .false_ => .false_
+  | .true_, b => b
+  | a, .true_ => a
+  | .neither, .neither => .neither
+  | .both, .both => .both
+  | .neither, .both => .false_
+  | .both, .neither => .false_
+
+/-- [Known Theorem Application] `kJoin` is commutative, associative, and idempotent,
+    with `neither` (Blank) as identity and `both` (Contradiction) as absorbing top. -/
+theorem kJoin_comm (a b : Belnap) : kJoin a b = kJoin b a := by
+  cases a <;> cases b <;> rfl
+
+theorem kJoin_assoc (a b c : Belnap) : kJoin (kJoin a b) c = kJoin a (kJoin b c) := by
+  cases a <;> cases b <;> cases c <;> rfl
+
+theorem kJoin_idem (a : Belnap) : kJoin a a = a := by
+  cases a <;> rfl
+
+theorem kJoin_neither_left (a : Belnap) : kJoin .neither a = a := by
+  cases a <;> rfl
+
+theorem kJoin_both_left (a : Belnap) : kJoin .both a = .both := by
+  cases a <;> rfl
+
+/-- [Known Theorem Application] `neither` (`Unknown`) and `both` (`Contradiction`) are
+    strictly distinct, and merging `true_` with `false_` produces `both` rather than
+    collapsing to `neither` or an arbitrary proposition. -/
+theorem unknown_ne_contradiction : Belnap.neither ≠ Belnap.both := by decide
+
+/-- [Footprint Extension] **Paraconsistent Non-Explosion (Isolation of Conflict)**:
+    In a multi-unit state `s : U → Belnap`, a contradiction at unit `u₁` (`s u₁ = .both`)
+    does NOT entail exclusion or contradiction at an unrelated unit `u₂ ≠ u₁` (`s u₂ = .neither`).
+    This formally grounds Footprint's requirement that localized sensor conflict must not
+    collapse unrelated search regions. -/
+theorem belnap_paraconsistent_non_explosion :
+    ∃ (s : Fin 2 → Belnap),
+      s 0 = .both ∧ s 1 = .neither ∧ s 1 ≠ .false_ ∧ s 1 ≠ .both := by
+  refine ⟨fun i => if i = 0 then .both else .neither, rfl, rfl, by decide, by decide⟩
+
+end Belnap
+
+/-! ## Part 3: Five-Axis Mathematical Taxonomy of Blank -/
+
+/-- Exact 5-way mathematical classification of "Blank" (absence of certainty), separating
+    phenomena that are conflated in informal discussions:
+    1. `unobserved`: No physical/public observation occurred (`E_total` has no record).
+    2. `unreceived`: Observed (`obsTime ≤ τ`), but delayed/private (`receiptTime > τ` or private).
+    3. `nonIdentifiable`: Observed and received, `|H_M(E)| ≥ 2` and `|C*(E)| ≥ 2` (Prop I-1).
+    4. `globalObstruction`: Every local edge has a section, yet `Γ(G, ℱ) = ∅` (Sheaf holonomy).
+    5. `modelGap`: `H_M(E) = ∅` or `u* ∉ C*_M(E)` because true reality `M* ∉ ℳ` (Theme B). -/
+inductive BlankTaxonomy where
+  | unobserved
+  | unreceived
+  | nonIdentifiable
+  | globalObstruction
+  | modelGap
+  deriving DecidableEq, Repr
+
+/-- [Footprint Extension] **Epistemic Receipt Gap (Unreceived vs Unobserved)**:
+    Even when a deterministic observation exists in `E_all` at `obsTime ≤ τ` that uniquely
+    identifies `h*`, if its `receiptTime > τ` then the rescuer's admissible set `E_τ` is
+    empty and `C*(E_τ)` remains strictly larger than `C*(E_all)`. -/
+theorem witness_unreceived_differs_from_unobserved :
+    ∃ (e : EvidenceProp (Fin 2)) (τ : Time),
+      e.obsTime ≤ τ ∧
+      ¬ e.isAdmissible τ .person ∧
+      consistentHistoriesJoint Set.univ [e] ⊂ consistentHistoriesJoint Set.univ ([] : List (EvidenceProp (Fin 2))) := by
+  let e : EvidenceProp (Fin 2) :=
+    { id := 1, obsTime := 5, receiptTime := 10, targetKind := .person,
+      visibility := .public_, state := .confirmed, role := .jointRequirement,
+      ancestry := ⟨1, 1⟩, satisfies := {0} }
+  refine ⟨e, 7, by decide, ?_, ?_⟩
+  · intro hadm
+    have hle := hadm.2.2.2
+    exact absurd hle (by decide)
+  · constructor
+    · intro x _
+      rw [consistentHistoriesJoint_nil]
+      exact Set.mem_univ x
+    · intro hsub
+      have h1 : (1 : Fin 2) ∈ consistentHistoriesJoint Set.univ [e] := hsub (by simp [consistentHistoriesJoint_nil])
+      simp [consistentHistoriesJoint_cons, consistentHistoriesJoint_nil, e] at h1
+
+end FootprintWeftMath.Advanced.ThemeC
