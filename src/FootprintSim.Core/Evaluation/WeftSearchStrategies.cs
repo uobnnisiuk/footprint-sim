@@ -223,9 +223,7 @@ internal static class WeftStrategySupport
             foreach (var region in regions)
             {
                 foreach (var item in selected.SelectMany(state => state.Provenance)
-                    .Where(item => item.RegionIds.Contains(region, StringComparer.Ordinal) ||
-                        item.SourceKind is CandidateWarpSourceKind.CrossThreadObservation or
-                            CandidateWarpSourceKind.ConflictingObservation))
+                    .Where(item => item.RegionIds.Contains(region, StringComparer.Ordinal)))
                 {
                     result.Add(new CandidateRegionProvenance
                     {

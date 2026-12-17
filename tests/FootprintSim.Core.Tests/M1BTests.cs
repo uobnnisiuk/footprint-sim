@@ -304,12 +304,12 @@ public sealed class M1BTests
         {
             ["s0/ground-truth.events.json"] = "30453d88aaa70854b36d5eeafe2ca8ce469a12fdb8f4be41ee5e5ef11c04ad5e",
             ["s0/observations.json"] = "7bc4efde4ca29bd779ffea15ab1c3217b258d175e7fc0b0dbd27969415b04f72",
-            ["s0/run.metadata.json"] = "380d447a67dcb5b90ad2456b86374ac6004a91d8ae94fbdb758a5ae369f84640",
-            ["s0/search-zone.summary.json"] = "9da83e04a13ff260290455ef549373dd91788674b9bda9fad167353017b4de6d",
+            ["s0/run.metadata.json"] = "b50f9bafb507770e1da142d0be4c86e7334002902d92589293798964dce57722",
+            ["s0/search-zone.summary.json"] = "2316181c3f2268aee53bba4f9a9ecb9ab6e4241b9d351b78a35efcc5ce808a4a",
             ["s1/ground-truth.events.json"] = "8524ccb723dfd470d68da0aa31a78143ff14538e7cd13769ef4e409454a72f62",
             ["s1/observations.json"] = "06956fd9dba75ede0901936982de5475d24c81ca0845cec3f222f9edc22afd6a",
-            ["s1/run.metadata.json"] = "9533ff477c2b1398f986a2ad0cfd42b85d8603307c976e805fb4501b194b73ee",
-            ["s1/search-zone.summary.json"] = "434f5e24220485b792f990f60154dcd817ac10b12168e348c3e7cea64299e476"
+            ["s1/run.metadata.json"] = "9ad4d8d4a7eace19835427a0304c7e1e3571238cc11c9a5205f662424ebbf03c",
+            ["s1/search-zone.summary.json"] = "fec6300864a8abee16e1bd85b3523d5ef124ac9881f10092280523a70af614be"
         };
         var directory = TemporaryDirectory();
         try

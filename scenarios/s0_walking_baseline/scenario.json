@@ -5,6 +5,7 @@
   "description": "A deterministic pre-disaster encounter followed by ordinary movement from an outdoor plaza into a building.",
   "targetPersonId": "person-aoi",
   "normalWalkingRadius": 35.0,
+  "evaluationEndTick": 30,
   "hazardTransportEnvelopeRegionIds": [],
   "regions": [
     {

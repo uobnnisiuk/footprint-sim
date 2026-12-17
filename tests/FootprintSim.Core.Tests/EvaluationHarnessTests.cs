@@ -245,10 +245,56 @@ public sealed class EvaluationHarnessTests
         var beforeResult = strategy.Evaluate(before);
         var availableResult = strategy.Evaluate(available);
 
-        Assert.DoesNotContain("deposition-zone", beforeResult.CandidateRegionIds);
-        Assert.DoesNotContain(beforeResult.CandidateRegionIds, candidate =>
+        // FP-7 residual 3 (loop 1 / FP-10 v5 specification change): since
+        // loop 1 the hazard-aware fallback outer is the movement set union
+        // the declared envelope, so before arrival the outer-safe candidate
+        // set already spans every region and no longer shows the evidence
+        // effect. The guarded property — delayed evidence has no effect
+        // before it is available and takes effect on arrival — is
+        // unchanged; it is now asserted on the preferred set, the rationale
+        // codes and the provenance, with the widened outer set pinned
+        // explicitly so a future narrowing of the fallback is detected too.
+        var allRegionIds = scenario.Regions.Select(region => region.Id)
+            .OrderBy(id => id, StringComparer.Ordinal).ToArray();
+        var envelopeRegionIds = scenario.HazardTransportEnvelopeRegionIds
+            .OrderBy(id => id, StringComparer.Ordinal).ToArray();
+
+        Assert.Equal(new[] { "hillside-building", "mountain-road" }, beforeResult.PreferredCandidateRegionIds);
+        Assert.DoesNotContain("deposition-zone", beforeResult.PreferredCandidateRegionIds);
+        Assert.DoesNotContain(beforeResult.PreferredCandidateRegionIds, candidate =>
             scenario.HazardTransportEnvelopeRegionIds.Contains(candidate));
+        Assert.Equal(allRegionIds, beforeResult.CandidateRegionIds);
+        Assert.Contains("no-person-observation-in-declared-hazard-envelope", beforeResult.RationaleCodes);
+        Assert.DoesNotContain("person-observation-in-declared-hazard-envelope", beforeResult.RationaleCodes);
+        Assert.DoesNotContain(beforeResult.CandidateRegionProvenance, item =>
+            item.SourceIdentifier == delayed.ObservationId);
+
+        Assert.Equal(envelopeRegionIds, availableResult.CandidateRegionIds);
+        Assert.Equal(envelopeRegionIds, availableResult.PreferredCandidateRegionIds);
         Assert.Contains("deposition-zone", availableResult.CandidateRegionIds);
+        Assert.Contains("person-observation-in-declared-hazard-envelope", availableResult.RationaleCodes);
+        Assert.Contains(availableResult.CandidateRegionProvenance, item =>
+            item.RegionId == "slope-channel" &&
+            item.SourceKind == CandidateSourceKind.PersonObservation &&
+            item.SourceIdentifier == delayed.ObservationId);
+
+        // Counterfactual: at the arrival tick, removing only the delayed
+        // observation reproduces the pre-arrival candidates, preferred set
+        // and rationale, so the change is caused by the evidence arriving,
+        // not by the tick advancing.
+        var withoutDelayed = available with
+        {
+            AvailableEvidence = available.AvailableEvidence with
+            {
+                Observations = available.AvailableEvidence.Observations
+                    .Where(observation => observation != delayed)
+                    .ToArray()
+            }
+        };
+        var counterfactualResult = strategy.Evaluate(withoutDelayed);
+        Assert.Equal(beforeResult.CandidateRegionIds, counterfactualResult.CandidateRegionIds);
+        Assert.Equal(beforeResult.PreferredCandidateRegionIds, counterfactualResult.PreferredCandidateRegionIds);
+        Assert.Equal(beforeResult.RationaleCodes, counterfactualResult.RationaleCodes);
     }
 
     [Fact]
@@ -319,21 +365,42 @@ public sealed class EvaluationHarnessTests
         Assert.All(hazardRuns, run =>
         {
             var present = presentSeeds.Contains(run.Seed);
+            // FP-7 residual 3 (correction of the old expectation itself, not
+            // a re-baseline to measured values): the old expectation fixed
+            // GroundTruthContainment == present, i.e. it treated losing the
+            // signal as correctly excluding the truth region. Under the A2
+            // zero-false-exclusion threshold and the loop-1 correction
+            // (426 false exclusions re-measured to 0), that expectation
+            // encoded the rejected behaviour and cannot be kept. Signal loss
+            // now widens the outer-safe candidates instead of excluding the
+            // truth, and its effect is asserted where it now appears: the
+            // preferred set, preferred containment and whether useful
+            // guidance is reached at all.
             var expected = present
+                ? scenario.HazardTransportEnvelopeRegionIds.OrderBy(id => id, StringComparer.Ordinal).ToArray()
+                : scenario.Regions.Select(region => region.Id).OrderBy(id => id, StringComparer.Ordinal).ToArray();
+            var expectedPreferred = present
                 ? scenario.HazardTransportEnvelopeRegionIds.OrderBy(id => id, StringComparer.Ordinal).ToArray()
                 : new[] { "hillside-building", "mountain-road" };
             Assert.Equal(expected, run.CandidateRegionIds);
+            Assert.Equal(expectedPreferred, run.PreferredCandidateRegionIds);
             Assert.True(run.GroundTruthContainment.Available);
-            Assert.Equal(present, run.GroundTruthContainment.Value);
+            Assert.Equal(true, run.GroundTruthContainment.Value);
+            Assert.True(run.FalseExclusion.Available);
+            Assert.Equal(false, run.FalseExclusion.Value);
+            Assert.True(run.PreferredContainment.Available);
+            Assert.Equal(present, run.PreferredContainment.Value);
+            Assert.Equal(present, run.TimeToUsefulGuidance.Available);
             Assert.Equal(expected.Length, run.CandidateRegionCount.Value);
             Assert.Equal((decimal)expected.Length / scenario.Regions.Count, run.SearchSpaceFraction.Value);
         });
         var aggregate = Assert.Single(batch.Aggregate.Groups, group =>
             group.StrategyId == SearchStrategyIds.HazardAware);
         Assert.True(aggregate.UniqueOutcomeCount > 1);
-        Assert.Equal(presentSeeds.Count, aggregate.GroundTruthContainment.Numerator);
+        Assert.Equal(seeds.Length, aggregate.GroundTruthContainment.Numerator);
         Assert.Equal(seeds.Length, aggregate.GroundTruthContainment.Denominator);
-        Assert.Equal((decimal)presentSeeds.Count / seeds.Length, aggregate.GroundTruthContainment.Rate);
+        Assert.Equal(1m, aggregate.GroundTruthContainment.Rate);
+        Assert.Equal(presentSeeds.Count, aggregate.PreferredContainment.Numerator);
         Assert.True(aggregate.CandidateRegionCount.Minimum < aggregate.CandidateRegionCount.Maximum);
     }
 
@@ -344,12 +411,28 @@ public sealed class EvaluationHarnessTests
         var evidenceAware = Assert.Single(result.Runs, run =>
             run.StrategyId == SearchStrategyIds.EvidenceAwareCurrent);
 
-        Assert.True(evidenceAware.TimeToUsefulGuidance.Available);
-        Assert.Equal(0, evidenceAware.TimeToUsefulGuidance.Value);
+        // FP-7 residual 3 (loop 1 / FP-10 v5 specification change): the
+        // headline guidance metrics are computed on the outer-safe set,
+        // which for this run never becomes useful (it spans every region
+        // throughout), so the separation this test guards — first useful
+        // guidance versus final usefulness — is now asserted on
+        // PreferredGuidance, where the original values survive, and the
+        // headline non-attainment is pinned explicitly. Note the tick-0
+        // preferred usefulness is a degenerate case: no person evidence
+        // exists yet and the declared envelope alone happens to contain
+        // the truth. The headline-metric semantics question is tracked in
+        // the Stage A backlog, not settled here.
+        Assert.True(evidenceAware.PreferredGuidance.TimeToUsefulGuidance.Available);
+        Assert.Equal(0, evidenceAware.PreferredGuidance.TimeToUsefulGuidance.Value);
+        Assert.Equal(3, evidenceAware.PreferredGuidance.UsefulGuidanceTickCount.Value);
         Assert.Equal(6, evidenceAware.CandidateRegionCount.Value);
         Assert.Equal(0m, evidenceAware.SearchSpaceReduction.Value);
+        Assert.Equal(false, evidenceAware.PreferredGuidance.FinalGuidanceUseful.Value);
+        Assert.Equal(true, evidenceAware.PreferredGuidance.RegressedAfterUseful.Value);
+        Assert.False(evidenceAware.TimeToUsefulGuidance.Available);
+        Assert.Equal("condition-never-met", evidenceAware.TimeToUsefulGuidance.UnavailableReason);
         Assert.Equal(false, evidenceAware.FinalGuidanceUseful.Value);
-        Assert.Equal(true, evidenceAware.GuidanceRegressedAfterUseful.Value);
+        Assert.Equal(false, evidenceAware.GuidanceRegressedAfterUseful.Value);
     }
 
     [Fact]

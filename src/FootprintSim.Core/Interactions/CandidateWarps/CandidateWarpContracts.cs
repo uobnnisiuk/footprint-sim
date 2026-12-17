@@ -389,14 +389,15 @@ public static class PublicCandidateWarpFactory
             targetEntityId,
             nameof(targetEntityId));
         ArgumentNullException.ThrowIfNull(states);
-        var normalizedStates = states
-            .Select(state => CandidateWarpNormalization.CreateState(
-                normalizedScenario,
-                seed,
-                normalizedTarget,
-                state))
-            .GroupBy(state => state.StateId, StringComparer.Ordinal)
-            .Select(group => group.First())
+        var normalizedStates = CandidateWarpInvariant.DeduplicateByKey(
+                states.Select(state => CandidateWarpNormalization.CreateState(
+                    normalizedScenario,
+                    seed,
+                    normalizedTarget,
+                    state)),
+                state => state.StateId,
+                CandidateWarpInvariant.StateCanonical,
+                "candidate warp state")
             .OrderBy(state => state.TimeWindow.StartTick)
             .ThenBy(state => state.TimeWindow.EndTick)
             .ThenBy(state => state.TemporalKind)
@@ -570,8 +571,11 @@ internal static class CandidateWarpNormalization
 
         var regions = InteractionNormalization.RegionIds(regionIds, requireAtLeastOne: true);
         ArgumentNullException.ThrowIfNull(provenance);
-        var orderedProvenance = provenance
-            .Distinct()
+        var orderedProvenance = CandidateWarpInvariant.DeduplicateByKey(
+                provenance,
+                item => item.StableIdentity(),
+                CandidateWarpInvariant.ProvenanceCanonical,
+                "candidate warp provenance")
             .OrderBy(item => item.SourceKind)
             .ThenBy(item => item.SourceIdentifier, StringComparer.Ordinal)
             .ThenBy(item => item.SourceObservationId, StringComparer.Ordinal)
@@ -620,8 +624,11 @@ internal static class CandidateWarpNormalization
         IEnumerable<CandidateWarpState> states,
         string identitySuffix)
     {
-        var orderedStates = states
-            .Distinct()
+        var orderedStates = CandidateWarpInvariant.DeduplicateByKey(
+                states,
+                state => state.StateId,
+                CandidateWarpInvariant.StateCanonical,
+                "candidate warp state")
             .OrderBy(state => state.TimeWindow.StartTick)
             .ThenBy(state => state.TimeWindow.EndTick)
             .ThenBy(state => state.TemporalKind)
@@ -657,9 +664,11 @@ internal static class CandidateWarpNormalization
         string targetEntityId,
         IEnumerable<CandidateWarp> warps)
     {
-        var ordered = warps
-            .GroupBy(warp => warp.WarpId, StringComparer.Ordinal)
-            .Select(group => group.First())
+        var ordered = CandidateWarpInvariant.DeduplicateByKey(
+                warps,
+                warp => warp.WarpId,
+                CandidateWarpInvariant.WarpCanonical,
+                "candidate warp")
             .OrderBy(warp => warp.Standing)
             .ThenBy(warp => warp.WarpId, StringComparer.Ordinal)
             .ToArray();

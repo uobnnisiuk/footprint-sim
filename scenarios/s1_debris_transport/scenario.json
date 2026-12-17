@@ -5,6 +5,7 @@
   "description": "An abstract debris route moves a person beyond normal walking range while a separated device follows a different branch.",
   "targetPersonId": "person-mika",
   "normalWalkingRadius": 30.0,
+  "evaluationEndTick": 30,
   "hazardTransportEnvelopeRegionIds": ["slope-channel", "river-bend", "deposition-zone", "downstream-bank"],
   "regions": [
     {

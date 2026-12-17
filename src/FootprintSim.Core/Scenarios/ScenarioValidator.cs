@@ -104,6 +104,8 @@ public static class ScenarioValidator
         }
 
 
+        ValidateEvaluationEndTickDeclaration(scenario);
+
         ValidateWeftEvaluation(scenario, regionIds);
 
         ValidateCausalTracingEvaluation(scenario, regionIds, entityIds);
@@ -155,16 +157,26 @@ public static class ScenarioValidator
                 RequireRegion(step.RelatedPosition, regionIds, $"step '{step.Id}' related position");
             }
 
-            var requiresPosition = step.Kind is EventKind.RegionEntered
-                or EventKind.RegionExited
-                or EventKind.VoluntaryMovement
-                or EventKind.CarrierMovement
-                or EventKind.HazardTransportStarted
-                or EventKind.HazardTransported
-                or EventKind.PersonDeviceSeparated
-                or EventKind.Deposited
-                or EventKind.Trapped
-                or EventKind.SecondaryTransported;
+            // FP-13 residual-2 rule R1: a step's own RegionId must be
+            // well-formed for every step kind. The truth event takes
+            // RegionId in preference to Position (SimulationEngine), so
+            // an unknown or disagreeing RegionId would otherwise flow
+            // unchecked into truth events, occurrences and telemetry.
+            if (step.RegionId is not null && !regionIds.Contains(step.RegionId))
+            {
+                throw new InvalidDataException(
+                    $"Step '{step.Id}' declares unknown region '{step.RegionId}'.");
+            }
+
+            if (step.RegionId is not null &&
+                step.Position is not null &&
+                !string.Equals(step.RegionId, step.Position.RegionId, StringComparison.Ordinal))
+            {
+                throw new InvalidDataException(
+                    $"Step '{step.Id}' region '{step.RegionId}' disagrees with its position region '{step.Position.RegionId}'.");
+            }
+
+            var requiresPosition = IsMovementStepKind(step.Kind);
             if (requiresPosition && step.Position is null)
             {
                 throw new InvalidDataException($"Movement step '{step.Id}' requires a position.");
@@ -181,7 +193,160 @@ public static class ScenarioValidator
             ValidateObservation(step, entityIds, regionIds);
         }
 
+        ValidateEncounterLocations(scenario, entities);
+
         ValidateStochasticSubjectTimeline(scenario);
+    }
+
+    // The movement step kinds, shared by the position requirement
+    // above, the stochastic-subject timeline and the FP-13 residual-2
+    // encounter replay below. This list stays inside the validator:
+    // SimulationEngine.ApplyStep and StateTransitionReplay.RegionAt
+    // keep their own enumerations (accepted scope, issue #65
+    // residual-2 reproposal v2 [C]).
+    private static bool IsMovementStepKind(EventKind kind) => kind is EventKind.RegionEntered
+        or EventKind.RegionExited
+        or EventKind.VoluntaryMovement
+        or EventKind.CarrierMovement
+        or EventKind.HazardTransportStarted
+        or EventKind.HazardTransported
+        or EventKind.PersonDeviceSeparated
+        or EventKind.Deposited
+        or EventKind.Trapped
+        or EventKind.SecondaryTransported;
+
+    // FP-13 residual-2 rule R2: an Encounter step that declares a
+    // region requires every statically determinable subject to be in
+    // that region at the step's processing point. Locations are
+    // replayed from the initial positions with the engine's ordering
+    // (tick ascending, then scenario step order) and movement rules
+    // (SimulationEngine.ApplyStep), so the check runs against the
+    // state just before the step itself. A subject is skipped when
+    // its location is not statically determinable: a stochastic
+    // hazard transport target at or after the hazard start tick (the
+    // realized region is seed-dependent; the propagator's first
+    // transport event is the HazardTransportStarted event at exactly
+    // StartTick, generated after the author steps), or an entity
+    // without an initial position (hazards).
+    private static void ValidateEncounterLocations(
+        ScenarioDefinition scenario,
+        IEnumerable<(string Id, Position Position)> locatedEntities)
+    {
+        var positions = locatedEntities.ToDictionary(
+            entity => entity.Id,
+            entity => entity.Position.RegionId,
+            StringComparer.Ordinal);
+        var hazard = scenario.StochasticHazard;
+        var transportedIds = new HashSet<string>(StringComparer.Ordinal);
+        if (hazard is not null)
+        {
+            transportedIds.Add(scenario.TargetPersonId);
+            if (hazard.DeviceId is not null)
+            {
+                transportedIds.Add(hazard.DeviceId);
+            }
+        }
+
+        foreach (var step in scenario.Steps
+            .Select((value, index) => (value, index))
+            .OrderBy(item => item.value.Tick)
+            .ThenBy(item => item.index)
+            .Select(item => item.value))
+        {
+            if (step.Kind == EventKind.Encounter)
+            {
+                var declaredRegionId = step.RegionId ?? step.Position?.RegionId;
+                if (declaredRegionId is not null)
+                {
+                    foreach (var subjectId in step.SubjectIds)
+                    {
+                        if (hazard is not null &&
+                            step.Tick >= hazard.StartTick &&
+                            transportedIds.Contains(subjectId))
+                        {
+                            continue;
+                        }
+
+                        if (!positions.TryGetValue(subjectId, out var subjectRegionId))
+                        {
+                            continue;
+                        }
+
+                        if (!string.Equals(subjectRegionId, declaredRegionId, StringComparison.Ordinal))
+                        {
+                            throw new InvalidDataException(
+                                $"Encounter step '{step.Id}' declares region '{declaredRegionId}' " +
+                                $"but subject '{subjectId}' is in region '{subjectRegionId}' at that point.");
+                        }
+                    }
+                }
+            }
+
+            if (IsMovementStepKind(step.Kind) && step.Position is not null)
+            {
+                foreach (var subjectId in step.SubjectIds)
+                {
+                    if (positions.ContainsKey(subjectId))
+                    {
+                        positions[subjectId] = step.Position.RegionId;
+                    }
+                }
+            }
+
+            if (step.Kind == EventKind.PersonDeviceSeparated && step.RelatedPosition is not null)
+            {
+                foreach (var relatedId in step.RelatedEntityIds)
+                {
+                    if (positions.ContainsKey(relatedId))
+                    {
+                        positions[relatedId] = step.RelatedPosition.RegionId;
+                    }
+                }
+            }
+        }
+    }
+
+    // FP-13: the evaluation end tick must be declared, never inferred.
+    // An evaluation block's EvaluationEndTick wins; otherwise the
+    // top-level evaluationEndTick is required. When both are present
+    // they must agree. There is no inference fallback.
+    private static void ValidateEvaluationEndTickDeclaration(ScenarioDefinition scenario)
+    {
+        var blockTicks = new[]
+        {
+            scenario.PastStateReconstruction?.EvaluationEndTick,
+            scenario.CausalTracingEvaluation?.EvaluationEndTick,
+            scenario.WeftEvaluation?.EvaluationEndTick
+        }.Where(tick => tick is not null).Select(tick => tick!.Value).Distinct().ToArray();
+
+        if (blockTicks.Length > 1)
+        {
+            throw new InvalidDataException(
+                $"Scenario '{scenario.Id}' declares conflicting evaluation end ticks in its evaluation blocks.");
+        }
+
+        if (scenario.EvaluationEndTick is not null &&
+            blockTicks.Length == 1 &&
+            scenario.EvaluationEndTick.Value != blockTicks[0])
+        {
+            throw new InvalidDataException(
+                $"Scenario '{scenario.Id}' top-level evaluation end tick {scenario.EvaluationEndTick.Value} " +
+                $"disagrees with the evaluation block value {blockTicks[0]}.");
+        }
+
+        if (scenario.EvaluationEndTick is null && blockTicks.Length == 0)
+        {
+            throw new InvalidDataException(
+                $"Scenario '{scenario.Id}' must declare an evaluation end tick " +
+                "(an evaluation block EvaluationEndTick or the top-level evaluationEndTick).");
+        }
+
+        var declared = scenario.EvaluationEndTick ?? blockTicks[0];
+        if (declared < 0)
+        {
+            throw new InvalidDataException(
+                $"Scenario '{scenario.Id}' evaluation end tick cannot be negative.");
+        }
     }
 
     private static void ValidateStochasticSubjectTimeline(ScenarioDefinition scenario)
@@ -217,16 +382,7 @@ public static class ScenarioValidator
             .OrderBy(item => item.value.Tick)
             .ThenBy(item => item.index))
         {
-            var movesSubjects = step.value.Kind is EventKind.RegionEntered
-                or EventKind.RegionExited
-                or EventKind.VoluntaryMovement
-                or EventKind.CarrierMovement
-                or EventKind.HazardTransportStarted
-                or EventKind.HazardTransported
-                or EventKind.PersonDeviceSeparated
-                or EventKind.Deposited
-                or EventKind.Trapped
-                or EventKind.SecondaryTransported;
+            var movesSubjects = IsMovementStepKind(step.value.Kind);
             var affectsTransportedEntity = step.value.SubjectIds
                 .Concat(step.value.RelatedEntityIds)
                 .Any(transportedIds.Contains);
@@ -324,6 +480,18 @@ public static class ScenarioValidator
         {
             throw new InvalidDataException(
                 $"Step '{step.Id}' observation reports unknown region '{observation.ReportedRegionId}'.");
+        }
+
+        // FP-13 residual-2 backlog item 2: ConflictRegionId is an
+        // author-specified region like ReportedRegionId, so it must
+        // also name a known region. Intentional conflicts remain
+        // expressible: any known region different from the reported
+        // region is still accepted.
+        if (observation.ConflictRegionId is not null &&
+            !regionIds.Contains(observation.ConflictRegionId))
+        {
+            throw new InvalidDataException(
+                $"Step '{step.Id}' observation conflict reports unknown region '{observation.ConflictRegionId}'.");
         }
 
         if (observation.ReportedPosition is not null &&
@@ -906,11 +1074,38 @@ public static class ScenarioValidator
                     $"Tracing constraint '{constraint.Id}' cannot cross the person/device boundary.");
             }
 
-            if (constraint.OccurrenceStepId is not null && !scenario.Steps.Any(step =>
-                string.Equals(step.Id, constraint.OccurrenceStepId, StringComparison.Ordinal)))
+            if (constraint.OccurrenceStepId is not null)
             {
-                throw new InvalidDataException(
-                    $"Tracing constraint '{constraint.Id}' refers to unknown occurrence step.");
+                var occurrenceStep = scenario.Steps.SingleOrDefault(step =>
+                    string.Equals(step.Id, constraint.OccurrenceStepId, StringComparison.Ordinal));
+                if (occurrenceStep is null)
+                {
+                    throw new InvalidDataException(
+                        $"Tracing constraint '{constraint.Id}' refers to unknown occurrence step.");
+                }
+
+                // FP-13 residual-2 backlog item 3: the projector
+                // (InteractionOccurrenceProjector.FromPersonPersonEncounter)
+                // requires an Encounter step whose subjects are exactly
+                // two known persons, and throws at run time otherwise.
+                // Check the same premises at validation time, scoped to
+                // steps actually referenced by an OccurrenceStepId.
+                if (occurrenceStep.Kind != EventKind.Encounter)
+                {
+                    throw new InvalidDataException(
+                        $"Tracing constraint '{constraint.Id}' occurrence step '{occurrenceStep.Id}' is not an encounter step.");
+                }
+
+                var personIds = scenario.Entities.Persons
+                    .Select(person => person.Id)
+                    .ToHashSet(StringComparer.Ordinal);
+                if (occurrenceStep.SubjectIds.Count != 2 ||
+                    occurrenceStep.SubjectIds.Distinct(StringComparer.Ordinal).Count() != 2 ||
+                    occurrenceStep.SubjectIds.Any(subjectId => !personIds.Contains(subjectId)))
+                {
+                    throw new InvalidDataException(
+                        $"Tracing constraint '{constraint.Id}' occurrence step '{occurrenceStep.Id}' must identify exactly two known persons.");
+                }
             }
 
             if (constraint.AppliesToConditions.Count == 0)

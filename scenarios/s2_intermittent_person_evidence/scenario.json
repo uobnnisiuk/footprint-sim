@@ -5,6 +5,7 @@
   "description": "Synthetic S1 trajectory with intermittent target-person evidence; not a real-world hazard model.",
   "targetPersonId": "person-mika",
   "normalWalkingRadius": 30.0,
+  "evaluationEndTick": 30,
   "hazardTransportEnvelopeRegionIds": ["slope-channel", "river-bend", "deposition-zone", "downstream-bank"],
   "regions": [
     {"id": "hillside-building", "type": "building", "center": {"x": 0.0, "y": 0.0, "elevation": 42.0, "regionId": "hillside-building"}, "passability": 0.8, "connections": [{"toRegionId": "mountain-road", "travelCost": 1.0, "passable": true}]},

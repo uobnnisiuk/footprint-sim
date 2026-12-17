@@ -5,6 +5,7 @@
   "description": "A synthetic research scenario with uncalibrated branch weights. It does not represent probabilities or terrain from a real disaster.",
   "targetPersonId": "person-sora",
   "normalWalkingRadius": 32.0,
+  "evaluationEndTick": 30,
   "hazardTransportEnvelopeRegionIds": [
     "slope-source",
     "debris-fork",

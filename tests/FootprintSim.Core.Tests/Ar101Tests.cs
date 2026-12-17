@@ -45,24 +45,54 @@ public sealed class Ar101Tests
             "encounter-interval-anchor",
             run.RationaleCodes));
 
-        // With no own observation and no cross-thread input, own-evidence
-        // falsely excludes in every seed, exactly as the pre-adoption
-        // build (7ba906f) did under this variant.
-        Assert.Equal(20, own.Count(run =>
+        // Loop-1 update (Stage A A2 correction loop, round 1, item (4)):
+        // the hazard-aware fallback outer is now the movement set union the
+        // declared envelope, so under this variant the fallback no longer
+        // falsely excludes for any strategy. The AR-101 invariant itself is
+        // unchanged: own-evidence still never carries the anchor rationale
+        // (asserted above), and its output is still identical with and
+        // without cross-thread input (second test). The pre-loop counts
+        // asserted here (own 20, cross 6, hazard 6 false exclusions) were
+        // re-measured directly through BatchEvaluationRunner on the loop-1
+        // build and are now all zero.
+        // AR-110 (adversarial review of the loop-1 report): since loop 1,
+        // this false-exclusion count is no longer a discriminator for
+        // cross-thread leakage — own and cross both read zero even if the
+        // AR-101 regression returned. Leakage detection rests on the
+        // rationale assertion above, the second test, and the per-run
+        // null-constraints identity asserted below.
+        Assert.Equal(0, own.Count(run =>
             run.FalseExclusion.Available && run.FalseExclusion.Value == true));
+
+        // AR-110 recommendation: for every own-evidence run, the candidate
+        // and preferred sets must equal a direct evaluation of the same
+        // input with cross-thread constraints withheld, for all 20 seeds
+        // (the second test covers the full serialized output for 5 seeds).
+        var ownStrategy = new OwnEvidenceConstrainedStrategy();
+        foreach (var run in own)
+        {
+            var simulation = new SimulationEngine().Run(scenario, run.Seed);
+            var withoutConstraints = ownStrategy.Evaluate(
+                Input(scenario, simulation, 30) with
+                {
+                    AvailableCrossThreadConstraints = null
+                });
+            Assert.Equal(run.CandidateRegionIds, withoutConstraints.CandidateRegionIds);
+            Assert.Equal(
+                run.PreferredCandidateRegionIds,
+                withoutConstraints.PreferredCandidateRegionIds);
+        }
 
         // The anchor still fires for the two strategies allowed to consume
         // it: 14 of 20 seeds carry a publicly received encounter constraint
-        // (confirmed / supportedButUncertain / delayed / conflicting), and
-        // false exclusions remain only in the 6 unavailable / deviceOnly
-        // seeds.
+        // (confirmed / supportedButUncertain / delayed / conflicting).
         Assert.Equal(14, cross.Count(run =>
             run.RationaleCodes.Contains("encounter-interval-anchor")));
         Assert.Equal(14, hazard.Count(run =>
             run.RationaleCodes.Contains("encounter-interval-anchor")));
-        Assert.Equal(6, cross.Count(run =>
+        Assert.Equal(0, cross.Count(run =>
             run.FalseExclusion.Available && run.FalseExclusion.Value == true));
-        Assert.Equal(6, hazard.Count(run =>
+        Assert.Equal(0, hazard.Count(run =>
             run.FalseExclusion.Available && run.FalseExclusion.Value == true));
     }
 
