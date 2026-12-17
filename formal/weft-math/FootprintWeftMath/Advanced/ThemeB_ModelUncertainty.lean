@@ -1,1 +1,217 @@
-aW1wb3J0IE1hdGhsaWIuRGF0YS5TZXQuQmFzaWMKaW1wb3J0IE1hdGhsaWIuRGF0YS5TZXQuTGF0dGljZS5JbmRleGVkCmltcG9ydCBGb290cHJpbnRXZWZ0TWF0aC5CYXNpYwoKLy0hCiMgVGhlbWUgQjogU2FmZXR5IFVuZGVyIEluY29tcGxldGUgJiBVbmNlcnRhaW4gV29ybGQgTW9kZWxzIChQYXJ0aWFsIElkZW50aWZpY2F0aW9uKQoKRm9ybWFsaXplcyBSZXNlYXJjaCBRdWVzdGlvbiBCIGZyb20gSXNzdWUgIzE5MDoKIkN1cnJlbnQgbWF0aGVtYXRpY2FsIG5vdGVzIGFzc3VtZSBhIGZpeGVkIHB1YmxpYyBtb2RlbCBgTWAuIElmIG11bHRpcGxlIGNhbmRpZGF0ZSB3b3JsZAptb2RlbHMgYOKEs2AgYXJlIHBlcm1pdHRlZCAodW5rbm93biB0cmFuc3BvcnRhdGlvbiBtb2RlcywgdW5tYXBwZWQgcm91dGVzLCBlbnZpcm9ubWVudGFsCmNoYW5nZXMpLCB3aGF0IG91dGVyIGNhbmRpZGF0ZSBzZXQgcHJldmVudHMgZmFsc2UgZXhjbHVzaW9uIGR1ZSB0byBtb2RlbCBzZWxlY3Rpb24/IgoKIyMgRXBpc3RlbWljIENsYXNzaWZpY2F0aW9uCi0gKipLbm93biBUaGVvcmVtIEFwcGxpY2F0aW9uKio6IE1hbnNraSdzICgyMDA0KSBQYXJ0aWFsIElkZW50aWZpY2F0aW9uIC8gaWRlbnRpZmljYXRpb24tcmVnaW9uCiAgdW5pb24gcHJpbmNpcGxlIG92ZXIgYW4gYW1iaWd1aXR5IHNldCBvZiBtb2RlbHMgYOKEs2AuCi0gKipGb290cHJpbnQgRXh0ZW5zaW9uKio6IExpZnRpbmcgRm9vdHByaW50J3MgdHdvLXN0YWdlIGBQdWJsaWNNb2RlbGAgYW5kIGBjb25zaXN0ZW50SGlzdG9yaWVzSm9pbnRgCiAgdG8gYSBtb2RlbCBmYW1pbHkgYOKEs2AsIGRlZmluaW5nIGByb2J1c3RPdXRlclVuaXRzIOKEsyBFIHRgIGFuZCBgZXZpZGVuY2VDb25zaXN0ZW50TW9kZWxzYC4KLSAqKk5ldyBQcm9wb3NpdGlvbiAvIFRoZW9yZW0qKjoKICAxLiBgcm9idXN0T3V0ZXJVbml0c190cnV0aF9pbmNsdXNpb25gOiBFdmVuIHdoZW4gYXJiaXRyYXJpbHkgbWFueSBtb2RlbHMgaW4gYOKEs2AgYXJlIHdyb25nCiAgICAgb3IgZW1wdHksIGBNKiDiiIgg4oSzYCBzdWZmaWNlcyBmb3IgYHUqIOKIiCByb2J1c3RPdXRlclVuaXRzIOKEsyBFIHRgLgogIDIuIGByb2J1c3RPdXRlclVuaXRzX2VxX2NvbnNpc3RlbnRfdW5pb25gOiBEaXNjYXJkaW5nIG1vZGVscyBgTSDiiIgg4oSzYCB3aG9zZSBjb25zaXN0ZW50CiAgICAgaGlzdG9yeSBzZXQgYEhfTShFKWAgaXMgZW1wdHkgaXMgKipleGFjdCoqIChkb2VzIG5vdCBjaGFuZ2UgYHJvYnVzdE91dGVyVW5pdHNgKSDigJQKICAgICBmb3JtYWxpemluZyBzYWZlIG1vZGVsIGZhbHNpZmljYXRpb24uCi0gKipOZXcgQ291bnRlcmV4YW1wbGUgLyBXaXRuZXNzKio6CiAgMS4gYGNvdW50ZXJleGFtcGxlX3NpbmdsZV9tb2RlbF9zZWxlY3Rpb25fZXhjbHVkZXNfdHJ1dGhgOiBQaWNraW5nIGEgc2luZ2xlICJiZXN0IiBtb2RlbAogICAgIGBN4oKBIOKIiCDihLNgIGNhbiBmYWxzZWx5IGV4Y2x1ZGUgYHUqYCBldmVuIHdoZW4gYE3igoFgIGlzIG5vbi1lbXB0eSBhbmQgY29uc2lzdGVudCB3aXRoIGBFYC4KICAyLiBgY291bnRlcmV4YW1wbGVfZmFsc2VfZXZpZGVuY2VfZmFsc2lmaWVzX3RydWVfbW9kZWxgOiBVbmRlciBhIHNpbmdsZSBmYWxzZSBldmlkZW5jZSBpdGVtLAogICAgIG1vZGVsIGZhbHNpZmljYXRpb24gZWxpbWluYXRlcyB0aGUgdHJ1ZSBtb2RlbCBgTSpgLCB5aWVsZGluZyBhbiBlbXB0eSBvciB3cm9uZyByb2J1c3Qgc2V0LgogIDMuIGBjb3VudGVyZXhhbXBsZV9vcGVuX3dvcmxkX291dHNpZGVfZmFtaWx5YDogSWYgdGhlIHRydWUgcmVhbGl0eSBsaWVzIG91dHNpZGUgYOKEs2AKICAgICAoYE0qIOKIiSDihLNgKSwgZXZlbiBgcm9idXN0T3V0ZXJVbml0cyDihLNgIGZhaWxzIOKAlCBwcm92aW5nIHRoZSBzaGFycCBvcGVuLXdvcmxkIGJvdW5kYXJ5LgotLwoKbmFtZXNwYWNlIEZvb3RwcmludFdlZnRNYXRoLkFkdmFuY2VkLlRoZW1lQgoKb3BlbiBGb290cHJpbnRXZWZ0TWF0aAoKLy0tIENvbnNpc3RlbnQgaGlzdG9yeSBzZXQgdW5kZXIgYSBzcGVjaWZpYyBgUHVibGljTW9kZWwgTWAgZm9yIGpvaW50IGV2aWRlbmNlIGBFYC4gLS8KZGVmIG1vZGVsSGlzdG9yaWVzIHvOqSBSIFUgOiBUeXBlKn0gKE0gOiBQdWJsaWNNb2RlbCDOqSBSIFUpIChFIDogTGlzdCAoRXZpZGVuY2VQcm9wIM6pKSkgOiBTZXQgzqkgOj0KICBjb25zaXN0ZW50SGlzdG9yaWVzSm9pbnQgTS5tb2RlbFNwYWNlIEUKCi8tLSBJZGVhbCBvdXRlciBgUGVyc29uYCBjb25maXJtYXRpb24tdW5pdCBzZXQgdW5kZXIgYSBzaW5nbGUgbW9kZWwgYE1gIGF0IHRpbWUgYHRgLiAtLwpkZWYgbW9kZWxPdXRlclVuaXRzIHvOqSBSIFUgOiBUeXBlKn0gKE0gOiBQdWJsaWNNb2RlbCDOqSBSIFUpCiAgICAoRSA6IExpc3QgKEV2aWRlbmNlUHJvcCDOqSkpICh0IDogVGltZSkgOiBTZXQgVSA6PQogIGlkZWFsT3V0ZXJVbml0cyAoTS5wZXJzb25Vbml0cyB0KSAobW9kZWxIaXN0b3JpZXMgTSBFKQoKLy0tIE1vZGVsLXJvYnVzdCBvdXRlciBjb25maXJtYXRpb24tdW5pdCBzZXQgb3ZlciBhIGZhbWlseSBvZiBjYW5kaWRhdGUgbW9kZWxzIGDihLNgOgogICAgYENfcm9idXN0KOKEsywgRSwgdCkgPSDii4Nfe00g4oiIIOKEs30gQypfTShFLCB0KWAuIC0vCmRlZiByb2J1c3RPdXRlclVuaXRzIHvOqSBSIFUgOiBUeXBlKn0gKOKEsyA6IFNldCAoUHVibGljTW9kZWwgzqkgUiBVKSkKICAgIChFIDogTGlzdCAoRXZpZGVuY2VQcm9wIM6pKSkgKHQgOiBUaW1lKSA6IFNldCBVIDo9CiAg4ouDIE0g4oiIIOKEsywgbW9kZWxPdXRlclVuaXRzIE0gRSB0CgovLS0gU3Vic2V0IG9mIG1vZGVscyBpbiBg4oSzYCB0aGF0IHJlbWFpbiBjb25zaXN0ZW50IHdpdGggZXZpZGVuY2UgYEVgIChgSF9NKEUpIOKJoCDiiIVgKS4gLS8KZGVmIGNvbnNpc3RlbnRNb2RlbHMge86pIFIgVSA6IFR5cGUqfSAo4oSzIDogU2V0IChQdWJsaWNNb2RlbCDOqSBSIFUpKQogICAgKEUgOiBMaXN0IChFdmlkZW5jZVByb3AgzqkpKSA6IFNldCAoUHVibGljTW9kZWwgzqkgUiBVKSA6PQogIHtNIOKIiCDihLMgfCAobW9kZWxIaXN0b3JpZXMgTSBFKS5Ob25lbXB0eX0KCi8tLSBbRm9vdHByaW50IEV4dGVuc2lvbl0gKipNdWx0aS1Nb2RlbCBUcnV0aCBJbmNsdXNpb24qKjoKICAgIElmIHRoZSB0cnVlIG1vZGVsIGBNKmAgYmVsb25ncyB0byBg4oSzYCwgdGhlIHRydWUgaGlzdG9yeSBgaCpgIGJlbG9uZ3MgdG8gYE0qLm1vZGVsU3BhY2VgLAogICAgZXZlcnkgZXZpZGVuY2UgaXRlbSBpbiBgRWAgaG9sZHMgZm9yIGBoKmAsIGFuZCBgTSpgIGNvdmVycyB0aGUgdHJ1ZSB1bml0IGB1KmAgYXQgdGltZSBgdGAsCiAgICB0aGVuIGB1KiDiiIggcm9idXN0T3V0ZXJVbml0cyDihLMgRSB0YCDigJQgcmVnYXJkbGVzcyBvZiBob3cgd3Jvbmcgb3RoZXIgbW9kZWxzIGluIGDihLNgIGFyZS4gLS8KdGhlb3JlbSByb2J1c3RPdXRlclVuaXRzX3RydXRoX2luY2x1c2lvbiB7zqkgUiBVIDogVHlwZSp9CiAgICB74oSzIDogU2V0IChQdWJsaWNNb2RlbCDOqSBSIFUpfSB7TVN0YXIgOiBQdWJsaWNNb2RlbCDOqSBSIFV9CiAgICB7RSA6IExpc3QgKEV2aWRlbmNlUHJvcCDOqSl9IHt0IDogVGltZX0ge2hTdGFyIDogzql9IHt1U3RhciA6IFV9CiAgICAoaE0gOiBNU3RhciDiiIgg4oSzKQogICAgKGhtb2QgOiBoU3RhciDiiIggTVN0YXIubW9kZWxTcGFjZSkKICAgIChoZXYgOiDiiIAgZSDiiIggRSwgaFN0YXIg4oiIIGUuc2F0aXNmaWVzKQogICAgKGhjb3YgOiBNU3Rhci50d29TdGFnZUNvdmVyc1RydXRoIHQgaFN0YXIgdVN0YXIpIDoKICAgIHVTdGFyIOKIiCByb2J1c3RPdXRlclVuaXRzIOKEsyBFIHQgOj0gYnkKICByZWZpbmUgU2V0Lm1lbV9pVW5pb27igoIubXByIOKfqE1TdGFyLCBoTSwgP1/in6kKICByZWZpbmUgbWVtX3Byb2oubXByIOKfqGhTdGFyLCA/XywgTVN0YXIubWVtX3BlcnNvblVuaXRzX29mX3R3b1N0YWdlQ292ZXJzVHJ1dGggaGNvduKfqQogIGV4YWN0IOKfqGhtb2QsIFNldC5tZW1faUludGVy4oKCLm1wciBoZXbin6kKCi8tLSBbRm9vdHByaW50IEV4dGVuc2lvbl0gTW9ub3RvbmljaXR5IGluIHRoZSBtb2RlbCBmYW1pbHkgYOKEs2A6CiAgICBleHBhbmRpbmcgYOKEs+KCgSDiioYg4oSz4oKCYCAoYWRkaW5nIG1vcmUgcGxhdXNpYmxlIHdvcmxkIG1vZGVscyAvIHVua25vd24gdHJhbnNwb3J0IG1vZGVzKQogICAgY2FuIG9ubHkgZW5sYXJnZSBgcm9idXN0T3V0ZXJVbml0c2AsIG5ldmVyIHNocmluayBpdC4gLS8KdGhlb3JlbSByb2J1c3RPdXRlclVuaXRzX21vbm9fbW9kZWxzIHvOqSBSIFUgOiBUeXBlKn0KICAgIHvihLPigoEg4oSz4oKCIDogU2V0IChQdWJsaWNNb2RlbCDOqSBSIFUpfSAoaHN1YiA6IOKEs+KCgSDiioYg4oSz4oKCKQogICAgKEUgOiBMaXN0IChFdmlkZW5jZVByb3AgzqkpKSAodCA6IFRpbWUpIDoKICAgIHJvYnVzdE91dGVyVW5pdHMg4oSz4oKBIEUgdCDiioYgcm9idXN0T3V0ZXJVbml0cyDihLPigoIgRSB0IDo9IGJ5CiAgaW50cm8gdSBodQogIHJjYXNlcyBTZXQubWVtX2lVbmlvbuKCgi5tcCBodSB3aXRoIOKfqE0sIGhNLCBodU3in6kKICBleGFjdCBTZXQubWVtX2lVbmlvbuKCgi5tcHIg4p+oTSwgaHN1YiBoTSwgaHVN4p+pCgovLS0gW0Zvb3RwcmludCBFeHRlbnNpb25dIEFudGl0b25pY2l0eSBpbiBldmlkZW5jZSBgRWAgZm9yIGEgRklYRUQgbW9kZWwgZmFtaWx5IGDihLNgOgogICAgYWRkaW5nIGEgbmV3IGpvaW50IGV2aWRlbmNlIHByb3Bvc2l0aW9uIGBlYCBtb25vdG9uaWNhbGx5IHNocmlua3MgYHJvYnVzdE91dGVyVW5pdHNgLiAtLwp0aGVvcmVtIHJvYnVzdE91dGVyVW5pdHNfYW50aV9ldmlkZW5jZSB7zqkgUiBVIDogVHlwZSp9CiAgICAo4oSzIDogU2V0IChQdWJsaWNNb2RlbCDOqSBSIFUpKSAoZSA6IEV2aWRlbmNlUHJvcCDOqSkKICAgIChFIDogTGlzdCAoRXZpZGVuY2VQcm9wIM6pKSkgKHQgOiBUaW1lKSA6CiAgICByb2J1c3RPdXRlclVuaXRzIOKEsyAoZSA6OiBFKSB0IOKKhiByb2J1c3RPdXRlclVuaXRzIOKEsyBFIHQgOj0gYnkKICBpbnRybyB1IGh1CiAgcmNhc2VzIFNldC5tZW1faVVuaW9u4oKCLm1wIGh1IHdpdGgg4p+oTSwgaE0sIGh1TeKfqQogIHJlZmluZSBTZXQubWVtX2lVbmlvbuKCgi5tcHIg4p+oTSwgaE0sID9f4p+pCiAgYXBwbHkgcHJval9tb25vIF8gaHVNCiAgcncgW21vZGVsSGlzdG9yaWVzLCBjb25zaXN0ZW50SGlzdG9yaWVzSm9pbnRfY29uc10KICBleGFjdCBTZXQuaW50ZXJfc3Vic2V0X2xlZnQKCi8tLSBbTmV3IFByb3Bvc2l0aW9uXSAqKkV4YWN0IFNhZmUgTW9kZWwgRmFsc2lmaWNhdGlvbioqOgogICAgRmlsdGVyaW5nIGDihLNgIHRvIGBjb25zaXN0ZW50TW9kZWxzIOKEsyBFYCAoZGlzY2FyZGluZyBtb2RlbHMgd2l0aCBgSF9NKEUpID0g4oiFYCkKICAgIGxlYXZlcyBgcm9idXN0T3V0ZXJVbml0c2AgY29tcGxldGVseSB1bmNoYW5nZWQuIFRodXMsIGZhbHNpZnlpbmcgY29udHJhZGljdG9yeSBtb2RlbHMKICAgIG5ldmVyIGxvc2VzIGFueSBjYW5kaWRhdGUgdW5pdCDigJQgcHJvdmlkZWQgYWxsIGV2aWRlbmNlIGluIGBFYCBpcyBzb3VuZC4gLS8KdGhlb3JlbSByb2J1c3RPdXRlclVuaXRzX2VxX2NvbnNpc3RlbnRfdW5pb24ge86pIFIgVSA6IFR5cGUqfQogICAgKOKEsyA6IFNldCAoUHVibGljTW9kZWwgzqkgUiBVKSkgKEUgOiBMaXN0IChFdmlkZW5jZVByb3AgzqkpKSAodCA6IFRpbWUpIDoKICAgIHJvYnVzdE91dGVyVW5pdHMgKGNvbnNpc3RlbnRNb2RlbHMg4oSzIEUpIEUgdCA9IHJvYnVzdE91dGVyVW5pdHMg4oSzIEUgdCA6PSBieQogIGV4dCB1CiAgY29uc3RydWN0b3IKICDCtyBpbnRybyBodQogICAgcmNhc2VzIFNldC5tZW1faVVuaW9u4oKCLm1wIGh1IHdpdGgg4p+oTSwg4p+oaE0sIF/in6ksIGh1TeKfqQogICAgZXhhY3QgU2V0Lm1lbV9pVW5pb27igoIubXByIOKfqE0sIGhNLCBodU3in6kKICDCtyBpbnRybyBodQogICAgcmNhc2VzIFNldC5tZW1faVVuaW9u4oKCLm1wIGh1IHdpdGgg4p+oTSwgaE0sIGh1TeKfqQogICAgcmNhc2VzIG1lbV9wcm9qLm1wIGh1TSB3aXRoIOKfqGgsIGhoLCBodXHin6kKICAgIGV4YWN0IFNldC5tZW1faVVuaW9u4oKCLm1wciDin6hNLCDin6hoTSwg4p+oaCwgaGjin6nin6ksIG1lbV9wcm9qLm1wciDin6hoLCBoaCwgaHVx4p+p4p+pCgovLS0gW05ldyBDb3VudGVyZXhhbXBsZSAvIFdpdG5lc3NdICoqU2luZ2xlIE1vZGVsIFNlbGVjdGlvbiBFeGNsdWRlcyBUcnV0aCoqOgogICAgRXZlbiB3aGVuIGEgc2VsZWN0ZWQgbW9kZWwgYE3igoEg4oiIIOKEs2AgaXMgY29tcGxldGVseSBjb25zaXN0ZW50IHdpdGggYEVgIChgSF97TeKCgX0oRSkg4omgIOKIhWApLAogICAgY29tbWl0dGluZyB0byBgTeKCgWAgaW5zdGVhZCBvZiBgcm9idXN0T3V0ZXJVbml0cyB7TeKCgSwgTeKCgn1gIGV4Y2x1ZGVzIHRoZSB0cnVlIHVuaXQgYHUqYAogICAgZ2VuZXJhdGVkIGJ5IHRoZSB1bm1vZGVsZWQgdHJhbnNwb3J0IG1vZGUgaW4gYE3igoJgLiAtLwp0aGVvcmVtIGNvdW50ZXJleGFtcGxlX3NpbmdsZV9tb2RlbF9zZWxlY3Rpb25fZXhjbHVkZXNfdHJ1dGggOgogICAg4oiDIChN4oKBIE3igoIgOiBQdWJsaWNNb2RlbCAoRmluIDIpIChGaW4gMikgKEZpbiAyKSkgKEUgOiBMaXN0IChFdmlkZW5jZVByb3AgKEZpbiAyKSkpCiAgICAgIChoU3RhciB1U3RhciA6IEZpbiAyKSwKICAgICAgKG1vZGVsSGlzdG9yaWVzIE3igoEgRSkuTm9uZW1wdHkg4oinCiAgICAgIE3igoIudHdvU3RhZ2VDb3ZlcnNUcnV0aCAwIGhTdGFyIHVTdGFyIOKIpwogICAgICBoU3RhciDiiIggbW9kZWxIaXN0b3JpZXMgTeKCgiBFIOKIpwogICAgICB1U3RhciDiiIkgbW9kZWxPdXRlclVuaXRzIE3igoEgRSAwIOKIpwogICAgICB1U3RhciDiiIggcm9idXN0T3V0ZXJVbml0cyAoe03igoEsIE3igoJ9IDogU2V0IF8pIEUgMCA6PSBieQogIGxldCByMnUgOiBGaW4gMiDihpIgVGltZSDihpIgUGFydGlhbFVuaXRJbWFnZSAoRmluIDIpIDo9IGZ1biByIF8gPT4KICAgIHsga25vd24gOj0ge3J9LCBoYXNVbnJlc29sdmVkIDo9IGZhbHNlIH0KICAtLSBN4oKBIG1vZGVscyBvbmx5IHdhbGtpbmcgKGhpc3RvcnkgMCAtPiB1bml0IDApOyBN4oKCIG1vZGVscyB2ZWhpY2xlL3Vua25vd24gcm91dGUgKGhpc3RvcnkgMSAtPiB1bml0IDEpLgogIGxldCBN4oKBIDogUHVibGljTW9kZWwgKEZpbiAyKSAoRmluIDIpIChGaW4gMikgOj0KICAgIHsgbW9kZWxTcGFjZSA6PSB7MH0sIHBlcnNvblJlZ2lvbiA6PSBmdW4gaCBfID0+IHtofSwgZGV2aWNlUmVnaW9uIDo9IGZ1biBoIF8gPT4ge2h9LAogICAgICByZWdpb25Ub1VuaXRzIDo9IHIydSB9CiAgbGV0IE3igoIgOiBQdWJsaWNNb2RlbCAoRmluIDIpIChGaW4gMikgKEZpbiAyKSA6PQogICAgeyBtb2RlbFNwYWNlIDo9IHsxfSwgcGVyc29uUmVnaW9uIDo9IGZ1biBoIF8gPT4ge2h9LCBkZXZpY2VSZWdpb24gOj0gZnVuIGggXyA9PiB7aH0sCiAgICAgIHJlZ2lvblRvVW5pdHMgOj0gcjJ1IH0KICByZWZpbmUg4p+oTeKCgSwgTeKCgiwgW10sIDEsIDEsID9fLCA/XywgP18sID9fLCA/X+KfqQogIMK3IGV4YWN0IOKfqDAsIGJ5IHNpbXAgW21vZGVsSGlzdG9yaWVzLCBjb25zaXN0ZW50SGlzdG9yaWVzSm9pbnRfbmlsLCBN4oKBXeKfqQogIMK3IGV4YWN0IOKfqDEsIFNldC5tZW1fc2luZ2xldG9uIDEsIHJmbCwgU2V0Lm1lbV9zaW5nbGV0b24gMeKfqQogIMK3IHNpbXAgW21vZGVsSGlzdG9yaWVzLCBjb25zaXN0ZW50SGlzdG9yaWVzSm9pbnRfbmlsLCBN4oKCXQogIMK3IGludHJvIGh1CiAgICByY2FzZXMgbWVtX3Byb2oubXAgaHUgd2l0aCDin6hoLCBoaCwgaHVx4p+pCiAgICBzaW1wIG9ubHkgW21vZGVsSGlzdG9yaWVzLCBjb25zaXN0ZW50SGlzdG9yaWVzSm9pbnRfbmlsLCBN4oKBLCBTZXQubWVtX3NpbmdsZXRvbl9pZmZdIGF0IGhoCiAgICBzdWJzdCBoaAogICAgc2ltcCBvbmx5IFtQdWJsaWNNb2RlbC5wZXJzb25Vbml0cywgTeKCgSwgcjJ1LCBTZXQubWVtX2lVbmlvbiwgU2V0Lm1lbV9zaW5nbGV0b25faWZmLAogICAgICBleGlzdHNfcHJvcCwgZXhpc3RzX2VxX2xlZnRdIGF0IGh1cQogICAgZXhhY3QgYWJzdXJkIGh1cSAoYnkgZGVjaWRlKQogIMK3IGV4YWN0IHJvYnVzdE91dGVyVW5pdHNfdHJ1dGhfaW5jbHVzaW9uIChNU3RhciA6PSBN4oKCKSAoT3IuaW5yIHJmbCkKICAgICAgKFNldC5tZW1fc2luZ2xldG9uIDEpIChieSBzaW1wKSDin6gxLCBTZXQubWVtX3NpbmdsZXRvbiAxLCByZmwsIFNldC5tZW1fc2luZ2xldG9uIDHin6kKCi8tLSBbTmV3IENvdW50ZXJleGFtcGxlIC8gV2l0bmVzc10gKipGYWxzZSBFdmlkZW5jZSBEZXN0cm95cyBNb2RlbCBGYWxzaWZpY2F0aW9uKio6CiAgICBXaGVuIGEgc2luZ2xlIGV2aWRlbmNlIGl0ZW0gYGVCYWRgIGlzIGZhbHNlIGZvciBgaCpgLCBgY29uc2lzdGVudE1vZGVscyDihLMgW2VCYWRdYAogICAgZmFsc2VseSBlbGltaW5hdGVzIHRoZSB0cnVlIG1vZGVsIGBNKmAgYW5kIGxlYXZlcyBgcm9idXN0T3V0ZXJVbml0c2AgbWlzc2luZyBgdSpgLiAtLwp0aGVvcmVtIGNvdW50ZXJleGFtcGxlX2ZhbHNlX2V2aWRlbmNlX2ZhbHNpZmllc190cnVlX21vZGVsIDoKICAgIOKIgyAoTVN0YXIgOiBQdWJsaWNNb2RlbCAoRmluIDIpIChGaW4gMikgKEZpbiAyKSkgKGVCYWQgOiBFdmlkZW5jZVByb3AgKEZpbiAyKSkKICAgICAgKGhTdGFyIHVTdGFyIDogRmluIDIpLAogICAgICBoU3RhciDiiIggTVN0YXIubW9kZWxTcGFjZSDiiKcKICAgICAgTVN0YXIudHdvU3RhZ2VDb3ZlcnNUcnV0aCAwIGhTdGFyIHVTdGFyIOKIpwogICAgICBNU3RhciDiiIkgY29uc2lzdGVudE1vZGVscyAoe01TdGFyfSA6IFNldCBfKSBbZUJhZF0g4oinCiAgICAgIHVTdGFyIOKIiSByb2J1c3RPdXRlclVuaXRzICh7TVN0YXJ9IDogU2V0IF8pIFtlQmFkXSAwIDo9IGJ5CiAgbGV0IHIydSA6IEZpbiAyIOKGkiBUaW1lIOKGkiBQYXJ0aWFsVW5pdEltYWdlIChGaW4gMikgOj0gZnVuIHIgXyA9PgogICAgeyBrbm93biA6PSB7cn0sIGhhc1VucmVzb2x2ZWQgOj0gZmFsc2UgfQogIGxldCBNU3RhciA6IFB1YmxpY01vZGVsIChGaW4gMikgKEZpbiAyKSAoRmluIDIpIDo9CiAgICB7IG1vZGVsU3BhY2UgOj0gezB9LCBwZXJzb25SZWdpb24gOj0gZnVuIGggXyA9PiB7aH0sIGRldmljZVJlZ2lvbiA6PSBmdW4gaCBfID0+IHtofSwKICAgICAgcmVnaW9uVG9Vbml0cyA6PSByMnUgfQogIGxldCBlQmFkIDogRXZpZGVuY2VQcm9wIChGaW4gMikgOj0KICAgIHsgaWQgOj0gMSwgb2JzVGltZSA6PSAwLCByZWNlaXB0VGltZSA6PSAwLCB0YXJnZXRLaW5kIDo9IC5wZXJzb24sCiAgICAgIHZpc2liaWxpdHkgOj0gLnB1YmxpY18sIHN0YXRlIDo9IC5jb25maXJtZWQsIHJvbGUgOj0gLmpvaW50UmVxdWlyZW1lbnQsCiAgICAgIGFuY2VzdHJ5IDo9IOKfqDEsIDHin6ksIHNhdGlzZmllcyA6PSB7MX0gfQogIGhhdmUgaGVtcHR5IDogbW9kZWxIaXN0b3JpZXMgTVN0YXIgW2VCYWRdID0g4oiFIDo9IGJ5CiAgICBleHQgaAogICAgc2ltcCBvbmx5IFttb2RlbEhpc3RvcmllcywgY29uc2lzdGVudEhpc3Rvcmllc0pvaW50X2NvbnMsIGNvbnNpc3RlbnRIaXN0b3JpZXNKb2ludF9uaWwsCiAgICAgIE1TdGFyLCBlQmFkLCBTZXQubWVtX2ludGVyX2lmZiwgU2V0Lm1lbV9zaW5nbGV0b25faWZmLCBTZXQubWVtX2VtcHR5X2lmZl9mYWxzZSwgaWZmX2ZhbHNlLAogICAgICBub3RfYW5kXQogICAgcmludHJvIHJmbAogICAgZGVjaWRlCiAgcmVmaW5lIOKfqE1TdGFyLCBlQmFkLCAwLCAwLCBTZXQubWVtX3NpbmdsZXRvbiAwLCDin6gwLCBTZXQubWVtX3NpbmdsZXRvbiAwLCByZmwsIFNldC5tZW1fc2luZ2xldG9uIDDin6ksCiAgICA/XywgP1/in6kKICDCtyBzaW1wIFtjb25zaXN0ZW50TW9kZWxzLCBoZW1wdHldCiAgwrcgc2ltcCBbcm9idXN0T3V0ZXJVbml0cywgbW9kZWxPdXRlclVuaXRzLCBoZW1wdHksIHByb2pfZW1wdHldCgovLS0gW05ldyBDb3VudGVyZXhhbXBsZSAvIFdpdG5lc3NdICoqT3Blbi1Xb3JsZCBCb3VuZGFyeSAoYE0qIOKIiSDihLNgKSoqOgogICAgRXZlbiB3aXRoIHplcm8gZmFsc2UgZXZpZGVuY2UgKGBFID0gW11gKSwgaWYgdGhlIHRydWUgd29ybGQgbW9kZWwgYE0qYCBpcyBvbWl0dGVkIGZyb20KICAgIHRoZSBtb2RlbCBmYW1pbHkgYOKEs2AsIGByb2J1c3RPdXRlclVuaXRzIOKEsyBbXSAwYCBleGNsdWRlcyBgdSpgLiBUaGlzIGZvcm1hbGl6ZXMgdGhlCiAgICBmdW5kYW1lbnRhbCBsaW1pdDogbXVsdGktbW9kZWwgcm9idXN0bmVzcyBzdHJpY3RseSByZXF1aXJlcyBtb2RlbC1mYW1pbHkgY292ZXJhZ2UuIC0vCnRoZW9yZW0gY291bnRlcmV4YW1wbGVfb3Blbl93b3JsZF9vdXRzaWRlX2ZhbWlseSA6CiAgICDiiIMgKOKEsyA6IFNldCAoUHVibGljTW9kZWwgKEZpbiAyKSAoRmluIDIpIChGaW4gMikpKQogICAgICAoTVN0YXIgOiBQdWJsaWNNb2RlbCAoRmluIDIpIChGaW4gMikgKEZpbiAyKSkgKGhTdGFyIHVTdGFyIDogRmluIDIpLAogICAgICBNU3RhciDiiIkg4oSzIOKIpwogICAgICBoU3RhciDiiIggTVN0YXIubW9kZWxTcGFjZSDiiKcKICAgICAgTVN0YXIudHdvU3RhZ2VDb3ZlcnNUcnV0aCAwIGhTdGFyIHVTdGFyIOKIpwogICAgICB1U3RhciDiiIkgcm9idXN0T3V0ZXJVbml0cyDihLMgW10gMCA6PSBieQogIGxldCByMnUgOiBGaW4gMiDihpIgVGltZSDihpIgUGFydGlhbFVuaXRJbWFnZSAoRmluIDIpIDo9IGZ1biByIF8gPT4KICAgIHsga25vd24gOj0ge3J9LCBoYXNVbnJlc29sdmVkIDo9IGZhbHNlIH0KICBsZXQgTeKCgSA6IFB1YmxpY01vZGVsIChGaW4gMikgKEZpbiAyKSAoRmluIDIpIDo9CiAgICB7IG1vZGVsU3BhY2UgOj0gezB9LCBwZXJzb25SZWdpb24gOj0gZnVuIGggXyA9PiB7aH0sIGRldmljZVJlZ2lvbiA6PSBmdW4gaCBfID0+IHtofSwKICAgICAgcmVnaW9uVG9Vbml0cyA6PSByMnUgfQogIGxldCBNU3RhciA6IFB1YmxpY01vZGVsIChGaW4gMikgKEZpbiAyKSAoRmluIDIpIDo9CiAgICB7IG1vZGVsU3BhY2UgOj0gezF9LCBwZXJzb25SZWdpb24gOj0gZnVuIGggXyA9PiB7aH0sIGRldmljZVJlZ2lvbiA6PSBmdW4gaCBfID0+IHtofSwKICAgICAgcmVnaW9uVG9Vbml0cyA6PSByMnUgfQogIHJlZmluZSDin6h7TeKCgX0sIE1TdGFyLCAxLCAxLCA/XywgU2V0Lm1lbV9zaW5nbGV0b24gMSwKICAgIOKfqDEsIFNldC5tZW1fc2luZ2xldG9uIDEsIHJmbCwgU2V0Lm1lbV9zaW5nbGV0b24gMeKfqSwgP1/in6kKICDCtyBpbnRybyBoCiAgICBydyBbU2V0Lm1lbV9zaW5nbGV0b25faWZmXSBhdCBoCiAgICBoYXZlIDogKDEgOiBGaW4gMikg4oiIIE1TdGFyLm1vZGVsU3BhY2UgOj0gU2V0Lm1lbV9zaW5nbGV0b24gMQogICAgcncgW2hdIGF0IHRoaXMKICAgIGV4YWN0IGFic3VyZCB0aGlzIChieSBkZWNpZGUpCiAgwrcgaW50cm8gaHUKICAgIHJjYXNlcyBTZXQubWVtX2lVbmlvbuKCgi5tcCBodSB3aXRoIOKfqE0sIGhNLCBodU3in6kKICAgIHJ3IFtTZXQubWVtX3NpbmdsZXRvbl9pZmZdIGF0IGhNCiAgICBzdWJzdCBoTQogICAgcmNhc2VzIG1lbV9wcm9qLm1wIGh1TSB3aXRoIOKfqGgsIGhoLCBodXHin6kKICAgIHNpbXAgb25seSBbbW9kZWxIaXN0b3JpZXMsIGNvbnNpc3RlbnRIaXN0b3JpZXNKb2ludF9uaWwsIE3igoEsIFNldC5tZW1fc2luZ2xldG9uX2lmZl0gYXQgaGgKICAgIHN1YnN0IGhoCiAgICBzaW1wIG9ubHkgW1B1YmxpY01vZGVsLnBlcnNvblVuaXRzLCBN4oKBLCByMnUsIFNldC5tZW1faVVuaW9uLCBTZXQubWVtX3NpbmdsZXRvbl9pZmYsCiAgICAgIGV4aXN0c19wcm9wLCBleGlzdHNfZXFfbGVmdF0gYXQgaHVxCiAgICBleGFjdCBhYnN1cmQgaHVxIChieSBkZWNpZGUpCgplbmQgRm9vdHByaW50V2VmdE1hdGguQWR2YW5jZWQuVGhlbWVCCg==
+import Mathlib.Data.Set.Basic
+import Mathlib.Data.Set.Lattice.Indexed
+import FootprintWeftMath.Basic
+
+/-!
+# Theme B: Safety Under Incomplete & Uncertain World Models (Partial Identification)
+
+Formalizes Research Question B from Issue #190:
+"Current mathematical notes assume a fixed public model `M`. If multiple candidate world
+models `ℳ` are permitted (unknown transportation modes, unmapped routes, environmental
+changes), what outer candidate set prevents false exclusion due to model selection?"
+
+## Epistemic Classification
+- **Known Theorem Application**: Manski's (2004) Partial Identification / identification-region
+  union principle over an ambiguity set of models `ℳ`.
+- **Footprint Extension**: Lifting Footprint's two-stage `PublicModel` and `consistentHistoriesJoint`
+  to a model family `ℳ`, defining `robustOuterUnits ℳ E t` and `evidenceConsistentModels`.
+- **New Proposition / Theorem**:
+  1. `robustOuterUnits_truth_inclusion`: Even when arbitrarily many models in `ℳ` are wrong
+     or empty, `M* ∈ ℳ` suffices for `u* ∈ robustOuterUnits ℳ E t`.
+  2. `robustOuterUnits_eq_consistent_union`: Discarding models `M ∈ ℳ` whose consistent
+     history set `H_M(E)` is empty is **exact** (does not change `robustOuterUnits`) —
+     formalizing safe model falsification.
+- **New Counterexample / Witness**:
+  1. `counterexample_single_model_selection_excludes_truth`: Picking a single "best" model
+     `M₁ ∈ ℳ` can falsely exclude `u*` even when `M₁` is non-empty and consistent with `E`.
+  2. `counterexample_false_evidence_falsifies_true_model`: Under a single false evidence item,
+     model falsification eliminates the true model `M*`, yielding an empty or wrong robust set.
+  3. `counterexample_open_world_outside_family`: If the true reality lies outside `ℳ`
+     (`M* ∉ ℳ`), even `robustOuterUnits ℳ` fails — proving the sharp open-world boundary.
+-/
+
+namespace FootprintWeftMath.Advanced.ThemeB
+
+open FootprintWeftMath
+
+/-- Consistent history set under a specific `PublicModel M` for joint evidence `E`. -/
+def modelHistories {Ω R U : Type*} (M : PublicModel Ω R U) (E : List (EvidenceProp Ω)) : Set Ω :=
+  consistentHistoriesJoint M.modelSpace E
+
+/-- Ideal outer `Person` confirmation-unit set under a single model `M` at time `t`. -/
+def modelOuterUnits {Ω R U : Type*} (M : PublicModel Ω R U)
+    (E : List (EvidenceProp Ω)) (t : Time) : Set U :=
+  idealOuterUnits (M.personUnits t) (modelHistories M E)
+
+/-- Model-robust outer confirmation-unit set over a family of candidate models `ℳ`:
+    `C_robust(ℳ, E, t) = ⋃_{M ∈ ℳ} C*_M(E, t)`. -/
+def robustOuterUnits {Ω R U : Type*} (ℳ : Set (PublicModel Ω R U))
+    (E : List (EvidenceProp Ω)) (t : Time) : Set U :=
+  ⋃ M ∈ ℳ, modelOuterUnits M E t
+
+/-- Subset of models in `ℳ` that remain consistent with evidence `E` (`H_M(E) ≠ ∅`). -/
+def consistentModels {Ω R U : Type*} (ℳ : Set (PublicModel Ω R U))
+    (E : List (EvidenceProp Ω)) : Set (PublicModel Ω R U) :=
+  {M ∈ ℳ | (modelHistories M E).Nonempty}
+
+/-- [Footprint Extension] **Multi-Model Truth Inclusion**:
+    If the true model `M*` belongs to `ℳ`, the true history `h*` belongs to `M*.modelSpace`,
+    every evidence item in `E` holds for `h*`, and `M*` covers the true unit `u*` at time `t`,
+    then `u* ∈ robustOuterUnits ℳ E t` — regardless of how wrong other models in `ℳ` are. -/
+theorem robustOuterUnits_truth_inclusion {Ω R U : Type*}
+    {ℳ : Set (PublicModel Ω R U)} {MStar : PublicModel Ω R U}
+    {E : List (EvidenceProp Ω)} {t : Time} {hStar : Ω} {uStar : U}
+    (hM : MStar ∈ ℳ)
+    (hmod : hStar ∈ MStar.modelSpace)
+    (hev : ∀ e ∈ E, hStar ∈ e.satisfies)
+    (hcov : MStar.twoStageCoversTruth t hStar uStar) :
+    uStar ∈ robustOuterUnits ℳ E t := by
+  refine Set.mem_iUnion₂.mpr ⟨MStar, hM, ?_⟩
+  refine mem_proj.mpr ⟨hStar, ?_, MStar.mem_personUnits_of_twoStageCoversTruth hcov⟩
+  exact ⟨hmod, Set.mem_iInter₂.mpr hev⟩
+
+/-- [Footprint Extension] Monotonicity in the model family `ℳ`:
+    expanding `ℳ₁ ⊆ ℳ₂` (adding more plausible world models / unknown transport modes)
+    can only enlarge `robustOuterUnits`, never shrink it. -/
+theorem robustOuterUnits_mono_models {Ω R U : Type*}
+    {ℳ₁ ℳ₂ : Set (PublicModel Ω R U)} (hsub : ℳ₁ ⊆ ℳ₂)
+    (E : List (EvidenceProp Ω)) (t : Time) :
+    robustOuterUnits ℳ₁ E t ⊆ robustOuterUnits ℳ₂ E t := by
+  intro u hu
+  rcases Set.mem_iUnion₂.mp hu with ⟨M, hM, huM⟩
+  exact Set.mem_iUnion₂.mpr ⟨M, hsub hM, huM⟩
+
+/-- [Footprint Extension] Antitonicity in evidence `E` for a FIXED model family `ℳ`:
+    adding a new joint evidence proposition `e` monotonically shrinks `robustOuterUnits`. -/
+theorem robustOuterUnits_anti_evidence {Ω R U : Type*}
+    (ℳ : Set (PublicModel Ω R U)) (e : EvidenceProp Ω)
+    (E : List (EvidenceProp Ω)) (t : Time) :
+    robustOuterUnits ℳ (e :: E) t ⊆ robustOuterUnits ℳ E t := by
+  intro u hu
+  rcases Set.mem_iUnion₂.mp hu with ⟨M, hM, huM⟩
+  refine Set.mem_iUnion₂.mpr ⟨M, hM, ?_⟩
+  apply proj_mono _ huM
+  rw [modelHistories, consistentHistoriesJoint_cons]
+  exact Set.inter_subset_left
+
+/-- [New Proposition] **Exact Safe Model Falsification**:
+    Filtering `ℳ` to `consistentModels ℳ E` (discarding models with `H_M(E) = ∅`)
+    leaves `robustOuterUnits` completely unchanged. Thus, falsifying contradictory models
+    never loses any candidate unit — provided all evidence in `E` is sound. -/
+theorem robustOuterUnits_eq_consistent_union {Ω R U : Type*}
+    (ℳ : Set (PublicModel Ω R U)) (E : List (EvidenceProp Ω)) (t : Time) :
+    robustOuterUnits (consistentModels ℳ E) E t = robustOuterUnits ℳ E t := by
+  ext u
+  constructor
+  · intro hu
+    rcases Set.mem_iUnion₂.mp hu with ⟨M, ⟨hM, _⟩, huM⟩
+    exact Set.mem_iUnion₂.mpr ⟨M, hM, huM⟩
+  · intro hu
+    rcases Set.mem_iUnion₂.mp hu with ⟨M, hM, huM⟩
+    rcases mem_proj.mp huM with ⟨h, hh, huq⟩
+    exact Set.mem_iUnion₂.mpr ⟨M, ⟨hM, ⟨h, hh⟩⟩, mem_proj.mpr ⟨h, hh, huq⟩⟩
+
+/-- [New Counterexample / Witness] **Single Model Selection Excludes Truth**:
+    Even when a selected model `M₁ ∈ ℳ` is completely consistent with `E` (`H_{M₁}(E) ≠ ∅`),
+    committing to `M₁` instead of `robustOuterUnits {M₁, M₂}` excludes the true unit `u*`
+    generated by the unmodeled transport mode in `M₂`. -/
+theorem counterexample_single_model_selection_excludes_truth :
+    ∃ (M₁ M₂ : PublicModel (Fin 2) (Fin 2) (Fin 2)) (E : List (EvidenceProp (Fin 2)))
+      (hStar uStar : Fin 2),
+      (modelHistories M₁ E).Nonempty ∧
+      M₂.twoStageCoversTruth 0 hStar uStar ∧
+      hStar ∈ modelHistories M₂ E ∧
+      uStar ∉ modelOuterUnits M₁ E 0 ∧
+      uStar ∈ robustOuterUnits ({M₁, M₂} : Set _) E 0 := by
+  let r2u : Fin 2 → Time → PartialUnitImage (Fin 2) := fun r _ =>
+    { known := {r}, hasUnresolved := false }
+  -- M₁ models only walking (history 0 -> unit 0); M₂ models vehicle/unknown route (history 1 -> unit 1).
+  let M₁ : PublicModel (Fin 2) (Fin 2) (Fin 2) :=
+    { modelSpace := {0}, personRegion := fun h _ => {h}, deviceRegion := fun h _ => {h},
+      regionToUnits := r2u }
+  let M₂ : PublicModel (Fin 2) (Fin 2) (Fin 2) :=
+    { modelSpace := {1}, personRegion := fun h _ => {h}, deviceRegion := fun h _ => {h},
+      regionToUnits := r2u }
+  refine ⟨M₁, M₂, [], 1, 1, ?_, ?_, ?_, ?_, ?_⟩
+  · exact ⟨0, by simp [modelHistories, consistentHistoriesJoint_nil, M₁]⟩
+  · exact ⟨1, Set.mem_singleton 1, rfl, Set.mem_singleton 1⟩
+  · simp [modelHistories, consistentHistoriesJoint_nil, M₂]
+  · intro hu
+    rcases mem_proj.mp hu with ⟨h, hh, huq⟩
+    simp only [modelHistories, consistentHistoriesJoint_nil, M₁, Set.mem_singleton_iff] at hh
+    subst hh
+    simp only [PublicModel.personUnits, M₁, r2u, Set.mem_iUnion, Set.mem_singleton_iff,
+      exists_prop, exists_eq_left] at huq
+    exact absurd huq (by decide)
+  · exact robustOuterUnits_truth_inclusion (MStar := M₂) (Or.inr rfl)
+      (Set.mem_singleton 1) (by simp) ⟨1, Set.mem_singleton 1, rfl, Set.mem_singleton 1⟩
+
+/-- [New Counterexample / Witness] **False Evidence Destroys Model Falsification**:
+    When a single evidence item `eBad` is false for `h*`, `consistentModels ℳ [eBad]`
+    falsely eliminates the true model `M*` and leaves `robustOuterUnits` missing `u*`. -/
+theorem counterexample_false_evidence_falsifies_true_model :
+    ∃ (MStar : PublicModel (Fin 2) (Fin 2) (Fin 2)) (eBad : EvidenceProp (Fin 2))
+      (hStar uStar : Fin 2),
+      hStar ∈ MStar.modelSpace ∧
+      MStar.twoStageCoversTruth 0 hStar uStar ∧
+      MStar ∉ consistentModels ({MStar} : Set _) [eBad] ∧
+      uStar ∉ robustOuterUnits ({MStar} : Set _) [eBad] 0 := by
+  let r2u : Fin 2 → Time → PartialUnitImage (Fin 2) := fun r _ =>
+    { known := {r}, hasUnresolved := false }
+  let MStar : PublicModel (Fin 2) (Fin 2) (Fin 2) :=
+    { modelSpace := {0}, personRegion := fun h _ => {h}, deviceRegion := fun h _ => {h},
+      regionToUnits := r2u }
+  let eBad : EvidenceProp (Fin 2) :=
+    { id := 1, obsTime := 0, receiptTime := 0, targetKind := .person,
+      visibility := .public_, state := .confirmed, role := .jointRequirement,
+      ancestry := ⟨1, 1⟩, satisfies := {1} }
+  have hempty : modelHistories MStar [eBad] = ∅ := by
+    ext h
+    simp only [modelHistories, consistentHistoriesJoint_cons, consistentHistoriesJoint_nil,
+      MStar, eBad, Set.mem_inter_iff, Set.mem_singleton_iff, Set.mem_empty_iff_false, iff_false,
+      not_and]
+    rintro rfl
+    decide
+  refine ⟨MStar, eBad, 0, 0, Set.mem_singleton 0, ⟨0, Set.mem_singleton 0, rfl, Set.mem_singleton 0⟩,
+    ?_, ?_⟩
+  · simp [consistentModels, hempty]
+  · simp [robustOuterUnits, modelOuterUnits, hempty, proj_empty]
+
+/-- [New Counterexample / Witness] **Open-World Boundary (`M* ∉ ℳ`)**:
+    Even with zero false evidence (`E = []`), if the true world model `M*` is omitted from
+    the model family `ℳ`, `robustOuterUnits ℳ [] 0` excludes `u*`. This formalizes the
+    fundamental limit: multi-model robustness strictly requires model-family coverage. -/
+theorem counterexample_open_world_outside_family :
+    ∃ (ℳ : Set (PublicModel (Fin 2) (Fin 2) (Fin 2)))
+      (MStar : PublicModel (Fin 2) (Fin 2) (Fin 2)) (hStar uStar : Fin 2),
+      MStar ∉ ℳ ∧
+      hStar ∈ MStar.modelSpace ∧
+      MStar.twoStageCoversTruth 0 hStar uStar ∧
+      uStar ∉ robustOuterUnits ℳ [] 0 := by
+  let r2u : Fin 2 → Time → PartialUnitImage (Fin 2) := fun r _ =>
+    { known := {r}, hasUnresolved := false }
+  let M₁ : PublicModel (Fin 2) (Fin 2) (Fin 2) :=
+    { modelSpace := {0}, personRegion := fun h _ => {h}, deviceRegion := fun h _ => {h},
+      regionToUnits := r2u }
+  let MStar : PublicModel (Fin 2) (Fin 2) (Fin 2) :=
+    { modelSpace := {1}, personRegion := fun h _ => {h}, deviceRegion := fun h _ => {h},
+      regionToUnits := r2u }
+  refine ⟨{M₁}, MStar, 1, 1, ?_, Set.mem_singleton 1,
+    ⟨1, Set.mem_singleton 1, rfl, Set.mem_singleton 1⟩, ?_⟩
+  · intro h
+    rw [Set.mem_singleton_iff] at h
+    have : (1 : Fin 2) ∈ MStar.modelSpace := Set.mem_singleton 1
+    rw [h] at this
+    exact absurd this (by decide)
+  · intro hu
+    rcases Set.mem_iUnion₂.mp hu with ⟨M, hM, huM⟩
+    rw [Set.mem_singleton_iff] at hM
+    subst hM
+    rcases mem_proj.mp huM with ⟨h, hh, huq⟩
+    simp only [modelHistories, consistentHistoriesJoint_nil, M₁, Set.mem_singleton_iff] at hh
+    subst hh
+    simp only [PublicModel.personUnits, M₁, r2u, Set.mem_iUnion, Set.mem_singleton_iff,
+      exists_prop, exists_eq_left] at huq
+    exact absurd huq (by decide)
+
+end FootprintWeftMath.Advanced.ThemeB
