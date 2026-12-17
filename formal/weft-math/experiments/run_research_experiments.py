@@ -1,1 +1,440 @@
-IyEvdXNyL2Jpbi9lbnYgcHl0aG9uMwoiIiIKSXNvbGF0ZWQgQ29tcHV0YXRpb25hbCBWZXJpZmljYXRpb24gJiBFbXBpcmljYWwgRXhwZXJpbWVudHMgZm9yIEZvb3RwcmludCBBZHZhbmNlZCBNYXRoIFJlc2VhcmNoCihJc3N1ZSAjMTkwIFRoZW1lcyBB4oCTRywgTGVhbiA0IEZvcm1hbGl6YXRpb24gQ29tcGFuaW9uKS4KCkRldGVybWluaXN0aWMgKGZpeGVkIHNlZWQgPSAyMDI2MTIxNykuIFB1cmUgUHl0aG9uIHN0YW5kYXJkIGxpYnJhcnkgb25seS4KRG9lcyBOT1QgdG91Y2ggYW55IC5ORVQgY29kZSwgU3RhZ2UgQSB0ZXN0cywgb3IgcmVhbCBwZXJzb25hbCBkYXRhLgoiIiIKCmZyb20gX19mdXR1cmVfXyBpbXBvcnQgYW5ub3RhdGlvbnMKCmltcG9ydCBpdGVydG9vbHMKaW1wb3J0IGpzb24KaW1wb3J0IG1hdGgKaW1wb3J0IHJhbmRvbQppbXBvcnQgdGltZQpmcm9tIGNvbGxlY3Rpb25zIGltcG9ydCBDb3VudGVyLCBkZWZhdWx0ZGljdApmcm9tIHBhdGhsaWIgaW1wb3J0IFBhdGgKCgpTRUVEID0gMjAyNjEyMTcKCgojIC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLQojIEV4cGVyaW1lbnQgMSAoVGhlbWUgRSk6IGstRmF1bHQgVG9sZXJhbmNlIEV4YWN0IEVxdWl2YWxlbmNlICYgU3BlZWR1cAojIC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLQpkZWYgcnVuX2V4cDFfa2ZhdWx0KCkgLT4gZGljdDoKICAgIHJuZyA9IHJhbmRvbS5SYW5kb20oU0VFRCArIDEpCgogICAgIyBQYXJ0IDFBOiBFeGFjdCBlcXVpdmFsZW5jZSBjaGVjayBhY3Jvc3MgMTAwIHJhbmRvbSBpbnN0YW5jZXMKICAgIG5fdHJpYWxzID0gMTAwCiAgICBleGFjdF9tYXRjaGVzID0gMAogICAgZm9yIF8gaW4gcmFuZ2Uobl90cmlhbHMpOgogICAgICAgIG5faGlzdCA9IDE2CiAgICAgICAgbl91bml0cyA9IDYKICAgICAgICBuX2V2ID0gMTAKICAgICAgICBrID0gcm5nLnJhbmRpbnQoMCwgMykKICAgICAgICBxID0gW3JuZy5yYW5kcmFuZ2Uobl91bml0cykgZm9yIF8gaW4gcmFuZ2Uobl9oaXN0KV0KICAgICAgICAjIHNhdFtlXVtoXSBpbiB7VHJ1ZSwgRmFsc2V9CiAgICAgICAgc2F0ID0gW1tybmcucmFuZG9tKCkgPCAwLjcyIGZvciBfIGluIHJhbmdlKG5faGlzdCldIGZvciBfIGluIHJhbmdlKG5fZXYpXQoKICAgICAgICAjIE5haXZlIHN1YnNldC11bmlvbiBkZWZpbml0aW9uOiB1bmlvbl97fEZ8IDw9IGt9IEMqKEcgXCBGKQogICAgICAgIG5haXZlX3VuaXRzID0gc2V0KCkKICAgICAgICBmb3IgciBpbiByYW5nZShrICsgMSk6CiAgICAgICAgICAgIGZvciBGIGluIGl0ZXJ0b29scy5jb21iaW5hdGlvbnMocmFuZ2Uobl9ldiksIHIpOgogICAgICAgICAgICAgICAgRl9zZXQgPSBzZXQoRikKICAgICAgICAgICAgICAgIGZvciBoIGluIHJhbmdlKG5faGlzdCk6CiAgICAgICAgICAgICAgICAgICAgaWYgYWxsKHNhdFtlXVtoXSBmb3IgZSBpbiByYW5nZShuX2V2KSBpZiBlIG5vdCBpbiBGX3NldCk6CiAgICAgICAgICAgICAgICAgICAgICAgIG5haXZlX3VuaXRzLmFkZChxW2hdKQoKICAgICAgICAjIEZhc3QgTyh8R3wpIHZpb2xhdGlvbi1jb3VudGluZyB0aGVvcmVtIChUaGVtZUUua0ZhdWx0SGlzdG9yaWVzX2lmZl92aW9sYXRpb25fY291bnRfbGUpCiAgICAgICAgZmFzdF91bml0cyA9IHNldCgpCiAgICAgICAgZm9yIGggaW4gcmFuZ2Uobl9oaXN0KToKICAgICAgICAgICAgdmlvbCA9IHN1bSgxIGZvciBlIGluIHJhbmdlKG5fZXYpIGlmIG5vdCBzYXRbZV1baF0pCiAgICAgICAgICAgIGlmIHZpb2wgPD0gazoKICAgICAgICAgICAgICAgIGZhc3RfdW5pdHMuYWRkKHFbaF0pCgogICAgICAgIGlmIG5haXZlX3VuaXRzID09IGZhc3RfdW5pdHM6CiAgICAgICAgICAgIGV4YWN0X21hdGNoZXMgKz0gMQoKICAgICMgUGFydCAxQjogV2FsbC1jbG9jayBiZW5jaG1hcmsgZm9yIHxHfCA9IDE4LCBrID0gMywgfE9tZWdhfCA9IDY0CiAgICBuX2hpc3RfYiwgbl91bml0c19iLCBuX2V2X2IsIGtfYiA9IDY0LCAxNiwgMTgsIDMKICAgIHFfYiA9IFtybmcucmFuZHJhbmdlKG5fdW5pdHNfYikgZm9yIF8gaW4gcmFuZ2Uobl9oaXN0X2IpXQogICAgc2F0X2IgPSBbW3JuZy5yYW5kb20oKSA8IDAuODAgZm9yIF8gaW4gcmFuZ2Uobl9oaXN0X2IpXSBmb3IgXyBpbiByYW5nZShuX2V2X2IpXQoKICAgIHQwID0gdGltZS5wZXJmX2NvdW50ZXIoKQogICAgbmFpdmVfYiA9IHNldCgpCiAgICBzdWJzZXRfY291bnQgPSAwCiAgICBmb3IgciBpbiByYW5nZShrX2IgKyAxKToKICAgICAgICBmb3IgRiBpbiBpdGVydG9vbHMuY29tYmluYXRpb25zKHJhbmdlKG5fZXZfYiksIHIpOgogICAgICAgICAgICBzdWJzZXRfY291bnQgKz0gMQogICAgICAgICAgICBGX3NldCA9IHNldChGKQogICAgICAgICAgICBmb3IgaCBpbiByYW5nZShuX2hpc3RfYik6CiAgICAgICAgICAgICAgICBpZiBhbGwoc2F0X2JbZV1baF0gZm9yIGUgaW4gcmFuZ2Uobl9ldl9iKSBpZiBlIG5vdCBpbiBGX3NldCk6CiAgICAgICAgICAgICAgICAgICAgbmFpdmVfYi5hZGQocV9iW2hdKQogICAgdF9uYWl2ZV9tcyA9ICh0aW1lLnBlcmZfY291bnRlcigpIC0gdDApICogMTAwMC4wCgogICAgdDEgPSB0aW1lLnBlcmZfY291bnRlcigpCiAgICBmYXN0X2IgPSBzZXQoKQogICAgZm9yIGggaW4gcmFuZ2Uobl9oaXN0X2IpOgogICAgICAgIHZpb2wgPSBzdW0oMSBmb3IgZSBpbiByYW5nZShuX2V2X2IpIGlmIG5vdCBzYXRfYltlXVtoXSkKICAgICAgICBpZiB2aW9sIDw9IGtfYjoKICAgICAgICAgICAgZmFzdF9iLmFkZChxX2JbaF0pCiAgICB0X2Zhc3RfbXMgPSAodGltZS5wZXJmX2NvdW50ZXIoKSAtIHQxKSAqIDEwMDAuMAoKICAgICMgUGFydCAxQzogU2FmZXR5IHZzIENhbmRpZGF0ZSBTaXplIFRyYWRlLW9mZiB1bmRlciBpbmplY3RlZCBmYXVsdHMgKHxHfD0xMiwgfE9tZWdhfD00MCwgfFV8PTEyKQogICAgdHJhZGVvZmYgPSB7fQogICAgZm9yIGtfYnVkZ2V0IGluIFswLCAxLCAyLCAzXToKICAgICAgICB0cnV0aF9yZXRhaW5lZF9ieV9mYXVsdHMgPSB7fQogICAgICAgIGF2Z19vdXRlcl9zaXplID0gMC4wCiAgICAgICAgbl9zaW0gPSAyMDAKICAgICAgICBmb3IgZl9hY3R1YWwgaW4gWzAsIDEsIDIsIDNdOgogICAgICAgICAgICByZXRhaW5lZCA9IDAKICAgICAgICAgICAgc2l6ZXMgPSBbXQogICAgICAgICAgICBmb3IgXyBpbiByYW5nZShuX3NpbSk6CiAgICAgICAgICAgICAgICBuX2gsIG5fdSwgbl9lID0gNDAsIDEyLCAxMgogICAgICAgICAgICAgICAgaF9zdGFyID0gMAogICAgICAgICAgICAgICAgcV9zID0gW3JuZy5yYW5kcmFuZ2Uobl91KSBmb3IgXyBpbiByYW5nZShuX2gpXQogICAgICAgICAgICAgICAgdV9zdGFyID0gcV9zW2hfc3Rhcl0KICAgICAgICAgICAgICAgIHNhdF9zID0gW1tybmcucmFuZG9tKCkgPCAwLjcwIGZvciBfIGluIHJhbmdlKG5faCldIGZvciBfIGluIHJhbmdlKG5fZSldCiAgICAgICAgICAgICAgICAjIE1ha2UgaF9zdGFyIHNhdGlzZnkgYWxsIGV4Y2VwdCBleGFjdGx5IGZfYWN0dWFsIGZhdWx0eSBpdGVtcwogICAgICAgICAgICAgICAgZmF1bHRfaWRzID0gc2V0KHJuZy5zYW1wbGUocmFuZ2Uobl9lKSwgZl9hY3R1YWwpKQogICAgICAgICAgICAgICAgZm9yIGUgaW4gcmFuZ2Uobl9lKToKICAgICAgICAgICAgICAgICAgICBzYXRfc1tlXVtoX3N0YXJdID0gKGUgbm90IGluIGZhdWx0X2lkcykKICAgICAgICAgICAgICAgIGNfayA9IHsKICAgICAgICAgICAgICAgICAgICBxX3NbaF0KICAgICAgICAgICAgICAgICAgICBmb3IgaCBpbiByYW5nZShuX2gpCiAgICAgICAgICAgICAgICAgICAgaWYgc3VtKDEgZm9yIGUgaW4gcmFuZ2Uobl9lKSBpZiBub3Qgc2F0X3NbZV1baF0pIDw9IGtfYnVkZ2V0CiAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgICAgICBpZiB1X3N0YXIgaW4gY19rOgogICAgICAgICAgICAgICAgICAgIHJldGFpbmVkICs9IDEKICAgICAgICAgICAgICAgIHNpemVzLmFwcGVuZChsZW4oY19rKSkKICAgICAgICAgICAgdHJ1dGhfcmV0YWluZWRfYnlfZmF1bHRzW2YiYWN0dWFsX2ZhdWx0cz17Zl9hY3R1YWx9Il0gPSByZXRhaW5lZCAvIG5fc2ltCiAgICAgICAgICAgIGlmIGZfYWN0dWFsID09IDE6CiAgICAgICAgICAgICAgICBhdmdfb3V0ZXJfc2l6ZSA9IHN1bShzaXplcykgLyBsZW4oc2l6ZXMpCiAgICAgICAgdHJhZGVvZmZbZiJrPXtrX2J1ZGdldH0iXSA9IHsKICAgICAgICAgICAgInRydXRoX3JldGVudGlvbl9yYXRlIjogdHJ1dGhfcmV0YWluZWRfYnlfZmF1bHRzLAogICAgICAgICAgICAiYXZnX291dGVyX3VuaXRfY291bnRfYXRfMV9mYXVsdCI6IHJvdW5kKGF2Z19vdXRlcl9zaXplLCAzKSwKICAgICAgICB9CgogICAgcmV0dXJuIHsKICAgICAgICAiZXF1aXZhbGVuY2VfdHJpYWxzIjogbl90cmlhbHMsCiAgICAgICAgImV4YWN0X21hdGNoZXMiOiBleGFjdF9tYXRjaGVzLAogICAgICAgICJiZW5jaG1hcmtfRzE4X2szX09tZWdhNjQiOiB7CiAgICAgICAgICAgICJzdWJzZXRzX2VudW1lcmF0ZWRfbmFpdmUiOiBzdWJzZXRfY291bnQsCiAgICAgICAgICAgICJuYWl2ZV9tcyI6IHJvdW5kKHRfbmFpdmVfbXMsIDMpLAogICAgICAgICAgICAiZmFzdF9tcyI6IHJvdW5kKHRfZmFzdF9tcywgMyksCiAgICAgICAgICAgICJzcGVlZHVwX2ZhY3RvciI6IHJvdW5kKHRfbmFpdmVfbXMgLyBtYXgodF9mYXN0X21zLCAxZS02KSwgMSksCiAgICAgICAgICAgICJvdXRwdXRzX2lkZW50aWNhbCI6IG5haXZlX2IgPT0gZmFzdF9iLAogICAgICAgIH0sCiAgICAgICAgInNhZmV0eV92c19zaXplX3RyYWRlb2ZmIjogdHJhZGVvZmYsCiAgICB9CgoKIyAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0KIyBFeHBlcmltZW50IDIgKFRoZW1lIEMpOiBTaGVhZiBMb2NhbCBDb25zaXN0ZW5jeSB2cyBHbG9iYWwgT2JzdHJ1Y3Rpb24KIyAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0KZGVmIGhhc19nbG9iYWxfMmNvbG9yaW5nKG46IGludCwgZWRnZXM6IGxpc3RbdHVwbGVbaW50LCBpbnRdXSkgLT4gYm9vbDoKICAgIGFkaiA9IGRlZmF1bHRkaWN0KGxpc3QpCiAgICBmb3IgdSwgdiBpbiBlZGdlczoKICAgICAgICBhZGpbdV0uYXBwZW5kKHYpCiAgICAgICAgYWRqW3ZdLmFwcGVuZCh1KQogICAgY29sb3IgPSB7fQogICAgZm9yIHN0YXJ0IGluIHJhbmdlKG4pOgogICAgICAgIGlmIHN0YXJ0IGluIGNvbG9yOgogICAgICAgICAgICBjb250aW51ZQogICAgICAgIGNvbG9yW3N0YXJ0XSA9IDAKICAgICAgICBzdGFjayA9IFtzdGFydF0KICAgICAgICB3aGlsZSBzdGFjazoKICAgICAgICAgICAgdSA9IHN0YWNrLnBvcCgpCiAgICAgICAgICAgIGZvciB2IGluIGFkalt1XToKICAgICAgICAgICAgICAgIGlmIHYgbm90IGluIGNvbG9yOgogICAgICAgICAgICAgICAgICAgIGNvbG9yW3ZdID0gMSAtIGNvbG9yW3VdCiAgICAgICAgICAgICAgICAgICAgc3RhY2suYXBwZW5kKHYpCiAgICAgICAgICAgICAgICBlbGlmIGNvbG9yW3ZdID09IGNvbG9yW3VdOgogICAgICAgICAgICAgICAgICAgIHJldHVybiBGYWxzZQogICAgcmV0dXJuIFRydWUKCgpkZWYgcnVuX2V4cDJfc2hlYWZfb2JzdHJ1Y3Rpb24oKSAtPiBkaWN0OgogICAgcm5nID0gcmFuZG9tLlJhbmRvbShTRUVEICsgMikKICAgICMgRXZlcnkgZWRnZSBhc3NlcnRzIHhfdSAhPSB4X3Ygb3ZlciBCb29sIHN0YWxrcyB7MCwgMX0sIHNvIEVWRVJZIGVkZ2UgaXMgbG9jYWxseSBjb25zaXN0ZW50CiAgICAjIChhcyBsb25nIGFzIHRoZXJlIGFyZSBubyBzZWxmLWxvb3BzKS4gR2xvYmFsIGNvbnNpc3RlbmN5IDw9PiBncmFwaCBpcyBiaXBhcnRpdGUgKG5vIG9kZCBjeWNsZSkuCiAgICBjeWNsZV9jaGVja3MgPSB7fQogICAgZm9yIG4gaW4gWzMsIDQsIDUsIDZdOgogICAgICAgIGVkZ2VzID0gWyhpLCAoaSArIDEpICUgbikgZm9yIGkgaW4gcmFuZ2UobildCiAgICAgICAgY3ljbGVfY2hlY2tzW2YiQ197bn0iXSA9IHsKICAgICAgICAgICAgImFsbF9lZGdlc19sb2NhbGx5X2NvbnNpc3RlbnQiOiBUcnVlLAogICAgICAgICAgICAiaGFzX2dsb2JhbF9zZWN0aW9uIjogaGFzX2dsb2JhbF8yY29sb3JpbmcobiwgZWRnZXMpLAogICAgICAgIH0KCiAgICAjIFJhbmRvbSBFcmTFkXPigJNSw6lueWkgZ3JhcGhzIEcobj0xMiwgcCkKICAgIGVyX3N0YXRzID0ge30KICAgIGZvciBwIGluIFswLjEwLCAwLjIwLCAwLjMwLCAwLjQwXToKICAgICAgICBuX2dyYXBocyA9IDMwMAogICAgICAgIG5fbm9kZXMgPSAxMgogICAgICAgIGdsb2JhbF9vYnN0cnVjdGlvbnMgPSAwCiAgICAgICAgZm9yIF8gaW4gcmFuZ2Uobl9ncmFwaHMpOgogICAgICAgICAgICBlZGdlcyA9IFsKICAgICAgICAgICAgICAgIChpLCBqKQogICAgICAgICAgICAgICAgZm9yIGkgaW4gcmFuZ2Uobl9ub2RlcykKICAgICAgICAgICAgICAgIGZvciBqIGluIHJhbmdlKGkgKyAxLCBuX25vZGVzKQogICAgICAgICAgICAgICAgaWYgcm5nLnJhbmRvbSgpIDwgcAogICAgICAgICAgICBdCiAgICAgICAgICAgICMgRXZlcnkgbm9uLXNlbGYtbG9vcCBlZGdlIGhhcyBhIGxvY2FsIHNlY3Rpb24gKDAsMSkKICAgICAgICAgICAgaWYgbm90IGhhc19nbG9iYWxfMmNvbG9yaW5nKG5fbm9kZXMsIGVkZ2VzKToKICAgICAgICAgICAgICAgIGdsb2JhbF9vYnN0cnVjdGlvbnMgKz0gMQogICAgICAgIGVyX3N0YXRzW2YicD17cDouMmZ9Il0gPSB7CiAgICAgICAgICAgICJuX2dyYXBocyI6IG5fZ3JhcGhzLAogICAgICAgICAgICAiYWxsX2xvY2FsbHlfY29uc2lzdGVudCI6IG5fZ3JhcGhzLAogICAgICAgICAgICAiZ2xvYmFsbHlfaW5jb25zaXN0ZW50X3JhdGUiOiByb3VuZChnbG9iYWxfb2JzdHJ1Y3Rpb25zIC8gbl9ncmFwaHMsIDQpLAogICAgICAgIH0KCiAgICByZXR1cm4gewogICAgICAgICJjeWNsZV9ob2xvbm9teV9jaGVja3MiOiBjeWNsZV9jaGVja3MsCiAgICAgICAgInJhbmRvbV9ncmFwaF9sb2NhbF92c19nbG9iYWwiOiBlcl9zdGF0cywKICAgIH0KCgojIC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLQojIEV4cGVyaW1lbnQgMyAoVGhlbWUgRCk6IFNldC1UaGVvcmV0aWMgQ29tcGxlbWVudGFyaXR5IHZzIFdpbGxpYW1z4oCTQmVlciBJX21pbiBQSUQKIyAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0KZGVmIGVudHJvcHlfYml0cyhwcm9iczogbGlzdFtmbG9hdF0pIC0+IGZsb2F0OgogICAgcmV0dXJuIC1zdW0ocCAqIG1hdGgubG9nMihwKSBmb3IgcCBpbiBwcm9icyBpZiBwID4gMC4wKQoKCmRlZiBtdXR1YWxfaW5mbyhqb2ludDogZGljdFt0dXBsZSwgZmxvYXRdKSAtPiBmbG9hdDoKICAgIHB4ID0gZGVmYXVsdGRpY3QoZmxvYXQpCiAgICBweSA9IGRlZmF1bHRkaWN0KGZsb2F0KQogICAgZm9yICh4LCB5KSwgcCBpbiBqb2ludC5pdGVtcygpOgogICAgICAgIHB4W3hdICs9IHAKICAgICAgICBweVt5XSArPSBwCiAgICBtaSA9IDAuMAogICAgZm9yICh4LCB5KSwgcCBpbiBqb2ludC5pdGVtcygpOgogICAgICAgIGlmIHAgPiAwLjA6CiAgICAgICAgICAgIG1pICs9IHAgKiBtYXRoLmxvZzIocCAvIChweFt4XSAqIHB5W3ldKSkKICAgIHJldHVybiBtaQoKCmRlZiB3aWxsaWFtc19iZWVyX3BpZChqb2ludF91X2UxX2UyOiBkaWN0W3R1cGxlW2ludCwgaW50LCBpbnRdLCBmbG9hdF0pIC0+IGRpY3Q6CiAgICAiIiJFeGFjdCBXaWxsaWFtc+KAk0JlZXIgKDIwMTApIElfbWluIFBJRCBmb3IgdGFyZ2V0IFUgYW5kIHR3byBiaW5hcnkgc291cmNlcyBFMSwgRTIuIiIiCiAgICBwX3UgPSBkZWZhdWx0ZGljdChmbG9hdCkKICAgIHBfZTEgPSBkZWZhdWx0ZGljdChmbG9hdCkKICAgIHBfZTIgPSBkZWZhdWx0ZGljdChmbG9hdCkKICAgIHBfdV9lMSA9IGRlZmF1bHRkaWN0KGZsb2F0KQogICAgcF91X2UyID0gZGVmYXVsdGRpY3QoZmxvYXQpCiAgICBwX3VfZTEyID0gZGVmYXVsdGRpY3QoZmxvYXQpCiAgICBmb3IgKHUsIGUxLCBlMiksIHAgaW4gam9pbnRfdV9lMV9lMi5pdGVtcygpOgogICAgICAgIGlmIHAgPD0gMC4wOgogICAgICAgICAgICBjb250aW51ZQogICAgICAgIHBfdVt1XSArPSBwCiAgICAgICAgcF9lMVtlMV0gKz0gcAogICAgICAgIHBfZTJbZTJdICs9IHAKICAgICAgICBwX3VfZTFbKHUsIGUxKV0gKz0gcAogICAgICAgIHBfdV9lMlsodSwgZTIpXSArPSBwCiAgICAgICAgcF91X2UxMlsodSwgKGUxLCBlMikpXSArPSBwCgogICAgIyBTcGVjaWZpYyBpbmZvcm1hdGlvbiBJX3NwZWMoVT11OyBFX2kpID0gc3VtX3tlfSBQKGV8dSkgKiBsb2cyKFAodXxlKS9QKHUpKQogICAgZGVmIGlfc3BlYyh1X3ZhbDogaW50LCBwX2pvaW50OiBkaWN0LCBwX2U6IGRpY3QpIC0+IGZsb2F0OgogICAgICAgIHRvdGFsID0gMC4wCiAgICAgICAgZm9yIGVfdmFsLCBwZSBpbiBwX2UuaXRlbXMoKToKICAgICAgICAgICAgcHVlID0gcF9qb2ludC5nZXQoKHVfdmFsLCBlX3ZhbCksIDAuMCkKICAgICAgICAgICAgaWYgcHVlID4gMC4wOgogICAgICAgICAgICAgICAgcF9lX2dpdmVuX3UgPSBwdWUgLyBwX3VbdV92YWxdCiAgICAgICAgICAgICAgICBwX3VfZ2l2ZW5fZSA9IHB1ZSAvIHBlCiAgICAgICAgICAgICAgICB0b3RhbCArPSBwX2VfZ2l2ZW5fdSAqIG1hdGgubG9nMihwX3VfZ2l2ZW5fZSAvIHBfdVt1X3ZhbF0pCiAgICAgICAgcmV0dXJuIHRvdGFsCgogICAgaTEgPSBtdXR1YWxfaW5mbyhwX3VfZTEpCiAgICBpMiA9IG11dHVhbF9pbmZvKHBfdV9lMikKICAgIGkxMiA9IG11dHVhbF9pbmZvKHBfdV9lMTIpCiAgICByZWR1bmRhbmN5ID0gc3VtKAogICAgICAgIHB1ICogbWluKGlfc3BlYyh1LCBwX3VfZTEsIHBfZTEpLCBpX3NwZWModSwgcF91X2UyLCBwX2UyKSkKICAgICAgICBmb3IgdSwgcHUgaW4gcF91Lml0ZW1zKCkKICAgICkKICAgIHVuaXF1ZTEgPSBpMSAtIHJlZHVuZGFuY3kKICAgIHVuaXF1ZTIgPSBpMiAtIHJlZHVuZGFuY3kKICAgIHN5bmVyZ3kgPSBpMTIgLSBpMSAtIGkyICsgcmVkdW5kYW5jeQogICAgcmV0dXJuIHsKICAgICAgICAiSShVO0UxKSI6IHJvdW5kKGkxLCA2KSwKICAgICAgICAiSShVO0UyKSI6IHJvdW5kKGkyLCA2KSwKICAgICAgICAiSShVO0UxLEUyKSI6IHJvdW5kKGkxMiwgNiksCiAgICAgICAgIlJlZHVuZGFuY3kiOiByb3VuZChyZWR1bmRhbmN5LCA2KSwKICAgICAgICAiVW5pcXVlMSI6IHJvdW5kKHVuaXF1ZTEsIDYpLAogICAgICAgICJVbmlxdWUyIjogcm91bmQodW5pcXVlMiwgNiksCiAgICAgICAgIlN5bmVyZ3kiOiByb3VuZChzeW5lcmd5LCA2KSwKICAgIH0KCgpkZWYgcnVuX2V4cDNfcGlkX3ZzX2NvbXBsZW1lbnRhcml0eSgpIC0+IGRpY3Q6CiAgICAjIENhc2UgM0E6IEZvb3RwcmludCA0LWhpc3RvcnkgLyAyLXVuaXQgc3RyaWN0IGNvbXBsZW1lbnRhcml0eSBpbnN0YW5jZSAodW5pZm9ybSBwcmlvcikKICAgICMgaDAgLT4gdT0wIChlMT0xLCBlMj0xKTsgaDEgLT4gdT0wIChlMT0wLCBlMj0wKTsgaDIgLT4gdT0xIChlMT0xLCBlMj0wKTsgaDMgLT4gdT0xIChlMT0wLCBlMj0xKQogICAgIyBIZXJlIFUgPSAoRTEgPT0gRTIpID8gMCA6IDEg4oCUIGxpdGVyYWxseSBhbiBYT1IgLyBYTk9SIHJlbGF0aW9uIQogICAgam9pbnRfM2EgPSB7CiAgICAgICAgKDAsIDEsIDEpOiAwLjI1LAogICAgICAgICgwLCAwLCAwKTogMC4yNSwKICAgICAgICAoMSwgMSwgMCk6IDAuMjUsCiAgICAgICAgKDEsIDAsIDEpOiAwLjI1LAogICAgfQogICAgcGlkXzNhID0gd2lsbGlhbXNfYmVlcl9waWQoam9pbnRfM2EpCgogICAgIyBDYXNlIDNCOiBDb3VudGVyZXhhbXBsZSDigJQgUElEIFN5bmVyZ3kgPiAwIFdJVEhPVVQgc2V0LXRoZW9yZXRpYyBzdHJpY3QgY29tcGxlbWVudGFyaXR5CiAgICAjIFN1cHBvc2Ugc3VwcG9ydCBvZiAoVSwgRTEsIEUyKSBoYXMgZnVsbCBzdXBwb3J0IG9uIGFsbCA4IGNlbGxzIChldmVyeSB1bml0IHJlbWFpbnMgcG9zc2libGUKICAgICMgdW5kZXIgYW55IHNpbmdsZSBvciBwYWlyIG9mIGV2aWRlbmNlIG91dGNvbWVzLCBzbyBzZXQtdGhlb3JldGljIGVsaW1pbmF0aW9uIGlzIEFMV0FZUyAwISksCiAgICAjIHlldCB0aGUgZGlzdHJpYnV0aW9uIGlzIG5vaXN5IFhPUiAocF9tYXRjaCA9IDAuMjAsIHBfbWlzbWF0Y2ggPSAwLjA1KS4KICAgIGpvaW50XzNiID0ge30KICAgIGZvciBlMSBpbiAoMCwgMSk6CiAgICAgICAgZm9yIGUyIGluICgwLCAxKToKICAgICAgICAgICAgeG9yX3UgPSBlMSBeIGUyCiAgICAgICAgICAgIGpvaW50XzNiWyh4b3JfdSwgZTEsIGUyKV0gPSAwLjIwCiAgICAgICAgICAgIGpvaW50XzNiWygxIC0geG9yX3UsIGUxLCBlMildID0gMC4wNQogICAgcGlkXzNiID0gd2lsbGlhbXNfYmVlcl9waWQoam9pbnRfM2IpCgogICAgIyBDYXNlIDNDOiBDb3VudGVyZXhhbXBsZSDigJQgU2V0LXRoZW9yZXRpYyBzdHJpY3QgY29tcGxlbWVudGFyaXR5IG9uIHRoZSBvYnNlcnZlZCBvdXRjb21lIChlMT0xLCBlMj0xKQogICAgIyB3aGlsZSBpbmRpdmlkdWFsIGV2aWRlbmNlcyBBTFJFQURZIGNhcnJ5IG5vbi16ZXJvIG11dHVhbCBpbmZvcm1hdGlvbiBJKFU7RTEpID4gMCwgSShVO0UyKSA+IDAKICAgICMgKGFuZCBldmVuIHNtYWxsIG9yIHZhcnlpbmcgc3luZXJneSBkZXBlbmRpbmcgb24gdGhlIHVub2JzZXJ2ZWQgb3V0Y29tZXMgKGUxPTAgb3IgZTI9MCkpIQogICAgIyBoMCAtPiB1PTAgKDEsMSkgcD0wLjQwOyBoMSAtPiB1PTAgKDAsMCkgcD0wLjEwOyBoMiAtPiB1PTEgKDEsMCkgcD0wLjI1OyBoMyAtPiB1PTEgKDAsMSkgcD0wLjI1CiAgICAjIE9uIG91dGNvbWUgKDEsMSk6IEMqKGUxPTEpPXswLDF9LCBDKihlMj0xKT17MCwxfSwgQyooZTE9MSxlMj0xKT17MH0gKHN0cmljdCBjb21wbGVtZW50YXJpdHkhKS4KICAgIGpvaW50XzNjID0gewogICAgICAgICgwLCAxLCAxKTogMC40MCwKICAgICAgICAoMCwgMCwgMCk6IDAuMTAsCiAgICAgICAgKDEsIDEsIDApOiAwLjI1LAogICAgICAgICgxLCAwLCAxKTogMC4yNSwKICAgIH0KICAgIHBpZF8zYyA9IHdpbGxpYW1zX2JlZXJfcGlkKGpvaW50XzNjKQoKICAgIHJldHVybiB7CiAgICAgICAgImNhc2VfM2FfZm9vdHByaW50XzRoaXN0XzJ1bml0X3VuaWZvcm0iOiB7CiAgICAgICAgICAgICJzZXRfdGhlb3JldGljX3N0cmljdF9jb21wbGVtZW50YXJpdHlfb25fMV8xIjogVHJ1ZSwKICAgICAgICAgICAgInBpZCI6IHBpZF8zYSwKICAgICAgICB9LAogICAgICAgICJjYXNlXzNiX25vaXN5X3hvcl9mdWxsX3N1cHBvcnQiOiB7CiAgICAgICAgICAgICJzZXRfdGhlb3JldGljX3N0cmljdF9jb21wbGVtZW50YXJpdHkiOiBGYWxzZSwKICAgICAgICAgICAgInNldF90aGVvcmV0aWNfZWxpbWluYXRpb25fY291bnRfZm9yX2FsbF9vdXRjb21lcyI6IDAsCiAgICAgICAgICAgICJwaWQiOiBwaWRfM2IsCiAgICAgICAgICAgICJjb25jbHVzaW9uIjogIlBJRCBTeW5lcmd5ID4gMCBkb2VzIE5PVCBpbXBseSBzZXQtdGhlb3JldGljIGNhbmRpZGF0ZSBlbGltaW5hdGlvbi4iLAogICAgICAgIH0sCiAgICAgICAgImNhc2VfM2Nfc2tld2VkXzRoaXN0XzJ1bml0IjogewogICAgICAgICAgICAic2V0X3RoZW9yZXRpY19zdHJpY3RfY29tcGxlbWVudGFyaXR5X29uXzFfMSI6IFRydWUsCiAgICAgICAgICAgICJwaWQiOiBwaWRfM2MsCiAgICAgICAgICAgICJjb25jbHVzaW9uIjogIlN0cmljdCBjb21wbGVtZW50YXJpdHkgb24gYSByZWFsaXplZCBvdXRjb21lIGNhbiBjb2V4aXN0IHdpdGggSShVO0UxKT4wIGFuZCBJKFU7RTIpPjAuIiwKICAgICAgICB9LAogICAgfQoKCiMgLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tCiMgRXhwZXJpbWVudCA0IChUaGVtZSBEICYgRyk6IEdyZWVkeSB2cyBPcHRpbWFsIFdlZnQgU2VsZWN0aW9uCiMgLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tCmRlZiBlbGltX2NvdW50KEg6IGxpc3RbaW50XSwgcTogbGlzdFtpbnRdLCBzYXQ6IGxpc3RbbGlzdFtib29sXV0sIHN1YnNldDogdHVwbGVbaW50LCAuLi5dKSAtPiBpbnQ6CiAgICBiYXNlX3VuaXRzID0ge3FbaF0gZm9yIGggaW4gSH0KICAgIHJlbV91bml0cyA9IHtxW2hdIGZvciBoIGluIEggaWYgYWxsKHNhdFtlXVtoXSBmb3IgZSBpbiBzdWJzZXQpfQogICAgcmV0dXJuIGxlbihiYXNlX3VuaXRzKSAtIGxlbihyZW1fdW5pdHMpCgoKZGVmIGdyZWVkeV9zZWxlY3QoSDogbGlzdFtpbnRdLCBxOiBsaXN0W2ludF0sIHNhdDogbGlzdFtsaXN0W2Jvb2xdXSwgbl9ldjogaW50LCBidWRnZXQ6IGludCkgLT4gaW50OgogICAgY2hvc2VuOiBsaXN0W2ludF0gPSBbXQogICAgZm9yIF8gaW4gcmFuZ2UoYnVkZ2V0KToKICAgICAgICBiZXN0X2UgPSBOb25lCiAgICAgICAgYmVzdF92YWwgPSAtMQogICAgICAgIGZvciBlIGluIHJhbmdlKG5fZXYpOgogICAgICAgICAgICBpZiBlIGluIGNob3NlbjoKICAgICAgICAgICAgICAgIGNvbnRpbnVlCiAgICAgICAgICAgIHZhbCA9IGVsaW1fY291bnQoSCwgcSwgc2F0LCB0dXBsZShjaG9zZW4gKyBbZV0pKQogICAgICAgICAgICBpZiB2YWwgPiBiZXN0X3ZhbDoKICAgICAgICAgICAgICAgIGJlc3RfdmFsID0gdmFsCiAgICAgICAgICAgICAgICBiZXN0X2UgPSBlCiAgICAgICAgaWYgYmVzdF9lIGlzIG5vdCBOb25lOgogICAgICAgICAgICBjaG9zZW4uYXBwZW5kKGJlc3RfZSkKICAgIHJldHVybiBlbGltX2NvdW50KEgsIHEsIHNhdCwgdHVwbGUoY2hvc2VuKSkKCgpkZWYgb3B0aW1hbF9zZWxlY3QoSDogbGlzdFtpbnRdLCBxOiBsaXN0W2ludF0sIHNhdDogbGlzdFtsaXN0W2Jvb2xdXSwgbl9ldjogaW50LCBidWRnZXQ6IGludCkgLT4gaW50OgogICAgYmVzdCA9IDAKICAgIGZvciBjb21iIGluIGl0ZXJ0b29scy5jb21iaW5hdGlvbnMocmFuZ2Uobl9ldiksIGJ1ZGdldCk6CiAgICAgICAgdmFsID0gZWxpbV9jb3VudChILCBxLCBzYXQsIGNvbWIpCiAgICAgICAgaWYgdmFsID4gYmVzdDoKICAgICAgICAgICAgYmVzdCA9IHZhbAogICAgcmV0dXJuIGJlc3QKCgpkZWYgcnVuX2V4cDRfZ3JlZWR5X3ZzX29wdGltYWwoKSAtPiBkaWN0OgogICAgcm5nID0gcmFuZG9tLlJhbmRvbShTRUVEICsgNCkKCiAgICAjIENhc2UgNEE6IEluamVjdGl2ZSBxIChmKGgpID0gaCkgLT4gc3VibW9kdWxhciwgZ3VhcmFudGVlZCA+PSAoMSAtIDEvZSkKICAgIG5fdHJpYWxzID0gMjAwCiAgICBtaW5fcmF0aW9faW5qID0gMS4wCiAgICByYXRpb3NfaW5qID0gW10KICAgIGZvciBfIGluIHJhbmdlKG5fdHJpYWxzKToKICAgICAgICBuX2ggPSAxMgogICAgICAgIG5fZXYgPSA4CiAgICAgICAgYnVkZ2V0ID0gMwogICAgICAgIEggPSBsaXN0KHJhbmdlKG5faCkpCiAgICAgICAgcSA9IGxpc3QocmFuZ2Uobl9oKSkgICMgaW5qZWN0aXZlIQogICAgICAgIHNhdCA9IFtbcm5nLnJhbmRvbSgpIDwgMC43MCBmb3IgXyBpbiByYW5nZShuX2gpXSBmb3IgXyBpbiByYW5nZShuX2V2KV0KICAgICAgICBnX3ZhbCA9IGdyZWVkeV9zZWxlY3QoSCwgcSwgc2F0LCBuX2V2LCBidWRnZXQpCiAgICAgICAgb192YWwgPSBvcHRpbWFsX3NlbGVjdChILCBxLCBzYXQsIG5fZXYsIGJ1ZGdldCkKICAgICAgICBpZiBvX3ZhbCA+IDA6CiAgICAgICAgICAgIHIgPSBnX3ZhbCAvIG9fdmFsCiAgICAgICAgICAgIHJhdGlvc19pbmouYXBwZW5kKHIpCiAgICAgICAgICAgIGlmIHIgPCBtaW5fcmF0aW9faW5qOgogICAgICAgICAgICAgICAgbWluX3JhdGlvX2luaiA9IHIKCiAgICAjIENhc2UgNEI6IE1hbnktdG8tb25lIHEgKGFkdmVyc2FyaWFsIGNvbXBsZW1lbnRhcml0eSBmYW1pbHksIGZpYmVyIHNpemUgPSAyKQogICAgIyAyayBub24tdHJ1ZSBoaXN0b3JpZXMgbWFwcGVkIHRvIGsgdW5pdHMgKDIgaGlzdG9yaWVzIHBlciB1bml0KSwgcGx1cyAxIHRydWUgaGlzdG9yeSBoPTAgLT4gdT0wLgogICAgIyBUd28gY29tcGxlbWVudGFyeSB3ZWZ0cyBlMCwgZTEgZWxpbWluYXRlIEFMTCBrIG5vbi10cnVlIHVuaXRzIHRvZ2V0aGVyLCB3aGlsZSA2IGRpc3RyYWN0b3Igd2VmdHMKICAgICMgZWxpbWluYXRlIDAgdW5pdHMgaW5kaXZpZHVhbGx5IGFuZCB0b2dldGhlci4KICAgIGtfdW5pdHMgPSA1CiAgICBuX2hfbTJvID0gMSArIDIgKiBrX3VuaXRzCiAgICBIX20gPSBsaXN0KHJhbmdlKG5faF9tMm8pKQogICAgcV9tID0gWzBdICsgWzEgKyAoaSAvLyAyKSBmb3IgaSBpbiByYW5nZSgyICoga191bml0cyldCiAgICAjIDYgZGlzdHJhY3RvciB3ZWZ0cyAoMC4uNSkgdGhhdCBzYXRpc2Z5IGFsbCBoaXN0b3JpZXMsIHBsdXMgY29tcGxlbWVudGFyeSBwYWlyICg2LCA3KQogICAgbl9ldl9tID0gOAogICAgc2F0X20gPSBbW1RydWUgZm9yIF8gaW4gcmFuZ2Uobl9oX20ybyldIGZvciBfIGluIHJhbmdlKG5fZXZfbSldCiAgICAjIGU2IGtpbGxzIG9kZC1pbmRleGVkIG5vbi10cnVlIGhpc3RvcmllczsgZTcga2lsbHMgZXZlbi1pbmRleGVkIG5vbi10cnVlIGhpc3RvcmllcwogICAgZm9yIGkgaW4gcmFuZ2UoMiAqIGtfdW5pdHMpOgogICAgICAgIGggPSAxICsgaQogICAgICAgIGlmIGkgJSAyID09IDA6CiAgICAgICAgICAgIHNhdF9tWzZdW2hdID0gRmFsc2UKICAgICAgICBlbHNlOgogICAgICAgICAgICBzYXRfbVs3XVtoXSA9IEZhbHNlCgogICAgIyBOb3RlOiBiZWNhdXNlIGV2ZXJ5IHNpbmdsZSB3ZWZ0IGhhcyBlbGltX2NvdW50ID09IDAsIGRldGVybWluaXN0aWMgdGllLWJyZWFraW5nIHBpY2tzIGUwLCBlMSAoZGlzdHJhY3RvcnMpIQogICAgZ19tMm8gPSBncmVlZHlfc2VsZWN0KEhfbSwgcV9tLCBzYXRfbSwgbl9ldl9tLCBidWRnZXQ9MikKICAgIG9fbTJvID0gb3B0aW1hbF9zZWxlY3QoSF9tLCBxX20sIHNhdF9tLCBuX2V2X20sIGJ1ZGdldD0yKQoKICAgIHJldHVybiB7CiAgICAgICAgImNhc2VfNGFfaW5qZWN0aXZlX3N1Ym1vZHVsYXIiOiB7CiAgICAgICAgICAgICJuX3RyaWFscyI6IG5fdHJpYWxzLAogICAgICAgICAgICAibWluX2dyZWVkeV90b19vcHRfcmF0aW8iOiByb3VuZChtaW5fcmF0aW9faW5qLCA0KSwKICAgICAgICAgICAgIm1lYW5fZ3JlZWR5X3RvX29wdF9yYXRpbyI6IHJvdW5kKHN1bShyYXRpb3NfaW5qKSAvIGxlbihyYXRpb3NfaW5qKSwgNCksCiAgICAgICAgICAgICJ0aGVvcmV0aWNhbF9sb3dlcl9ib3VuZF8xX21pbnVzXzFfb3Zlcl9lIjogcm91bmQoMS4wIC0gMS4wIC8gbWF0aC5lLCA0KSwKICAgICAgICAgICAgImFsbF9hYm92ZV90aGVvcmV0aWNhbF9ib3VuZCI6IG1pbl9yYXRpb19pbmogPj0gKDEuMCAtIDEuMCAvIG1hdGguZSkgLSAxZS05LAogICAgICAgIH0sCiAgICAgICAgImNhc2VfNGJfbWFueV90b19vbmVfYWR2ZXJzYXJpYWwiOiB7CiAgICAgICAgICAgICJuX2hpc3RvcmllcyI6IG5faF9tMm8sCiAgICAgICAgICAgICJuX3VuaXRzIjogMSArIGtfdW5pdHMsCiAgICAgICAgICAgICJidWRnZXQiOiAyLAogICAgICAgICAgICAiZ3JlZWR5X2VsaW1pbmF0ZWRfdW5pdHMiOiBnX20ybywKICAgICAgICAgICAgIm9wdGltYWxfZWxpbWluYXRlZF91bml0cyI6IG9fbTJvLAogICAgICAgICAgICAiZ3JlZWR5X3RvX29wdF9yYXRpbyI6IHJvdW5kKGdfbTJvIC8gb19tMm8sIDQpLAogICAgICAgICAgICAiY29uY2x1c2lvbiI6ICJVbmRlciBmaWJlciBtdWx0aXBsaWNpdHkgPj0gMiwgbXlvcGljIDEtc3RlcCBncmVlZHkgcmF0aW8gY29sbGFwc2VzIHRvIDAuMC4iLAogICAgICAgIH0sCiAgICB9CgoKZGVmIG1haW4oKSAtPiBOb25lOgogICAgcmVzdWx0cyA9IHsKICAgICAgICAic2VlZCI6IFNFRUQsCiAgICAgICAgImV4cDFfa2ZhdWx0X3RvbGVyYW5jZSI6IHJ1bl9leHAxX2tmYXVsdCgpLAogICAgICAgICJleHAyX3NoZWFmX2xvY2FsX3ZzX2dsb2JhbCI6IHJ1bl9leHAyX3NoZWFmX29ic3RydWN0aW9uKCksCiAgICAgICAgImV4cDNfcGlkX3ZzX2NvbXBsZW1lbnRhcml0eSI6IHJ1bl9leHAzX3BpZF92c19jb21wbGVtZW50YXJpdHkoKSwKICAgICAgICAiZXhwNF9ncmVlZHlfdnNfb3B0aW1hbCI6IHJ1bl9leHA0X2dyZWVkeV92c19vcHRpbWFsKCksCiAgICB9CiAgICBvdXRfcGF0aCA9IFBhdGgoX19maWxlX18pLnJlc29sdmUoKS5wYXJlbnQgLyAicmVzdWx0cy5qc29uIgogICAgb3V0X3BhdGgud3JpdGVfdGV4dChqc29uLmR1bXBzKHJlc3VsdHMsIGluZGVudD0yLCBlbnN1cmVfYXNjaWk9RmFsc2UpICsgIlxuIiwgZW5jb2Rpbmc9InV0Zi04IikKICAgIHByaW50KGpzb24uZHVtcHMocmVzdWx0cywgaW5kZW50PTIsIGVuc3VyZV9hc2NpaT1GYWxzZSkpCgoKaWYgX19uYW1lX18gPT0gIl9fbWFpbl9fIjoKICAgIG1haW4oKQo=
+#!/usr/bin/env python3
+"""
+Isolated Computational Verification & Empirical Experiments for Footprint Advanced Math Research
+(Issue #190 Themes A–G, Lean 4 Formalization Companion).
+
+Deterministic (fixed seed = 20261217). Pure Python standard library only.
+Does NOT touch any .NET code, Stage A tests, or real personal data.
+"""
+
+from __future__ import annotations
+
+import itertools
+import json
+import math
+import random
+import time
+from collections import Counter, defaultdict
+from pathlib import Path
+
+
+SEED = 20261217
+
+
+# ---------------------------------------------------------------------------
+# Experiment 1 (Theme E): k-Fault Tolerance Exact Equivalence & Speedup
+# ---------------------------------------------------------------------------
+def run_exp1_kfault() -> dict:
+    rng = random.Random(SEED + 1)
+
+    # Part 1A: Exact equivalence check across 100 random instances
+    n_trials = 100
+    exact_matches = 0
+    for _ in range(n_trials):
+        n_hist = 16
+        n_units = 6
+        n_ev = 10
+        k = rng.randint(0, 3)
+        q = [rng.randrange(n_units) for _ in range(n_hist)]
+        # sat[e][h] in {True, False}
+        sat = [[rng.random() < 0.72 for _ in range(n_hist)] for _ in range(n_ev)]
+
+        # Naive subset-union definition: union_{|F| <= k} C*(G \ F)
+        naive_units = set()
+        for r in range(k + 1):
+            for F in itertools.combinations(range(n_ev), r):
+                F_set = set(F)
+                for h in range(n_hist):
+                    if all(sat[e][h] for e in range(n_ev) if e not in F_set):
+                        naive_units.add(q[h])
+
+        # Fast O(|G|) violation-counting theorem (ThemeE.kFaultHistories_iff_violation_count_le)
+        fast_units = set()
+        for h in range(n_hist):
+            viol = sum(1 for e in range(n_ev) if not sat[e][h])
+            if viol <= k:
+                fast_units.add(q[h])
+
+        if naive_units == fast_units:
+            exact_matches += 1
+
+    # Part 1B: Wall-clock benchmark for |G| = 18, k = 3, |Omega| = 64
+    n_hist_b, n_units_b, n_ev_b, k_b = 64, 16, 18, 3
+    q_b = [rng.randrange(n_units_b) for _ in range(n_hist_b)]
+    sat_b = [[rng.random() < 0.80 for _ in range(n_hist_b)] for _ in range(n_ev_b)]
+
+    t0 = time.perf_counter()
+    naive_b = set()
+    subset_count = 0
+    for r in range(k_b + 1):
+        for F in itertools.combinations(range(n_ev_b), r):
+            subset_count += 1
+            F_set = set(F)
+            for h in range(n_hist_b):
+                if all(sat_b[e][h] for e in range(n_ev_b) if e not in F_set):
+                    naive_b.add(q_b[h])
+    t_naive_ms = (time.perf_counter() - t0) * 1000.0
+
+    t1 = time.perf_counter()
+    fast_b = set()
+    for h in range(n_hist_b):
+        viol = sum(1 for e in range(n_ev_b) if not sat_b[e][h])
+        if viol <= k_b:
+            fast_b.add(q_b[h])
+    t_fast_ms = (time.perf_counter() - t1) * 1000.0
+
+    # Part 1C: Safety vs Candidate Size Trade-off under injected faults (|G|=12, |Omega|=40, |U|=12)
+    tradeoff = {}
+    for k_budget in [0, 1, 2, 3]:
+        truth_retained_by_faults = {}
+        avg_outer_size = 0.0
+        n_sim = 200
+        for f_actual in [0, 1, 2, 3]:
+            retained = 0
+            sizes = []
+            for _ in range(n_sim):
+                n_h, n_u, n_e = 40, 12, 12
+                h_star = 0
+                q_s = [rng.randrange(n_u) for _ in range(n_h)]
+                u_star = q_s[h_star]
+                sat_s = [[rng.random() < 0.70 for _ in range(n_h)] for _ in range(n_e)]
+                # Make h_star satisfy all except exactly f_actual faulty items
+                fault_ids = set(rng.sample(range(n_e), f_actual))
+                for e in range(n_e):
+                    sat_s[e][h_star] = (e not in fault_ids)
+                c_k = {
+                    q_s[h]
+                    for h in range(n_h)
+                    if sum(1 for e in range(n_e) if not sat_s[e][h]) <= k_budget
+                }
+                if u_star in c_k:
+                    retained += 1
+                sizes.append(len(c_k))
+            truth_retained_by_faults[f"actual_faults={f_actual}"] = retained / n_sim
+            if f_actual == 1:
+                avg_outer_size = sum(sizes) / len(sizes)
+        tradeoff[f"k={k_budget}"] = {
+            "truth_retention_rate": truth_retained_by_faults,
+            "avg_outer_unit_count_at_1_fault": round(avg_outer_size, 3),
+        }
+
+    return {
+        "equivalence_trials": n_trials,
+        "exact_matches": exact_matches,
+        "benchmark_G18_k3_Omega64": {
+            "subsets_enumerated_naive": subset_count,
+            "naive_ms": round(t_naive_ms, 3),
+            "fast_ms": round(t_fast_ms, 3),
+            "speedup_factor": round(t_naive_ms / max(t_fast_ms, 1e-6), 1),
+            "outputs_identical": naive_b == fast_b,
+        },
+        "safety_vs_size_tradeoff": tradeoff,
+    }
+
+
+# ---------------------------------------------------------------------------
+# Experiment 2 (Theme C): Sheaf Local Consistency vs Global Obstruction
+# ---------------------------------------------------------------------------
+def has_global_2coloring(n: int, edges: list[tuple[int, int]]) -> bool:
+    adj = defaultdict(list)
+    for u, v in edges:
+        adj[u].append(v)
+        adj[v].append(u)
+    color = {}
+    for start in range(n):
+        if start in color:
+            continue
+        color[start] = 0
+        stack = [start]
+        while stack:
+            u = stack.pop()
+            for v in adj[u]:
+                if v not in color:
+                    color[v] = 1 - color[u]
+                    stack.append(v)
+                elif color[v] == color[u]:
+                    return False
+    return True
+
+
+def run_exp2_sheaf_obstruction() -> dict:
+    rng = random.Random(SEED + 2)
+    # Every edge asserts x_u != x_v over Bool stalks {0, 1}, so EVERY edge is locally consistent
+    # (as long as there are no self-loops). Global consistency <=> graph is bipartite (no odd cycle).
+    cycle_checks = {}
+    for n in [3, 4, 5, 6]:
+        edges = [(i, (i + 1) % n) for i in range(n)]
+        cycle_checks[f"C_{n}"] = {
+            "all_edges_locally_consistent": True,
+            "has_global_section": has_global_2coloring(n, edges),
+        }
+
+    # Random Erdős–Rényi graphs G(n=12, p)
+    er_stats = {}
+    for p in [0.10, 0.20, 0.30, 0.40]:
+        n_graphs = 300
+        n_nodes = 12
+        global_obstructions = 0
+        for _ in range(n_graphs):
+            edges = [
+                (i, j)
+                for i in range(n_nodes)
+                for j in range(i + 1, n_nodes)
+                if rng.random() < p
+            ]
+            # Every non-self-loop edge has a local section (0,1)
+            if not has_global_2coloring(n_nodes, edges):
+                global_obstructions += 1
+        er_stats[f"p={p:.2f}"] = {
+            "n_graphs": n_graphs,
+            "all_locally_consistent": n_graphs,
+            "globally_inconsistent_rate": round(global_obstructions / n_graphs, 4),
+        }
+
+    return {
+        "cycle_holonomy_checks": cycle_checks,
+        "random_graph_local_vs_global": er_stats,
+    }
+
+
+# ---------------------------------------------------------------------------
+# Experiment 3 (Theme D): Set-Theoretic Complementarity vs Williams–Beer I_min PID
+# ---------------------------------------------------------------------------
+def entropy_bits(probs: list[float]) -> float:
+    return -sum(p * math.log2(p) for p in probs if p > 0.0)
+
+
+def mutual_info(joint: dict[tuple, float]) -> float:
+    px = defaultdict(float)
+    py = defaultdict(float)
+    for (x, y), p in joint.items():
+        px[x] += p
+        py[y] += p
+    mi = 0.0
+    for (x, y), p in joint.items():
+        if p > 0.0:
+            mi += p * math.log2(p / (px[x] * py[y]))
+    return mi
+
+
+def williams_beer_pid(joint_u_e1_e2: dict[tuple[int, int, int], float]) -> dict:
+    """Exact Williams–Beer (2010) I_min PID for target U and two binary sources E1, E2."""
+    p_u = defaultdict(float)
+    p_e1 = defaultdict(float)
+    p_e2 = defaultdict(float)
+    p_u_e1 = defaultdict(float)
+    p_u_e2 = defaultdict(float)
+    p_u_e12 = defaultdict(float)
+    for (u, e1, e2), p in joint_u_e1_e2.items():
+        if p <= 0.0:
+            continue
+        p_u[u] += p
+        p_e1[e1] += p
+        p_e2[e2] += p
+        p_u_e1[(u, e1)] += p
+        p_u_e2[(u, e2)] += p
+        p_u_e12[(u, (e1, e2))] += p
+
+    # Specific information I_spec(U=u; E_i) = sum_{e} P(e|u) * log2(P(u|e)/P(u))
+    def i_spec(u_val: int, p_joint: dict, p_e: dict) -> float:
+        total = 0.0
+        for e_val, pe in p_e.items():
+            pue = p_joint.get((u_val, e_val), 0.0)
+            if pue > 0.0:
+                p_e_given_u = pue / p_u[u_val]
+                p_u_given_e = pue / pe
+                total += p_e_given_u * math.log2(p_u_given_e / p_u[u_val])
+        return total
+
+    i1 = mutual_info(p_u_e1)
+    i2 = mutual_info(p_u_e2)
+    i12 = mutual_info(p_u_e12)
+    redundancy = sum(
+        pu * min(i_spec(u, p_u_e1, p_e1), i_spec(u, p_u_e2, p_e2))
+        for u, pu in p_u.items()
+    )
+    unique1 = i1 - redundancy
+    unique2 = i2 - redundancy
+    synergy = i12 - i1 - i2 + redundancy
+    return {
+        "I(U;E1)": round(i1, 6),
+        "I(U;E2)": round(i2, 6),
+        "I(U;E1,E2)": round(i12, 6),
+        "Redundancy": round(redundancy, 6),
+        "Unique1": round(unique1, 6),
+        "Unique2": round(unique2, 6),
+        "Synergy": round(synergy, 6),
+    }
+
+
+def run_exp3_pid_vs_complementarity() -> dict:
+    # Case 3A: Footprint 4-history / 2-unit strict complementarity instance (uniform prior)
+    # h0 -> u=0 (e1=1, e2=1); h1 -> u=0 (e1=0, e2=0); h2 -> u=1 (e1=1, e2=0); h3 -> u=1 (e1=0, e2=1)
+    # Here U = (E1 == E2) ? 0 : 1 — literally an XOR / XNOR relation!
+    joint_3a = {
+        (0, 1, 1): 0.25,
+        (0, 0, 0): 0.25,
+        (1, 1, 0): 0.25,
+        (1, 0, 1): 0.25,
+    }
+    pid_3a = williams_beer_pid(joint_3a)
+
+    # Case 3B: Counterexample — PID Synergy > 0 WITHOUT set-theoretic strict complementarity
+    # Suppose support of (U, E1, E2) has full support on all 8 cells (every unit remains possible
+    # under any single or pair of evidence outcomes, so set-theoretic elimination is ALWAYS 0!),
+    # yet the distribution is noisy XOR (p_match = 0.20, p_mismatch = 0.05).
+    joint_3b = {}
+    for e1 in (0, 1):
+        for e2 in (0, 1):
+            xor_u = e1 ^ e2
+            joint_3b[(xor_u, e1, e2)] = 0.20
+            joint_3b[(1 - xor_u, e1, e2)] = 0.05
+    pid_3b = williams_beer_pid(joint_3b)
+
+    # Case 3C: Counterexample — Set-theoretic strict complementarity on the observed outcome (e1=1, e2=1)
+    # while individual evidences ALREADY carry non-zero mutual information I(U;E1) > 0, I(U;E2) > 0
+    # (and even small or varying synergy depending on the unobserved outcomes (e1=0 or e2=0))!
+    # h0 -> u=0 (1,1) p=0.40; h1 -> u=0 (0,0) p=0.10; h2 -> u=1 (1,0) p=0.25; h3 -> u=1 (0,1) p=0.25
+    # On outcome (1,1): C*(e1=1)={0,1}, C*(e2=1)={0,1}, C*(e1=1,e2=1)={0} (strict complementarity!).
+    joint_3c = {
+        (0, 1, 1): 0.40,
+        (0, 0, 0): 0.10,
+        (1, 1, 0): 0.25,
+        (1, 0, 1): 0.25,
+    }
+    pid_3c = williams_beer_pid(joint_3c)
+
+    return {
+        "case_3a_footprint_4hist_2unit_uniform": {
+            "set_theoretic_strict_complementarity_on_1_1": True,
+            "pid": pid_3a,
+        },
+        "case_3b_noisy_xor_full_support": {
+            "set_theoretic_strict_complementarity": False,
+            "set_theoretic_elimination_count_for_all_outcomes": 0,
+            "pid": pid_3b,
+            "conclusion": "PID Synergy > 0 does NOT imply set-theoretic candidate elimination.",
+        },
+        "case_3c_skewed_4hist_2unit": {
+            "set_theoretic_strict_complementarity_on_1_1": True,
+            "pid": pid_3c,
+            "conclusion": "Strict complementarity on a realized outcome can coexist with I(U;E1)>0 and I(U;E2)>0.",
+        },
+    }
+
+
+# ---------------------------------------------------------------------------
+# Experiment 4 (Theme D & G): Greedy vs Optimal Weft Selection
+# ---------------------------------------------------------------------------
+def elim_count(H: list[int], q: list[int], sat: list[list[bool]], subset: tuple[int, ...]) -> int:
+    base_units = {q[h] for h in H}
+    rem_units = {q[h] for h in H if all(sat[e][h] for e in subset)}
+    return len(base_units) - len(rem_units)
+
+
+def greedy_select(H: list[int], q: list[int], sat: list[list[bool]], n_ev: int, budget: int) -> int:
+    chosen: list[int] = []
+    for _ in range(budget):
+        best_e = None
+        best_val = -1
+        for e in range(n_ev):
+            if e in chosen:
+                continue
+            val = elim_count(H, q, sat, tuple(chosen + [e]))
+            if val > best_val:
+                best_val = val
+                best_e = e
+        if best_e is not None:
+            chosen.append(best_e)
+    return elim_count(H, q, sat, tuple(chosen))
+
+
+def optimal_select(H: list[int], q: list[int], sat: list[list[bool]], n_ev: int, budget: int) -> int:
+    best = 0
+    for comb in itertools.combinations(range(n_ev), budget):
+        val = elim_count(H, q, sat, comb)
+        if val > best:
+            best = val
+    return best
+
+
+def run_exp4_greedy_vs_optimal() -> dict:
+    rng = random.Random(SEED + 4)
+
+    # Case 4A: Injective q (f(h) = h) -> submodular, guaranteed >= (1 - 1/e)
+    n_trials = 200
+    min_ratio_inj = 1.0
+    ratios_inj = []
+    for _ in range(n_trials):
+        n_h = 12
+        n_ev = 8
+        budget = 3
+        H = list(range(n_h))
+        q = list(range(n_h))  # injective!
+        sat = [[rng.random() < 0.70 for _ in range(n_h)] for _ in range(n_ev)]
+        g_val = greedy_select(H, q, sat, n_ev, budget)
+        o_val = optimal_select(H, q, sat, n_ev, budget)
+        if o_val > 0:
+            r = g_val / o_val
+            ratios_inj.append(r)
+            if r < min_ratio_inj:
+                min_ratio_inj = r
+
+    # Case 4B: Many-to-one q (adversarial complementarity family, fiber size = 2)
+    # 2k non-true histories mapped to k units (2 histories per unit), plus 1 true history h=0 -> u=0.
+    # Two complementary wefts e0, e1 eliminate ALL k non-true units together, while 6 distractor wefts
+    # eliminate 0 units individually and together.
+    k_units = 5
+    n_h_m2o = 1 + 2 * k_units
+    H_m = list(range(n_h_m2o))
+    q_m = [0] + [1 + (i // 2) for i in range(2 * k_units)]
+    # 6 distractor wefts (0..5) that satisfy all histories, plus complementary pair (6, 7)
+    n_ev_m = 8
+    sat_m = [[True for _ in range(n_h_m2o)] for _ in range(n_ev_m)]
+    # e6 kills odd-indexed non-true histories; e7 kills even-indexed non-true histories
+    for i in range(2 * k_units):
+        h = 1 + i
+        if i % 2 == 0:
+            sat_m[6][h] = False
+        else:
+            sat_m[7][h] = False
+
+    # Note: because every single weft has elim_count == 0, deterministic tie-breaking picks e0, e1 (distractors)!
+    g_m2o = greedy_select(H_m, q_m, sat_m, n_ev_m, budget=2)
+    o_m2o = optimal_select(H_m, q_m, sat_m, n_ev_m, budget=2)
+
+    return {
+        "case_4a_injective_submodular": {
+            "n_trials": n_trials,
+            "min_greedy_to_opt_ratio": round(min_ratio_inj, 4),
+            "mean_greedy_to_opt_ratio": round(sum(ratios_inj) / len(ratios_inj), 4),
+            "theoretical_lower_bound_1_minus_1_over_e": round(1.0 - 1.0 / math.e, 4),
+            "all_above_theoretical_bound": min_ratio_inj >= (1.0 - 1.0 / math.e) - 1e-9,
+        },
+        "case_4b_many_to_one_adversarial": {
+            "n_histories": n_h_m2o,
+            "n_units": 1 + k_units,
+            "budget": 2,
+            "greedy_eliminated_units": g_m2o,
+            "optimal_eliminated_units": o_m2o,
+            "greedy_to_opt_ratio": round(g_m2o / o_m2o, 4),
+            "conclusion": "Under fiber multiplicity >= 2, myopic 1-step greedy ratio collapses to 0.0.",
+        },
+    }
+
+
+def main() -> None:
+    results = {
+        "seed": SEED,
+        "exp1_kfault_tolerance": run_exp1_kfault(),
+        "exp2_sheaf_local_vs_global": run_exp2_sheaf_obstruction(),
+        "exp3_pid_vs_complementarity": run_exp3_pid_vs_complementarity(),
+        "exp4_greedy_vs_optimal": run_exp4_greedy_vs_optimal(),
+    }
+    out_path = Path(__file__).resolve().parent / "results.json"
+    out_path.write_text(json.dumps(results, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(json.dumps(results, indent=2, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()
