@@ -1,1 +1,304 @@
-aW1wb3J0IE1hdGhsaWIuRGF0YS5TZXQuQmFzaWMKaW1wb3J0IE1hdGhsaWIuRGF0YS5GaW5zZXQuQmFzaWMKaW1wb3J0IE1hdGhsaWIuRGF0YS5GaW5zZXQuQ2FyZAppbXBvcnQgTWF0aGxpYi5EYXRhLkZpbnNldC5JbWFnZQppbXBvcnQgRm9vdHByaW50V2VmdE1hdGguQmFzaWMKCi8tIQojIFBoYXNlIDIgLyBSZXNlYXJjaCAyOiBHZW5lcmFsaXplZCBDb21tb24tQ2F1c2UgJiBHcm91cCBGYXVsdCBNb2RlbHMKCkFkZHJlc3NlcyBJc3N1ZSAjMTkwIChDb21tZW50IDc4MDc0ODY3OTgpIGNyaXRpcXVlIG9mIFBoYXNlIDEgVGhlbWUgRToKMS4gRXhwbGljaXRseSBkaXN0aW5ndWlzaGVzICoqcGVyLWhpc3RvcnkqKiB2aW9sYXRpb24gY291bnRpbmcgKGBPKHxHfClgKSBmcm9tICoqZnVsbCBoaXN0b3J5CiAgIHNwYWNlKiogc2VhcmNoIChgTyh8zql8wrd8R3wpYCBmb3IgZXhwbGljaXQgZW51bWVyYXRpb24pLgoyLiBFeHBsaWNpdGx5IHNlcGFyYXRlczoKICAgLSBSZWNvcmQtbGV2ZWwgZmF1bHRzIChgcmVjb3JkRmF1bHRgKQogICAtIERpc2pvaW50IHJvb3Qtc291cmNlIC8gZ3JvdXAgZmF1bHRzIChgZ3JvdXBGYXVsdGAgdmlhIGBncm91cE9mIDogzrkg4oaSIEdJZGApCiAgIC0gKipPdmVybGFwcGluZyBDb21tb24tQ2F1c2UgLyBIeXBlcmdyYXBoIEZhdWx0cyoqIChgQ2F1c2VNb2RlbGAsIHdoZXJlIGEgc2luZ2xlIHBoeXNpY2FsCiAgICAgY2F1c2UgbGlrZSBgUGVyc29uRGV2aWNlU2VwYXJhdGlvbmAgb3IgYENsb2NrRHJpZnRgIGNhbiBjb3JydXB0IGV2aWRlbmNlIGFjcm9zcyBNVUxUSVBMRQogICAgIGRpc3RpbmN0IHJvb3Qgc291cmNlcywgYW5kIG9uZSBldmlkZW5jZSBpdGVtIGNhbiBiZSB2dWxuZXJhYmxlIHRvIG11bHRpcGxlIGNhdXNlcyEpLgogICAtIFVuYm91bmRlZCAvIHVua25vd24gZmF1bHRzIChgayDiiaUgfENhdXNlc3xgKS4KMy4gUHJvdmVzOgogICAtIGBkaXNqb2ludF9ncm91cF9mYXVsdF9pZmZfZ3JvdXBfY291bnRfbGVgOiBFeGFjdCBgTyh8R3wpYCBwZXItaGlzdG9yeSBjb3VudGluZyBnZW5lcmFsaXplcwogICAgIHByZWNpc2VseSB0byAqKmRpc2pvaW50KiogZmFpbHVyZSBncm91cHMhCiAgIC0gYGNhdXNlX2ZhdWx0X2lmZl9zZXRfY292ZXJfY2F1c2VzYDogVW5kZXIgb3ZlcmxhcHBpbmcgY29tbW9uIGNhdXNlcywgbWVtYmVyc2hpcCBpcwogICAgICoqZXhhY3QgU2V0IENvdmVyIC8gSGl0dGluZyBTZXQqKiBvdmVyIGNhdXNlcyAoZXhwbGFpbmluZyBtYXRoZW1hdGljYWxseSB3aHkgc2ltcGxlCiAgICAgY291bnRpbmcgYnJlYWtzIHdoZW4gY2F1c2VzIG92ZXJsYXAhKS4KICAgLSBgY291bnRlcmV4YW1wbGVfZGlzdGluY3Rfcm9vdHNfc2FtZV9jYXVzZV9icmVha3NfZ3JvdXBfZmF1bHRgOiBFdmVuIHdoZW4gdHdvIGV2aWRlbmNlCiAgICAgcmVjb3JkcyBoYXZlICoqZGlzdGluY3Qgcm9vdCBzb3VyY2VzKiosIGEgc2luZ2xlIHNoYXJlZCBwaHlzaWNhbCBjYXVzZSBicmVha3MgYGsgPSAxYAogICAgIHJvb3QtZ3JvdXAgZmF1bHQgdG9sZXJhbmNlIQogICAtIGBjb3VudGVyZXhhbXBsZV9taXNzcGVjaWZpZWRfZGVwZW5kZW5jeV9leGNsdWRlc190cnV0aGA6IFVuZGVyLXNwZWNpZnlpbmcgYGFmZmVjdHNgCiAgICAgY2F1c2VzIGZhbHNlIGV4Y2x1c2lvbiBvZiBgdSpgLgogICAtIGBjb3VudGVyZXhhbXBsZV91bmJvdW5kZWRfZmF1bHRzX3RyaXZpYWxpemVzX291dGVyX3NldGA6IFdpdGhvdXQgYSBmYXVsdCBidWRnZXQgYm91bmQsCiAgICAgYEhfayA9IM6pX01gIChubyBleGNsdXNpb24gaXMgcG9zc2libGUpLgoKIyMgRXBpc3RlbWljIENsYXNzaWZpY2F0aW9uCi0gKipLbm93biBUaGVvcmVtIEFwcGxpY2F0aW9uKio6IEhpdHRpbmctU2V0IC8gU2V0LUNvdmVyIGNoYXJhY3Rlcml6YXRpb24gb2YgbWluaW1hbCBkaWFnbm9zZXMKICAoUmVpdGVyIDE5ODcpLgotICoqRm9vdHByaW50IEV4dGVuc2lvbioqOiBGb3JtYWxpemluZyBgQ2F1c2VNb2RlbGAgKGJpcGFydGl0ZSBoeXBlcmdyYXBoIGJldHdlZW4gcGh5c2ljYWwKICBjYXVzZXMgYW5kIGV2aWRlbmNlIHJlY29yZHMpIGFuZCBzZXBhcmF0aW5nIGRpc2pvaW50LWdyb3VwIHZzIG92ZXJsYXBwaW5nLWNhdXNlIG1vZGVscy4KLSAqKk5ldyBQcm9wb3NpdGlvbiAvIFRoZW9yZW0qKjoKICAxLiBgZGlzam9pbnRfZ3JvdXBfZmF1bHRfaWZmX2dyb3VwX2NvdW50X2xlYDogRXhhY3QgZ3JvdXAtdmlvbGF0aW9uIGNvdW50aW5nIGVxdWl2YWxlbmNlLgogIDIuIGBjYXVzZV9mYXVsdF9pZmZfc2V0X2NvdmVyX2NhdXNlc2A6IEV4YWN0IFNldCBDb3ZlciBlcXVpdmFsZW5jZSBmb3Igb3ZlcmxhcHBpbmcgY2F1c2VzLgogIDMuIGBjYXVzZV9mYXVsdF90cnV0aF9pbmNsdXNpb25gICYgYGNhdXNlX2ZhdWx0X21vbm9fa2AuCi0gKipOZXcgQ291bnRlcmV4YW1wbGUgLyBXaXRuZXNzKio6CiAgMS4gYGNvdW50ZXJleGFtcGxlX2Rpc3RpbmN0X3Jvb3RzX3NhbWVfY2F1c2VfYnJlYWtzX2dyb3VwX2ZhdWx0YAogIDIuIGBjb3VudGVyZXhhbXBsZV9taXNzcGVjaWZpZWRfZGVwZW5kZW5jeV9leGNsdWRlc190cnV0aGAKICAzLiBgY291bnRlcmV4YW1wbGVfdW5ib3VuZGVkX2ZhdWx0c190cml2aWFsaXplc19vdXRlcl9zZXRgCi0vCgpuYW1lc3BhY2UgRm9vdHByaW50V2VmdE1hdGguUGhhc2UyLkNvbW1vbkNhdXNlRmF1bHRzCgpvcGVuIEZvb3RwcmludFdlZnRNYXRoCgovLSEgIyMgUGFydCAxOiBEaXNqb2ludCBHcm91cC1GYXVsdCBNb2RlbCAoRXhhY3QgYE8ofEd8KWAgQ291bnRpbmcgUGVyIEZpeGVkIEhpc3RvcnkpIC0vCgpzZWN0aW9uIERpc2pvaW50R3JvdXBGYXVsdAoKdmFyaWFibGUge86pIFUgzrkgR0lkIDogVHlwZSp9IFtEZWNpZGFibGVFcSDOuV0gW0RlY2lkYWJsZUVxIEdJZF0KCi8tLSBEaXNqb2ludCBncm91cC1mYXVsdCBjb25zaXN0ZW50IGhpc3Rvcnkgc2V0OgogICAgYXQgbW9zdCBga2AgZGlzdGluY3QgZ3JvdXBzIGBGIDogRmluc2V0IEdJZGAgbWF5IGZhaWwsIGludmFsaWRhdGluZyBhbGwgZXZpZGVuY2UgYGcg4oiIIEdgCiAgICB3aG9zZSBgZ3JvdXBPZiBnIOKIiCBGYC4gLS8KZGVmIGdyb3VwRmF1bHRIaXN0b3JpZXMgKG1vZGVsU3BhY2UgOiBTZXQgzqkpIChTIDogzrkg4oaSIFNldCDOqSkgKGdyb3VwT2YgOiDOuSDihpIgR0lkKQogICAgKEcgOiBGaW5zZXQgzrkpIChrIDogTmF0KSA6IFNldCDOqSA6PQogIHtoIOKIiCBtb2RlbFNwYWNlIHwKICAgIOKIgyBGIDogRmluc2V0IEdJZCwgRi5jYXJkIOKJpCBrIOKIpyDiiIAgZyDiiIggRywgZ3JvdXBPZiBnIOKIiSBGIOKGkiBoIOKIiCBTIGd9CgovLS0gQ291bnQgb2YgZGlzdGluY3QgZ3JvdXBzIGluIGBHYCBjb250YWluaW5nIGF0IGxlYXN0IG9uZSB2aW9sYXRlZCBldmlkZW5jZSBpdGVtIGZvciBgaGAuIC0vCm5vbmNvbXB1dGFibGUgZGVmIHZpb2xhdGVkR3JvdXBDb3VudCAoUyA6IM65IOKGkiBTZXQgzqkpIChncm91cE9mIDogzrkg4oaSIEdJZCkKICAgIChHIDogRmluc2V0IM65KSAoaCA6IM6pKSA6IE5hdCA6PSBieQogIGNsYXNzaWNhbAogIGV4YWN0ICgoRy5maWx0ZXIgKGZ1biBnID0+IGgg4oiJIFMgZykpLmltYWdlIGdyb3VwT2YpLmNhcmQKCi8tLSBbTmV3IFByb3Bvc2l0aW9uXSAqKkV4YWN0IERpc2pvaW50LUdyb3VwIENvdW50aW5nIEVxdWl2YWxlbmNlKio6CiAgICBXaGVuIGZhaWx1cmUgZ3JvdXBzIGFyZSBkaXNqb2ludCAoZWFjaCBldmlkZW5jZSBpdGVtIGJlbG9uZ3MgdG8gZXhhY3RseSBvbmUgaW5kZXBlbmRlbnQKICAgIGdyb3VwIGBncm91cE9mIGdgKSwgYGgg4oiIIEhfa157Z3JvdXB9KEcpYCBpZmYgYGgg4oiIIM6pX01gIGFuZCB0aGUgbnVtYmVyIG9mIGRpc3RpbmN0CiAgICB2aW9sYXRlZCBncm91cHMgaXMgYOKJpCBrYC4KICAgIC0gQ29tcGxleGl0eSBub3RlOiBgTyh8R3wpYCAqKnBlciBmaXhlZCBoaXN0b3J5IGBoYCoqIChub3QgZm9yIHNlYXJjaGluZyBhbGwgb2YgYM6pYCEpLiAtLwp0aGVvcmVtIGRpc2pvaW50X2dyb3VwX2ZhdWx0X2lmZl9ncm91cF9jb3VudF9sZQogICAgKG1vZGVsU3BhY2UgOiBTZXQgzqkpIChTIDogzrkg4oaSIFNldCDOqSkgKGdyb3VwT2YgOiDOuSDihpIgR0lkKQogICAgKEcgOiBGaW5zZXQgzrkpIChrIDogTmF0KSAoaCA6IM6pKSA6CiAgICBoIOKIiCBncm91cEZhdWx0SGlzdG9yaWVzIG1vZGVsU3BhY2UgUyBncm91cE9mIEcgayDihpQKICAgICAgaCDiiIggbW9kZWxTcGFjZSDiiKcgdmlvbGF0ZWRHcm91cENvdW50IFMgZ3JvdXBPZiBHIGgg4omkIGsgOj0gYnkKICBjbGFzc2ljYWwKICBzaW1wIG9ubHkgW2dyb3VwRmF1bHRIaXN0b3JpZXMsIHZpb2xhdGVkR3JvdXBDb3VudCwgU2V0Lm1lbV9vZlByZWRfZXFdCiAgY29uc3RydWN0b3IKICDCtyByaW50cm8g4p+oaG0sIEYsIGhGY2FyZCwgaHNhdOKfqQogICAgcmVmaW5lIOKfqGhtLCA/X+KfqQogICAgaGF2ZSBoc3ViIDogKEcuZmlsdGVyIChmdW4gZyA9PiBoIOKIiSBTIGcpKS5pbWFnZSBncm91cE9mIOKKhiBGIDo9IGJ5CiAgICAgIGludHJvIGdpZCBoZ2lkCiAgICAgIHJjYXNlcyBGaW5zZXQubWVtX2ltYWdlLm1wIGhnaWQgd2l0aCDin6hnLCBoZywgcmZs4p+pCiAgICAgIHJ3IFtGaW5zZXQubWVtX2ZpbHRlcl0gYXQgaGcKICAgICAgYnlfY29udHJhIGhub3RGCiAgICAgIGV4YWN0IGhnLjIgKGhzYXQgZyBoZy4xIGhub3RGKQogICAgZXhhY3QgKEZpbnNldC5jYXJkX2xlX2NhcmQgaHN1YikudHJhbnMgaEZjYXJkCiAgwrcgcmludHJvIOKfqGhtLCBoY2FyZOKfqQogICAgcmVmaW5lIOKfqGhtLCAoRy5maWx0ZXIgKGZ1biBnID0+IGgg4oiJIFMgZykpLmltYWdlIGdyb3VwT2YsIGhjYXJkLCA/X+KfqQogICAgaW50cm8gZyBoZyBobm90SW1nCiAgICBieV9jb250cmEgaG5vdFMKICAgIGFwcGx5IGhub3RJbWcKICAgIGV4YWN0IEZpbnNldC5tZW1faW1hZ2UubXByIOKfqGcsIEZpbnNldC5tZW1fZmlsdGVyLm1wciDin6hoZywgaG5vdFPin6ksIHJmbOKfqQoKZW5kIERpc2pvaW50R3JvdXBGYXVsdAoKLy0hICMjIFBhcnQgMjogR2VuZXJhbCBPdmVybGFwcGluZyBDb21tb24tQ2F1c2UgTW9kZWwgKGBDYXVzZU1vZGVsYCkgLS8KCi8tLSBBIGdlbmVyYWwgKipDb21tb24tQ2F1c2UgRmF1bHQgTW9kZWwqKiBvdmVyIGV2aWRlbmNlIElEcyBgzrlgIGFuZCBmYWlsdXJlIGNhdXNlcyBgQ2A6CiAgICAtIGBjYXVzZXNgOiBmaW5pdGUgdW5pdmVyc2Ugb2YgbW9kZWxlZCBmYWlsdXJlIGNhdXNlcyAoZS5nLiBgUGVyc29uRGV2aWNlU2VwYXJhdGlvbmAsCiAgICAgIGBDbG9ja0RyaWZ0YCwgYFNlbnNvck91dGFnZWAsIGBSZWxheUJ1Z2ApLgogICAgLSBgYWZmZWN0cyBjYDogZmluaXRlIHNldCBvZiBldmlkZW5jZSBpdGVtcyB0aGF0IGNhdXNlIGBjYCBjYW4gY29ycnVwdCB3aGVuIGBjYCBvY2N1cnMuCiAgICBOb3RlOiBgYWZmZWN0cyBj4oKBYCBhbmQgYGFmZmVjdHMgY+KCgmAgbWF5IG92ZXJsYXAgYXJiaXRyYXJpbHksIGFuZCBhIHNpbmdsZSBgY2AgbWF5IHNwYW4KICAgIG11bHRpcGxlIGRpc3RpbmN0IHJvb3Qgc291cmNlcyEgLS8Kc3RydWN0dXJlIENhdXNlTW9kZWwgKEMgzrkgOiBUeXBlKikgd2hlcmUKICBjYXVzZXMgOiBGaW5zZXQgQwogIGFmZmVjdHMgOiBDIOKGkiBGaW5zZXQgzrkKCnNlY3Rpb24gR2VuZXJhbENhdXNlRmF1bHQKCnZhcmlhYmxlIHvOqSBVIEMgzrkgOiBUeXBlKn0gW0RlY2lkYWJsZUVxIENdIFtEZWNpZGFibGVFcSDOuV0KCi8tLSBTZXQgb2YgZXZpZGVuY2UgaXRlbXMgY29ycnVwdGVkIGJ5IGEgc3Vic2V0IG9mIGFjdGl2ZSBjYXVzZXMgYEYg4oqGIE0uY2F1c2VzYC4gLS8KZGVmIGNvcnJ1cHRlZEJ5IChDTSA6IENhdXNlTW9kZWwgQyDOuSkgKEYgOiBGaW5zZXQgQykgOiBGaW5zZXQgzrkgOj0KICBGLmJpVW5pb24gQ00uYWZmZWN0cwoKLy0tIGBrYC1jYXVzZS1mYXVsdC10b2xlcmFudCBjb25zaXN0ZW50IGhpc3Rvcnkgc2V0OgogICAgYGgg4oiIIEhfa157Y2F1c2V9KEcpYCBpZmYgYGgg4oiIIM6pX01gIGFuZCB0aGVyZSBleGlzdHMgYSBzdWJzZXQgYEYg4oqGIENNLmNhdXNlc2Agb2YgYXQgbW9zdAogICAgYGtgIGFjdGl2ZSBjYXVzZXMgc3VjaCB0aGF0IGV2ZXJ5IGV2aWRlbmNlIGl0ZW0gYGcg4oiIIEdgIE5PVCBjb3JydXB0ZWQgYnkgYEZgIGhvbGRzIGZvciBgaGAuIC0vCmRlZiBjYXVzZUZhdWx0SGlzdG9yaWVzIChDTSA6IENhdXNlTW9kZWwgQyDOuSkgKG1vZGVsU3BhY2UgOiBTZXQgzqkpIChTIDogzrkg4oaSIFNldCDOqSkKICAgIChHIDogRmluc2V0IM65KSAoayA6IE5hdCkgOiBTZXQgzqkgOj0KICB7aCDiiIggbW9kZWxTcGFjZSB8CiAgICDiiIMgRiA6IEZpbnNldCBDLCBGIOKKhiBDTS5jYXVzZXMg4oinIEYuY2FyZCDiiaQgayDiiKcKICAgICAg4oiAIGcg4oiIIEcsIGcg4oiJIGNvcnJ1cHRlZEJ5IENNIEYg4oaSIGgg4oiIIFMgZ30KCi8tLSBga2AtY2F1c2UtZmF1bHQtdG9sZXJhbnQgb3V0ZXIgY29uZmlybWF0aW9uLXVuaXQgc2V0IGBDX2tee2NhdXNlfShHKWAuIC0vCmRlZiBjYXVzZUZhdWx0T3V0ZXJVbml0cyAoQ00gOiBDYXVzZU1vZGVsIEMgzrkpIChxIDogzqkg4oaSIFNldCBVKSAobW9kZWxTcGFjZSA6IFNldCDOqSkKICAgIChTIDogzrkg4oaSIFNldCDOqSkgKEcgOiBGaW5zZXQgzrkpIChrIDogTmF0KSA6IFNldCBVIDo9CiAgcHJvaiBxIChjYXVzZUZhdWx0SGlzdG9yaWVzIENNIG1vZGVsU3BhY2UgUyBHIGspCgovLS0gU2V0IG9mIGV2aWRlbmNlIGl0ZW1zIGluIGBHYCBmYWxzaWZpZWQgYnkgaGlzdG9yeSBgaGAuIC0vCm5vbmNvbXB1dGFibGUgZGVmIHZpb2xhdGVkRXZpZGVuY2UgKFMgOiDOuSDihpIgU2V0IM6pKSAoRyA6IEZpbnNldCDOuSkgKGggOiDOqSkgOiBGaW5zZXQgzrkgOj0gYnkKICBjbGFzc2ljYWwKICBleGFjdCBHLmZpbHRlciAoZnVuIGcgPT4gaCDiiIkgUyBnKQoKbGVtbWEgbWVtX3Zpb2xhdGVkRXZpZGVuY2Uge1MgOiDOuSDihpIgU2V0IM6pfSB7RyA6IEZpbnNldCDOuX0ge2ggOiDOqX0ge2cgOiDOuX0gOgogICAgZyDiiIggdmlvbGF0ZWRFdmlkZW5jZSBTIEcgaCDihpQgZyDiiIggRyDiiKcgaCDiiIkgUyBnIDo9IGJ5CiAgY2xhc3NpY2FsCiAgc2ltcCBbdmlvbGF0ZWRFdmlkZW5jZV0KCi8tLSBbTmV3IFByb3Bvc2l0aW9uXSAqKkV4YWN0IFNldC1Db3ZlciAvIEhpdHRpbmctU2V0IEVxdWl2YWxlbmNlIGZvciBPdmVybGFwcGluZyBDYXVzZXMqKjoKICAgIGBoIOKIiCBIX2tee2NhdXNlfShHKWAgaWZmIGBoIOKIiCDOqV9NYCBhbmQgdGhlIHZpb2xhdGVkIGV2aWRlbmNlIHNldCBgVihoKSA9IHtnIOKIiCBHIHwgaCDiiIkgUyBnfWAKICAgIGlzIGNvdmVyZWQgYnkgYXQgbW9zdCBga2AgY2F1c2VzIGBGIOKKhiBDTS5jYXVzZXNgIChgVihoKSDiioYg4ouDX3tjIOKIiCBGfSBhZmZlY3RzIGNgKS4KICAgIE1hdGhlbWF0aWNhbCBjb25zZXF1ZW5jZTogV2hlbiBjYXVzZXMgb3ZlcmxhcCwgcGVyLWhpc3RvcnkgbWVtYmVyc2hpcCBpcyBhbiBleGFjdAogICAgKipTZXQgQ292ZXIqKiBwcm9ibGVtIG9mIGJ1ZGdldCBga2AsIE5PVCBhIHNpbXBsZSByZWNvcmQgb3IgZ3JvdXAgY291bnQhIC0vCnRoZW9yZW0gY2F1c2VfZmF1bHRfaWZmX3NldF9jb3Zlcl9jYXVzZXMKICAgIChDTSA6IENhdXNlTW9kZWwgQyDOuSkgKG1vZGVsU3BhY2UgOiBTZXQgzqkpIChTIDogzrkg4oaSIFNldCDOqSkKICAgIChHIDogRmluc2V0IM65KSAoayA6IE5hdCkgKGggOiDOqSkgOgogICAgaCDiiIggY2F1c2VGYXVsdEhpc3RvcmllcyBDTSBtb2RlbFNwYWNlIFMgRyBrIOKGlAogICAgICBoIOKIiCBtb2RlbFNwYWNlIOKIpwogICAgICDiiIMgRiA6IEZpbnNldCBDLCBGIOKKhiBDTS5jYXVzZXMg4oinIEYuY2FyZCDiiaQgayDiiKcKICAgICAgICB2aW9sYXRlZEV2aWRlbmNlIFMgRyBoIOKKhiBjb3JydXB0ZWRCeSBDTSBGIDo9IGJ5CiAgY2xhc3NpY2FsCiAgc2ltcCBvbmx5IFtjYXVzZUZhdWx0SGlzdG9yaWVzLCB2aW9sYXRlZEV2aWRlbmNlLCBTZXQubWVtX29mUHJlZF9lcV0KICBjb25zdHJ1Y3RvcgogIMK3IHJpbnRybyDin6hobSwgRiwgaEZDLCBoY2FyZCwgaHNhdOKfqQogICAgcmVmaW5lIOKfqGhtLCBGLCBoRkMsIGhjYXJkLCA/X+KfqQogICAgaW50cm8gZyBoZwogICAgcncgW0ZpbnNldC5tZW1fZmlsdGVyXSBhdCBoZwogICAgYnlfY29udHJhIGhub3RDb3IKICAgIGV4YWN0IGhnLjIgKGhzYXQgZyBoZy4xIGhub3RDb3IpCiAgwrcgcmludHJvIOKfqGhtLCBGLCBoRkMsIGhjYXJkLCBoY2924p+pCiAgICByZWZpbmUg4p+oaG0sIEYsIGhGQywgaGNhcmQsID9f4p+pCiAgICBpbnRybyBnIGhnIGhub3RDb3IKICAgIGJ5X2NvbnRyYSBobm90UwogICAgZXhhY3QgaG5vdENvciAoaGNvdiAoRmluc2V0Lm1lbV9maWx0ZXIubXByIOKfqGhnLCBobm90U+KfqSkpCgovLS0gW0Zvb3RwcmludCBFeHRlbnNpb25dICoqQ2F1c2UtRmF1bHQgVHJ1dGggSW5jbHVzaW9uKio6CiAgICBJZiBgaCog4oiIIM6pX01gLCBgdSog4oiIIHEgaCpgLCBhbmQgYWxsIGV2aWRlbmNlIGl0ZW1zIGZhbHNpZmllZCBmb3IgYGgqYCBhcmUgZXhwbGFpbmVkIGJ5CiAgICBhIHNldCBgRiog4oqGIENNLmNhdXNlc2Agb2YgYXQgbW9zdCBga2AgYWN0dWFsIGNhdXNlcywgdGhlbiBgdSog4oiIIENfa157Y2F1c2V9KEcpYC4gLS8KdGhlb3JlbSBjYXVzZV9mYXVsdF90cnV0aF9pbmNsdXNpb24KICAgIHtDTSA6IENhdXNlTW9kZWwgQyDOuX0ge3EgOiDOqSDihpIgU2V0IFV9IHttb2RlbFNwYWNlIDogU2V0IM6pfSB7UyA6IM65IOKGkiBTZXQgzql9CiAgICB7RyA6IEZpbnNldCDOuX0ge2sgOiBOYXR9IHtoU3RhciA6IM6pfSB7dVN0YXIgOiBVfQogICAgKGhtb2QgOiBoU3RhciDiiIggbW9kZWxTcGFjZSkKICAgIChodSA6IHVTdGFyIOKIiCBxIGhTdGFyKQogICAgKGhGIDog4oiDIEZTdGFyIDogRmluc2V0IEMsIEZTdGFyIOKKhiBDTS5jYXVzZXMg4oinIEZTdGFyLmNhcmQg4omkIGsg4oinCiAgICAgIHZpb2xhdGVkRXZpZGVuY2UgUyBHIGhTdGFyIOKKhiBjb3JydXB0ZWRCeSBDTSBGU3RhcikgOgogICAgdVN0YXIg4oiIIGNhdXNlRmF1bHRPdXRlclVuaXRzIENNIHEgbW9kZWxTcGFjZSBTIEcgayA6PSBieQogIHJlZmluZSBtZW1fcHJvai5tcHIg4p+oaFN0YXIsID9fLCBodeKfqQogIGV4YWN0IChjYXVzZV9mYXVsdF9pZmZfc2V0X2NvdmVyX2NhdXNlcyBDTSBtb2RlbFNwYWNlIFMgRyBrIGhTdGFyKS5tcHIg4p+oaG1vZCwgaEbin6kKCi8tLSBbRm9vdHByaW50IEV4dGVuc2lvbl0gTW9ub3RvbmljaXR5IGluIGNhdXNlIGJ1ZGdldCBga2A6IGBr4oKBIOKJpCBr4oKCIOKGkiBDX3tr4oKBfV57Y2F1c2V9IOKKhiBDX3tr4oKCfV57Y2F1c2V9YC4gLS8KdGhlb3JlbSBjYXVzZV9mYXVsdF9tb25vX2sKICAgIChDTSA6IENhdXNlTW9kZWwgQyDOuSkgKHEgOiDOqSDihpIgU2V0IFUpIChtb2RlbFNwYWNlIDogU2V0IM6pKSAoUyA6IM65IOKGkiBTZXQgzqkpCiAgICAoRyA6IEZpbnNldCDOuSkge2vigoEga+KCgiA6IE5hdH0gKGhsZSA6IGvigoEg4omkIGvigoIpIDoKICAgIGNhdXNlRmF1bHRPdXRlclVuaXRzIENNIHEgbW9kZWxTcGFjZSBTIEcga+KCgSDiioYKICAgICAgY2F1c2VGYXVsdE91dGVyVW5pdHMgQ00gcSBtb2RlbFNwYWNlIFMgRyBr4oKCIDo9IGJ5CiAgYXBwbHkgcHJval9tb25vCiAgaW50cm8gaCBoaAogIHJ3IFtjYXVzZV9mYXVsdF9pZmZfc2V0X2NvdmVyX2NhdXNlc10gYXQgaGgg4oqiCiAgcmNhc2VzIGhoIHdpdGgg4p+oaG0sIEYsIGhGQywgaGNhcmQsIGhjb3bin6kKICBleGFjdCDin6hobSwgRiwgaEZDLCBoY2FyZC50cmFucyBobGUsIGhjb3bin6kKCi8tLSBbRm9vdHByaW50IEV4dGVuc2lvbl0gKipNb25vdG9uaWNpdHkgaW4gQ2F1c2UtRGVwZW5kZW5jeSBFeHBhbnNpb24gKFNhZmUgT3Zlci1Fc3RpbWF0aW9uKSoqOgogICAgSWYgYENN4oKBLmFmZmVjdHMgYyDiioYgQ03igoIuYWZmZWN0cyBjYCAoZXZlcnkgY2F1c2UgaW4gYENN4oKCYCBjb25zZXJ2YXRpdmVseSBjb3ZlcnMgYXQgbGVhc3QKICAgIGFzIG1hbnkgZXZpZGVuY2UgaXRlbXMgYXMgaW4gYENN4oKBYCksIHRoZW4gYENfayhDTeKCgSkg4oqGIENfayhDTeKCgilgLgogICAgRGVzaWduIHJ1bGU6IFdoZW4gdW5jZXJ0YWluIHdoZXRoZXIgYSBjYXVzZSBhZmZlY3RzIGFuIGV2aWRlbmNlIGl0ZW0sICoqaW5jbHVkaW5nKiogdGhlCiAgICBsaW5rIGlzIGNvbnNlcnZhdGl2ZSAoc2FmZSksIHdoaWxlICoqb21pdHRpbmcqKiBpdCByaXNrcyBmYWxzZSBleGNsdXNpb24hIC0vCnRoZW9yZW0gY2F1c2VfZmF1bHRfbW9ub19hZmZlY3RzCiAgICB7Q03igoEgQ03igoIgOiBDYXVzZU1vZGVsIEMgzrl9IChoQyA6IENN4oKBLmNhdXNlcyDiioYgQ03igoIuY2F1c2VzKQogICAgKGhBZmYgOiDiiIAgYyDiiIggQ03igoEuY2F1c2VzLCBDTeKCgS5hZmZlY3RzIGMg4oqGIENN4oKCLmFmZmVjdHMgYykKICAgIChxIDogzqkg4oaSIFNldCBVKSAobW9kZWxTcGFjZSA6IFNldCDOqSkgKFMgOiDOuSDihpIgU2V0IM6pKSAoRyA6IEZpbnNldCDOuSkgKGsgOiBOYXQpIDoKICAgIGNhdXNlRmF1bHRPdXRlclVuaXRzIENN4oKBIHEgbW9kZWxTcGFjZSBTIEcgayDiioYKICAgICAgY2F1c2VGYXVsdE91dGVyVW5pdHMgQ03igoIgcSBtb2RlbFNwYWNlIFMgRyBrIDo9IGJ5CiAgYXBwbHkgcHJval9tb25vCiAgaW50cm8gaCBoaAogIHJ3IFtjYXVzZV9mYXVsdF9pZmZfc2V0X2NvdmVyX2NhdXNlc10gYXQgaGgg4oqiCiAgcmNhc2VzIGhoIHdpdGgg4p+oaG0sIEYsIGhGQywgaGNhcmQsIGhjb3bin6kKICByZWZpbmUg4p+oaG0sIEYsIGhGQy50cmFucyBoQywgaGNhcmQsIGhjb3YudHJhbnMgP1/in6kKICBpbnRybyBnIGhnCiAgcmNhc2VzIEZpbnNldC5tZW1fYmlVbmlvbi5tcCBoZyB3aXRoIOKfqGMsIGhjRiwgaGdh4p+pCiAgZXhhY3QgRmluc2V0Lm1lbV9iaVVuaW9uLm1wciDin6hjLCBoY0YsIGhBZmYgYyAoaEZDIGhjRikgaGdh4p+pCgplbmQgR2VuZXJhbENhdXNlRmF1bHQKCi8tISAjIyBQYXJ0IDM6IFNoYXJwIENvdW50ZXJleGFtcGxlcyAmIE5lZ2F0aXZlIFJlc3VsdHMgLS8KCi8tLSBbTmV3IENvdW50ZXJleGFtcGxlIC8gV2l0bmVzc10gKipEaXN0aW5jdCBSb290IFNvdXJjZXMgQ29ycnVwdGVkIGJ5IE9uZSBDb21tb24gQ2F1c2UqKjoKICAgIFR3byBldmlkZW5jZSByZWNvcmRzIGBn4oKALCBn4oKBYCBoYXZlICoqc3RyaWN0bHkgZGlzdGluY3Qgcm9vdCBzb3VyY2VzKiogKGByb290IDAgPSAwIOKJoCAxID0gcm9vdCAxYCwKICAgIGUuZy4sIEJMRSBiZWFjb24gbG9nIHZzIGNlbGwtdG93ZXIgbG9nKSwgeWV0IEJPVEggYXJlIGNvcnJ1cHRlZCBieSBhIHNpbmdsZSBjb21tb24gcGh5c2ljYWwKICAgIGNhdXNlIGBj4oKAID0gUGVyc29uRGV2aWNlU2VwYXJhdGlvbmAgKGBhZmZlY3RzIDAgPSB7MCwgMX1gKS4KICAgIC0gVW5kZXIgZGlzam9pbnQgcm9vdC1ncm91cCBgayA9IDFgIHRvbGVyYW5jZSAoYGdyb3VwRmF1bHRIaXN0b3JpZXNgKSwgYGgqID0gMGAgaXMgKipmYWxzZWx5IGV4Y2x1ZGVkKioKICAgICAgKDIgZGlzdGluY3Qgcm9vdHMgdmlvbGF0ZWQgPiAxKSEKICAgIC0gVW5kZXIgdGhlIG92ZXJsYXBwaW5nIGBDYXVzZU1vZGVsYCB3aXRoIGBrID0gMWAsIGBoKiA9IDBgIGlzICoqc2FmZWx5IHJldGFpbmVkKiogKDEgY2F1c2UgY292ZXJzIGJvdGgpIQogICAgVGhpcyBkaXJlY3RseSBwcm92ZXMgdGhhdCBkaXN0aW5jdCByb290IHNvdXJjZXMgZG8gTk9UIGd1YXJhbnRlZSBmYWlsdXJlIGluZGVwZW5kZW5jZS4gLS8KdGhlb3JlbSBjb3VudGVyZXhhbXBsZV9kaXN0aW5jdF9yb290c19zYW1lX2NhdXNlX2JyZWFrc19ncm91cF9mYXVsdCA6CiAgICDiiIMgKEcgOiBGaW5zZXQgKEZpbiAyKSkgKHJvb3RPZiA6IEZpbiAyIOKGkiBGaW4gMikKICAgICAgKENNIDogQ2F1c2VNb2RlbCAoRmluIDEpIChGaW4gMikpIChTIDogRmluIDIg4oaSIFNldCAoRmluIDIpKSwKICAgICAgcm9vdE9mIDAg4omgIHJvb3RPZiAxIOKIpwogICAgICAoMCA6IEZpbiAyKSDiiIkgZ3JvdXBGYXVsdEhpc3RvcmllcyBTZXQudW5pdiBTIHJvb3RPZiBHIDEg4oinCiAgICAgICgwIDogRmluIDIpIOKIiCBjYXVzZUZhdWx0SGlzdG9yaWVzIENNIFNldC51bml2IFMgRyAxIDo9IGJ5CiAgbGV0IEcgOiBGaW5zZXQgKEZpbiAyKSA6PSB7MCwgMX0KICBsZXQgcm9vdE9mIDogRmluIDIg4oaSIEZpbiAyIDo9IGZ1biBnID0+IGcKICBsZXQgQ00gOiBDYXVzZU1vZGVsIChGaW4gMSkgKEZpbiAyKSA6PSB7IGNhdXNlcyA6PSB7MH0sIGFmZmVjdHMgOj0gZnVuIF8gPT4gezAsIDF9IH0KICBsZXQgUyA6IEZpbiAyIOKGkiBTZXQgKEZpbiAyKSA6PSBmdW4gXyA9PiB7MX0KICByZWZpbmUg4p+oRywgcm9vdE9mLCBDTSwgUywgYnkgZGVjaWRlLCA/XywgP1/in6kKICDCtyBpbnRybyBobWVtCiAgICBydyBbZGlzam9pbnRfZ3JvdXBfZmF1bHRfaWZmX2dyb3VwX2NvdW50X2xlXSBhdCBobWVtCiAgICBoYXZlIGhjb3VudCA6IHZpb2xhdGVkR3JvdXBDb3VudCBTIHJvb3RPZiBHICgwIDogRmluIDIpID0gMiA6PSBieQogICAgICB1bmZvbGQgdmlvbGF0ZWRHcm91cENvdW50CiAgICAgIHRyYW5zIEcuY2FyZAogICAgICDCtyBjb25nciAxCiAgICAgICAgZXh0IGcKICAgICAgICBzaW1wIG9ubHkgW0ZpbnNldC5tZW1faW1hZ2UsIEZpbnNldC5tZW1fZmlsdGVyLCByb290T2YsIGV4aXN0c19lcV9yaWdodCwgUywKICAgICAgICAgIFNldC5tZW1fc2luZ2xldG9uX2lmZl0KICAgICAgICBjb25zdHJ1Y3RvcgogICAgICAgIMK3IHJpbnRybyDin6hoZywgX+KfqTsgZXhhY3QgaGcKICAgICAgICDCtyBpbnRybyBoZzsgZXhhY3Qg4p+oaGcsIGJ5IGRlY2lkZeKfqQogICAgICDCtyBkZWNpZGUKICAgIGhhdmUgaGxlIDo9IGhtZW0uMgogICAgcncgW2hjb3VudF0gYXQgaGxlCiAgICBleGFjdCBhYnN1cmQgaGxlIChieSBkZWNpZGUpCiAgwrcgcncgW2NhdXNlX2ZhdWx0X2lmZl9zZXRfY292ZXJfY2F1c2VzXQogICAgcmVmaW5lIOKfqFNldC5tZW1fdW5pdiAwLCB7MH0sIGJ5IGRlY2lkZSwgYnkgZGVjaWRlLCA/X+KfqQogICAgaW50cm8gZyBoZwogICAgcncgW21lbV92aW9sYXRlZEV2aWRlbmNlXSBhdCBoZwogICAgZXhhY3QgRmluc2V0Lm1lbV9iaVVuaW9uLm1wciDin6gwLCBGaW5zZXQubWVtX3NpbmdsZXRvbl9zZWxmIDAsIGhnLjHin6kKCi8tLSBbTmV3IENvdW50ZXJleGFtcGxlIC8gV2l0bmVzc10gKipNaXNzcGVjaWZpZWQgRGVwZW5kZW5jeSBHcmFwaCBFeGNsdWRlcyBUcnV0aCoqOgogICAgSWYgdGhlIHRydWUgY2F1c2UgYGPigoBgIGNvcnJ1cHRzIGB7MCwgMX1gLCBidXQgdGhlIG1vZGVsZWQgYENNX3dyb25nYCBvbWl0cyBgMWAgZnJvbQogICAgYGFmZmVjdHMgMGAgKGBhZmZlY3RzIDAgPSB7MH1gKSwgdGhlbiBgaCogPSAwYCBpcyBmYWxzZWx5IGV4Y2x1ZGVkIGV2ZW4gYXQgYGsgPSAxYC4gLS8KdGhlb3JlbSBjb3VudGVyZXhhbXBsZV9taXNzcGVjaWZpZWRfZGVwZW5kZW5jeV9leGNsdWRlc190cnV0aCA6CiAgICDiiIMgKEcgOiBGaW5zZXQgKEZpbiAyKSkgKENNX3dyb25nIDogQ2F1c2VNb2RlbCAoRmluIDEpIChGaW4gMikpIChTIDogRmluIDIg4oaSIFNldCAoRmluIDIpKSwKICAgICAgKDAgOiBGaW4gMikg4oiJIGNhdXNlRmF1bHRIaXN0b3JpZXMgQ01fd3JvbmcgU2V0LnVuaXYgUyBHIDEgOj0gYnkKICBsZXQgRyA6IEZpbnNldCAoRmluIDIpIDo9IHswLCAxfQogIGxldCBDTV93cm9uZyA6IENhdXNlTW9kZWwgKEZpbiAxKSAoRmluIDIpIDo9IHsgY2F1c2VzIDo9IHswfSwgYWZmZWN0cyA6PSBmdW4gXyA9PiB7MH0gfQogIGxldCBTIDogRmluIDIg4oaSIFNldCAoRmluIDIpIDo9IGZ1biBfID0+IHsxfQogIHJlZmluZSDin6hHLCBDTV93cm9uZywgUywgP1/in6kKICBydyBbY2F1c2VfZmF1bHRfaWZmX3NldF9jb3Zlcl9jYXVzZXNdCiAgcmludHJvIOKfqF8sIEYsIGhGQywgXywgaGNvduKfqQogIGhhdmUgaDEgOiAoMSA6IEZpbiAyKSDiiIggdmlvbGF0ZWRFdmlkZW5jZSBTIEcgKDAgOiBGaW4gMikgOj0gYnkKICAgIHJ3IFttZW1fdmlvbGF0ZWRFdmlkZW5jZV0KICAgIGV4YWN0IOKfqGJ5IGRlY2lkZSwgYnkgc2ltcCBbU13in6kKICBoYXZlIGhjb3IgOj0gaGNvdiBoMQogIHJjYXNlcyBGaW5zZXQubWVtX2JpVW5pb24ubXAgaGNvciB3aXRoIOKfqGMsIF8sIGhjMeKfqQogIHNpbXAgW0NNX3dyb25nXSBhdCBoYzEKCi8tLSBbTmV3IENvdW50ZXJleGFtcGxlIC8gV2l0bmVzc10gKipVbmJvdW5kZWQgRmF1bHRzIFRyaXZpYWxpemUgdGhlIE91dGVyIFNldCoqOgogICAgSWYgdGhlIGZhdWx0IGJ1ZGdldCBga2AgaXMgYXQgbGVhc3QgYHxDTS5jYXVzZXN8YCBhbmQgZXZlcnkgZXZpZGVuY2UgaXRlbSBpbiBgR2AgaXMKICAgIGNvdmVyZWQgYnkgc29tZSBjYXVzZSBpbiBgQ00uY2F1c2VzYCwgdGhlbiBgSF9rXntjYXVzZX0oRykgPSDOqV9NYCDigJQgcHJvdmluZyB0aGF0CiAgICAqKm5vIG5vbi10cml2aWFsIGV4Y2x1c2lvbiBpcyBwb3NzaWJsZSB3aXRob3V0IGFuIGV4cGxpY2l0IGZhdWx0IGJvdW5kIGBrYCoqLiAtLwp0aGVvcmVtIGNvdW50ZXJleGFtcGxlX3VuYm91bmRlZF9mYXVsdHNfdHJpdmlhbGl6ZXNfb3V0ZXJfc2V0CiAgICB7zqkgQyDOuSA6IFR5cGUqfSBbRGVjaWRhYmxlRXEgQ10gW0RlY2lkYWJsZUVxIM65XQogICAgKENNIDogQ2F1c2VNb2RlbCBDIM65KSAobW9kZWxTcGFjZSA6IFNldCDOqSkgKFMgOiDOuSDihpIgU2V0IM6pKSAoRyA6IEZpbnNldCDOuSkKICAgIChoQWxsQ292ZXJlZCA6IEcg4oqGIGNvcnJ1cHRlZEJ5IENNIENNLmNhdXNlcykgOgogICAgY2F1c2VGYXVsdEhpc3RvcmllcyBDTSBtb2RlbFNwYWNlIFMgRyBDTS5jYXVzZXMuY2FyZCA9IG1vZGVsU3BhY2UgOj0gYnkKICBleHQgaAogIHJ3IFtjYXVzZV9mYXVsdF9pZmZfc2V0X2NvdmVyX2NhdXNlc10KICBjb25zdHJ1Y3RvcgogIMK3IGV4YWN0IEFuZC5sZWZ0CiAgwrcgaW50cm8gaG0KICAgIHJlZmluZSDin6hobSwgQ00uY2F1c2VzLCBGaW5zZXQuU3Vic2V0LnJmbCwgbGVfcmZsLCA/X+KfqQogICAgaW50cm8gZyBoZwogICAgcncgW21lbV92aW9sYXRlZEV2aWRlbmNlXSBhdCBoZwogICAgZXhhY3QgaEFsbENvdmVyZWQgaGcuMQoKZW5kIEZvb3RwcmludFdlZnRNYXRoLlBoYXNlMi5Db21tb25DYXVzZUZhdWx0cwo=
+import Mathlib.Data.Set.Basic
+import Mathlib.Data.Finset.Basic
+import Mathlib.Data.Finset.Card
+import Mathlib.Data.Finset.Image
+import FootprintWeftMath.Basic
+
+/-!
+# Phase 2 / Research 2: Generalized Common-Cause & Group Fault Models
+
+Addresses Issue #190 (Comment 7807486798) critique of Phase 1 Theme E:
+1. Explicitly distinguishes **per-history** violation counting (`O(|G|)`) from **full history
+   space** search (`O(|Ω|·|G|)` for explicit enumeration).
+2. Explicitly separates:
+   - Record-level faults (`recordFault`)
+   - Disjoint root-source / group faults (`groupFault` via `groupOf : ι → GId`)
+   - **Overlapping Common-Cause / Hypergraph Faults** (`CauseModel`, where a single physical
+     cause like `PersonDeviceSeparation` or `ClockDrift` can corrupt evidence across MULTIPLE
+     distinct root sources, and one evidence item can be vulnerable to multiple causes!).
+   - Unbounded / unknown faults (`k ≥ |Causes|`).
+3. Proves:
+   - `disjoint_group_fault_iff_group_count_le`: Exact `O(|G|)` per-history counting generalizes
+     precisely to **disjoint** failure groups!
+   - `cause_fault_iff_set_cover_causes`: Under overlapping common causes, membership is
+     **exact Set Cover / Hitting Set** over causes (explaining mathematically why simple
+     counting breaks when causes overlap!).
+   - `counterexample_distinct_roots_same_cause_breaks_group_fault`: Even when two evidence
+     records have **distinct root sources**, a single shared physical cause breaks `k = 1`
+     root-group fault tolerance!
+   - `counterexample_misspecified_dependency_excludes_truth`: Under-specifying `affects`
+     causes false exclusion of `u*`.
+   - `counterexample_unbounded_faults_trivializes_outer_set`: Without a fault budget bound,
+     `H_k = Ω_M` (no exclusion is possible).
+
+## Epistemic Classification
+- **Known Theorem Application**: Hitting-Set / Set-Cover characterization of minimal diagnoses
+  (Reiter 1987).
+- **Footprint Extension**: Formalizing `CauseModel` (bipartite hypergraph between physical
+  causes and evidence records) and separating disjoint-group vs overlapping-cause models.
+- **New Proposition / Theorem**:
+  1. `disjoint_group_fault_iff_group_count_le`: Exact group-violation counting equivalence.
+  2. `cause_fault_iff_set_cover_causes`: Exact Set Cover equivalence for overlapping causes.
+  3. `cause_fault_truth_inclusion` & `cause_fault_mono_k`.
+- **New Counterexample / Witness**:
+  1. `counterexample_distinct_roots_same_cause_breaks_group_fault`
+  2. `counterexample_misspecified_dependency_excludes_truth`
+  3. `counterexample_unbounded_faults_trivializes_outer_set`
+-/
+
+namespace FootprintWeftMath.Phase2.CommonCauseFaults
+
+open FootprintWeftMath
+
+/-! ## Part 1: Disjoint Group-Fault Model (Exact `O(|G|)` Counting Per Fixed History) -/
+
+section DisjointGroupFault
+
+variable {Ω U ι GId : Type*} [DecidableEq ι] [DecidableEq GId]
+
+/-- Disjoint group-fault consistent history set:
+    at most `k` distinct groups `F : Finset GId` may fail, invalidating all evidence `g ∈ G`
+    whose `groupOf g ∈ F`. -/
+def groupFaultHistories (modelSpace : Set Ω) (S : ι → Set Ω) (groupOf : ι → GId)
+    (G : Finset ι) (k : Nat) : Set Ω :=
+  {h ∈ modelSpace |
+    ∃ F : Finset GId, F.card ≤ k ∧ ∀ g ∈ G, groupOf g ∉ F → h ∈ S g}
+
+/-- Count of distinct groups in `G` containing at least one violated evidence item for `h`. -/
+noncomputable def violatedGroupCount (S : ι → Set Ω) (groupOf : ι → GId)
+    (G : Finset ι) (h : Ω) : Nat := by
+  classical
+  exact ((G.filter (fun g => h ∉ S g)).image groupOf).card
+
+/-- [New Proposition] **Exact Disjoint-Group Counting Equivalence**:
+    When failure groups are disjoint (each evidence item belongs to exactly one independent
+    group `groupOf g`), `h ∈ H_k^{group}(G)` iff `h ∈ Ω_M` and the number of distinct
+    violated groups is `≤ k`.
+    - Complexity note: `O(|G|)` **per fixed history `h`** (not for searching all of `Ω`!). -/
+theorem disjoint_group_fault_iff_group_count_le
+    (modelSpace : Set Ω) (S : ι → Set Ω) (groupOf : ι → GId)
+    (G : Finset ι) (k : Nat) (h : Ω) :
+    h ∈ groupFaultHistories modelSpace S groupOf G k ↔
+      h ∈ modelSpace ∧ violatedGroupCount S groupOf G h ≤ k := by
+  classical
+  simp only [groupFaultHistories, violatedGroupCount, Set.mem_ofPred_eq]
+  constructor
+  · rintro ⟨hm, F, hFcard, hsat⟩
+    refine ⟨hm, ?_⟩
+    have hsub : (G.filter (fun g => h ∉ S g)).image groupOf ⊆ F := by
+      intro gid hgid
+      rcases Finset.mem_image.mp hgid with ⟨g, hg, rfl⟩
+      rw [Finset.mem_filter] at hg
+      by_contra hnotF
+      exact hg.2 (hsat g hg.1 hnotF)
+    exact (Finset.card_le_card hsub).trans hFcard
+  · rintro ⟨hm, hcard⟩
+    refine ⟨hm, (G.filter (fun g => h ∉ S g)).image groupOf, hcard, ?_⟩
+    intro g hg hnotImg
+    by_contra hnotS
+    apply hnotImg
+    exact Finset.mem_image.mpr ⟨g, Finset.mem_filter.mpr ⟨hg, hnotS⟩, rfl⟩
+
+end DisjointGroupFault
+
+/-! ## Part 2: General Overlapping Common-Cause Model (`CauseModel`) -/
+
+/-- A general **Common-Cause Fault Model** over evidence IDs `ι` and failure causes `C`:
+    - `causes`: finite universe of modeled failure causes (e.g. `PersonDeviceSeparation`,
+      `ClockDrift`, `SensorOutage`, `RelayBug`).
+    - `affects c`: finite set of evidence items that cause `c` can corrupt when `c` occurs.
+    Note: `affects c₁` and `affects c₂` may overlap arbitrarily, and a single `c` may span
+    multiple distinct root sources! -/
+structure CauseModel (C ι : Type*) where
+  causes : Finset C
+  affects : C → Finset ι
+
+section GeneralCauseFault
+
+variable {Ω U C ι : Type*} [DecidableEq C] [DecidableEq ι]
+
+/-- Set of evidence items corrupted by a subset of active causes `F ⊆ M.causes`. -/
+def corruptedBy (CM : CauseModel C ι) (F : Finset C) : Finset ι :=
+  F.biUnion CM.affects
+
+/-- `k`-cause-fault-tolerant consistent history set:
+    `h ∈ H_k^{cause}(G)` iff `h ∈ Ω_M` and there exists a subset `F ⊆ CM.causes` of at most
+    `k` active causes such that every evidence item `g ∈ G` NOT corrupted by `F` holds for `h`. -/
+def causeFaultHistories (CM : CauseModel C ι) (modelSpace : Set Ω) (S : ι → Set Ω)
+    (G : Finset ι) (k : Nat) : Set Ω :=
+  {h ∈ modelSpace |
+    ∃ F : Finset C, F ⊆ CM.causes ∧ F.card ≤ k ∧
+      ∀ g ∈ G, g ∉ corruptedBy CM F → h ∈ S g}
+
+/-- `k`-cause-fault-tolerant outer confirmation-unit set `C_k^{cause}(G)`. -/
+def causeFaultOuterUnits (CM : CauseModel C ι) (q : Ω → Set U) (modelSpace : Set Ω)
+    (S : ι → Set Ω) (G : Finset ι) (k : Nat) : Set U :=
+  proj q (causeFaultHistories CM modelSpace S G k)
+
+/-- Set of evidence items in `G` falsified by history `h`. -/
+noncomputable def violatedEvidence (S : ι → Set Ω) (G : Finset ι) (h : Ω) : Finset ι := by
+  classical
+  exact G.filter (fun g => h ∉ S g)
+
+lemma mem_violatedEvidence {S : ι → Set Ω} {G : Finset ι} {h : Ω} {g : ι} :
+    g ∈ violatedEvidence S G h ↔ g ∈ G ∧ h ∉ S g := by
+  classical
+  simp [violatedEvidence]
+
+/-- [New Proposition] **Exact Set-Cover / Hitting-Set Equivalence for Overlapping Causes**:
+    `h ∈ H_k^{cause}(G)` iff `h ∈ Ω_M` and the violated evidence set `V(h) = {g ∈ G | h ∉ S g}`
+    is covered by at most `k` causes `F ⊆ CM.causes` (`V(h) ⊆ ⋃_{c ∈ F} affects c`).
+    Mathematical consequence: When causes overlap, per-history membership is an exact
+    **Set Cover** problem of budget `k`, NOT a simple record or group count! -/
+theorem cause_fault_iff_set_cover_causes
+    (CM : CauseModel C ι) (modelSpace : Set Ω) (S : ι → Set Ω)
+    (G : Finset ι) (k : Nat) (h : Ω) :
+    h ∈ causeFaultHistories CM modelSpace S G k ↔
+      h ∈ modelSpace ∧
+      ∃ F : Finset C, F ⊆ CM.causes ∧ F.card ≤ k ∧
+        violatedEvidence S G h ⊆ corruptedBy CM F := by
+  classical
+  simp only [causeFaultHistories, violatedEvidence, Set.mem_ofPred_eq]
+  constructor
+  · rintro ⟨hm, F, hFC, hcard, hsat⟩
+    refine ⟨hm, F, hFC, hcard, ?_⟩
+    intro g hg
+    rw [Finset.mem_filter] at hg
+    by_contra hnotCor
+    exact hg.2 (hsat g hg.1 hnotCor)
+  · rintro ⟨hm, F, hFC, hcard, hcov⟩
+    refine ⟨hm, F, hFC, hcard, ?_⟩
+    intro g hg hnotCor
+    by_contra hnotS
+    exact hnotCor (hcov (Finset.mem_filter.mpr ⟨hg, hnotS⟩))
+
+/-- [Footprint Extension] **Cause-Fault Truth Inclusion**:
+    If `h* ∈ Ω_M`, `u* ∈ q h*`, and all evidence items falsified for `h*` are explained by
+    a set `F* ⊆ CM.causes` of at most `k` actual causes, then `u* ∈ C_k^{cause}(G)`. -/
+theorem cause_fault_truth_inclusion
+    {CM : CauseModel C ι} {q : Ω → Set U} {modelSpace : Set Ω} {S : ι → Set Ω}
+    {G : Finset ι} {k : Nat} {hStar : Ω} {uStar : U}
+    (hmod : hStar ∈ modelSpace)
+    (hu : uStar ∈ q hStar)
+    (hF : ∃ FStar : Finset C, FStar ⊆ CM.causes ∧ FStar.card ≤ k ∧
+      violatedEvidence S G hStar ⊆ corruptedBy CM FStar) :
+    uStar ∈ causeFaultOuterUnits CM q modelSpace S G k := by
+  refine mem_proj.mpr ⟨hStar, ?_, hu⟩
+  exact (cause_fault_iff_set_cover_causes CM modelSpace S G k hStar).mpr ⟨hmod, hF⟩
+
+/-- [Footprint Extension] Monotonicity in cause budget `k`: `k₁ ≤ k₂ → C_{k₁}^{cause} ⊆ C_{k₂}^{cause}`. -/
+theorem cause_fault_mono_k
+    (CM : CauseModel C ι) (q : Ω → Set U) (modelSpace : Set Ω) (S : ι → Set Ω)
+    (G : Finset ι) {k₁ k₂ : Nat} (hle : k₁ ≤ k₂) :
+    causeFaultOuterUnits CM q modelSpace S G k₁ ⊆
+      causeFaultOuterUnits CM q modelSpace S G k₂ := by
+  apply proj_mono
+  intro h hh
+  rw [cause_fault_iff_set_cover_causes] at hh ⊢
+  rcases hh with ⟨hm, F, hFC, hcard, hcov⟩
+  exact ⟨hm, F, hFC, hcard.trans hle, hcov⟩
+
+/-- [Footprint Extension] **Monotonicity in Cause-Dependency Expansion (Safe Over-Estimation)**:
+    If `CM₁.affects c ⊆ CM₂.affects c` (every cause in `CM₂` conservatively covers at least
+    as many evidence items as in `CM₁`), then `C_k(CM₁) ⊆ C_k(CM₂)`.
+    Design rule: When uncertain whether a cause affects an evidence item, **including** the
+    link is conservative (safe), while **omitting** it risks false exclusion! -/
+theorem cause_fault_mono_affects
+    {CM₁ CM₂ : CauseModel C ι} (hC : CM₁.causes ⊆ CM₂.causes)
+    (hAff : ∀ c ∈ CM₁.causes, CM₁.affects c ⊆ CM₂.affects c)
+    (q : Ω → Set U) (modelSpace : Set Ω) (S : ι → Set Ω) (G : Finset ι) (k : Nat) :
+    causeFaultOuterUnits CM₁ q modelSpace S G k ⊆
+      causeFaultOuterUnits CM₂ q modelSpace S G k := by
+  apply proj_mono
+  intro h hh
+  rw [cause_fault_iff_set_cover_causes] at hh ⊢
+  rcases hh with ⟨hm, F, hFC, hcard, hcov⟩
+  refine ⟨hm, F, hFC.trans hC, hcard, hcov.trans ?_⟩
+  intro g hg
+  rcases Finset.mem_biUnion.mp hg with ⟨c, hcF, hga⟩
+  exact Finset.mem_biUnion.mpr ⟨c, hcF, hAff c (hFC hcF) hga⟩
+
+end GeneralCauseFault
+
+/-! ## Part 3: Sharp Counterexamples & Negative Results -/
+
+/-- [New Counterexample / Witness] **Distinct Root Sources Corrupted by One Common Cause**:
+    Two evidence records `g₀, g₁` have **strictly distinct root sources** (`root 0 = 0 ≠ 1 = root 1`,
+    e.g., BLE beacon log vs cell-tower log), yet BOTH are corrupted by a single common physical
+    cause `c₀ = PersonDeviceSeparation` (`affects 0 = {0, 1}`).
+    - Under disjoint root-group `k = 1` tolerance (`groupFaultHistories`), `h* = 0` is **falsely excluded**
+      (2 distinct roots violated > 1)!
+    - Under the overlapping `CauseModel` with `k = 1`, `h* = 0` is **safely retained** (1 cause covers both)!
+    This directly proves that distinct root sources do NOT guarantee failure independence. -/
+theorem counterexample_distinct_roots_same_cause_breaks_group_fault :
+    ∃ (G : Finset (Fin 2)) (rootOf : Fin 2 → Fin 2)
+      (CM : CauseModel (Fin 1) (Fin 2)) (S : Fin 2 → Set (Fin 2)),
+      rootOf 0 ≠ rootOf 1 ∧
+      (0 : Fin 2) ∉ groupFaultHistories Set.univ S rootOf G 1 ∧
+      (0 : Fin 2) ∈ causeFaultHistories CM Set.univ S G 1 := by
+  let G : Finset (Fin 2) := {0, 1}
+  let rootOf : Fin 2 → Fin 2 := fun g => g
+  let CM : CauseModel (Fin 1) (Fin 2) := { causes := {0}, affects := fun _ => {0, 1} }
+  let S : Fin 2 → Set (Fin 2) := fun _ => {1}
+  refine ⟨G, rootOf, CM, S, by decide, ?_, ?_⟩
+  · intro hmem
+    rw [disjoint_group_fault_iff_group_count_le] at hmem
+    have hcount : violatedGroupCount S rootOf G (0 : Fin 2) = 2 := by
+      unfold violatedGroupCount
+      trans G.card
+      · congr 1
+        ext g
+        simp only [Finset.mem_image, Finset.mem_filter, rootOf, exists_eq_right, S,
+          Set.mem_singleton_iff]
+        constructor
+        · rintro ⟨hg, _⟩; exact hg
+        · intro hg; exact ⟨hg, by decide⟩
+      · decide
+    have hle := hmem.2
+    rw [hcount] at hle
+    exact absurd hle (by decide)
+  · rw [cause_fault_iff_set_cover_causes]
+    refine ⟨Set.mem_univ 0, {0}, by decide, by decide, ?_⟩
+    intro g hg
+    rw [mem_violatedEvidence] at hg
+    exact Finset.mem_biUnion.mpr ⟨0, Finset.mem_singleton_self 0, hg.1⟩
+
+/-- [New Counterexample / Witness] **Misspecified Dependency Graph Excludes Truth**:
+    If the true cause `c₀` corrupts `{0, 1}`, but the modeled `CM_wrong` omits `1` from
+    `affects 0` (`affects 0 = {0}`), then `h* = 0` is falsely excluded even at `k = 1`. -/
+theorem counterexample_misspecified_dependency_excludes_truth :
+    ∃ (G : Finset (Fin 2)) (CM_wrong : CauseModel (Fin 1) (Fin 2)) (S : Fin 2 → Set (Fin 2)),
+      (0 : Fin 2) ∉ causeFaultHistories CM_wrong Set.univ S G 1 := by
+  let G : Finset (Fin 2) := {0, 1}
+  let CM_wrong : CauseModel (Fin 1) (Fin 2) := { causes := {0}, affects := fun _ => {0} }
+  let S : Fin 2 → Set (Fin 2) := fun _ => {1}
+  refine ⟨G, CM_wrong, S, ?_⟩
+  rw [cause_fault_iff_set_cover_causes]
+  rintro ⟨_, F, hFC, _, hcov⟩
+  have h1 : (1 : Fin 2) ∈ violatedEvidence S G (0 : Fin 2) := by
+    rw [mem_violatedEvidence]
+    exact ⟨by decide, by simp [S]⟩
+  have hcor := hcov h1
+  rcases Finset.mem_biUnion.mp hcor with ⟨c, _, hc1⟩
+  simp [CM_wrong] at hc1
+
+/-- [New Counterexample / Witness] **Unbounded Faults Trivialize the Outer Set**:
+    If the fault budget `k` is at least `|CM.causes|` and every evidence item in `G` is
+    covered by some cause in `CM.causes`, then `H_k^{cause}(G) = Ω_M` — proving that
+    **no non-trivial exclusion is possible without an explicit fault bound `k`**. -/
+theorem counterexample_unbounded_faults_trivializes_outer_set
+    {Ω C ι : Type*} [DecidableEq C] [DecidableEq ι]
+    (CM : CauseModel C ι) (modelSpace : Set Ω) (S : ι → Set Ω) (G : Finset ι)
+    (hAllCovered : G ⊆ corruptedBy CM CM.causes) :
+    causeFaultHistories CM modelSpace S G CM.causes.card = modelSpace := by
+  ext h
+  rw [cause_fault_iff_set_cover_causes]
+  constructor
+  · exact And.left
+  · intro hm
+    refine ⟨hm, CM.causes, Finset.Subset.rfl, le_rfl, ?_⟩
+    intro g hg
+    rw [mem_violatedEvidence] at hg
+    exact hAllCovered hg.1
+
+end FootprintWeftMath.Phase2.CommonCauseFaults
