@@ -1,1 +1,179 @@
-aW1wb3J0IE1hdGhsaWIuQWxnZWJyYS5SaW5nLkRlZnMKaW1wb3J0IE1hdGhsaWIuRGF0YS5GaW5zZXQuQmFzaWMKaW1wb3J0IEZvb3RwcmludFdlZnRNYXRoLkJhc2ljCgovLSEKIyBUaGVtZSBGOiBQcm9vZi1DYXJyeWluZyBFeGNsdXNpb24gJiBEdWFsIFByb3ZlbmFuY2UgU2VtaXJpbmdzIChSZXNvbHZpbmcgTkVYLTYpCgpGb3JtYWxpemVzIFJlc2VhcmNoIFF1ZXN0aW9uIEYgYW5kIElzc3VlICMxOTAgTkVYLTYgLyBQcm9wb3NhbCBSLUE6CjEuICoqTkVYLTYgRm9ybWFsIFByb29mKio6IEluIEFOWSBgU2VtaXJpbmcgS2AsIHplcm8tYWJzb3JwdGlvbiAoYGEgKiAwID0gMGApIHN0cnVjdHVyYWxseQogICBkZXN0cm95cyBleGNsdXNpb24gcHJvdmVuYW5jZSB3aGVuIGFuIGV4Y2x1ZGVkIGJyYW5jaCBpcyBhbm5vdGF0ZWQgd2l0aCBgMGAuCjIuICoqRHVhbCBQcm92ZW5hbmNlIGAocG9zLCBuZWcpYCoqOiBTZXBhcmF0ZXMgcG9zaXRpdmUgc3VwcG9ydCBwcm92ZW5hbmNlIGZyb20gbmVnYXRpdmUKICAgZXhjbHVzaW9uIHByb3ZlbmFuY2Ugc28gZXhjbHVkZWQgY2FuZGlkYXRlcyByZXRhaW4gdGhlaXIgZnVsbCByZWZ1dGF0aW9uIHdpdG5lc3MuCjMuICoqUHJvb2YtQ2FycnlpbmcgRXhjbHVzaW9uIChgRXhjbHVzaW9uQ2VydGAgKyBJbmRlcGVuZGVudCBWZXJpZmllcikqKjoKICAgRXZlcnkgZXhjbHVzaW9uIG9mIGEgY29uZmlybWF0aW9uIHVuaXQgYHVgIGZyb20gYENfYWxnYCBtdXN0IGNhcnJ5IGFuIGV4cGxpY2l0LAogICBtYWNoaW5lLWNoZWNrYWJsZSBjZXJ0aWZpY2F0ZSBgY2VydGAgd2l0bmVzc2luZyB3aHkgZXZlcnkgaGlzdG9yeSBgaCDiiIggzqlfZmluYCBjb3ZlcmluZyBgdWAKICAgaXMgZmFsc2lmaWVkIGJ5IGFuIGFkbWlzc2libGUgZXZpZGVuY2UgaXRlbSBpbiBgRWAuCjQuICoqRmFpbC1TYWZlIFJldGVudGlvbiBUaGVvcmVtKio6IEV2ZW4gaWYgdGhlIHVwc3RyZWFtIHNvbHZlciBpcyBjb21wbGV0ZWx5IHVudHJ1c3RlZCwKICAgaGV1cmlzdGljLCBvciBidWdneSwgcmV0YWluaW5nIGV2ZXJ5IHVuaXQgbGFja2luZyBhIHZlcmlmaWVkIGBFeGNsdXNpb25DZXJ0YCBndWFyYW50ZWVzCiAgIGBDKihFKSDiioYgQ192ZXJpZmllZGAgd2l0aCB6ZXJvIGZhbHNlIGV4Y2x1c2lvbnMhCgojIyBFcGlzdGVtaWMgQ2xhc3NpZmljYXRpb24KLSAqKktub3duIFRoZW9yZW0gQXBwbGljYXRpb24qKjogWmVyby1hYnNvcnB0aW9uIGBhICogMCA9IDBgIGluIGFueSBgU2VtaXJpbmcgS2AgKGFsZ2VicmEpLAogIGFuZCB0aGUgUHJvb2YtQ2FycnlpbmcgQ29kZSAvIGNlcnRpZnlpbmctYWxnb3JpdGhtIHBhcmFkaWdtIChOZWN1bGEgMTk5NzsgTWNDb25uZWxsIGV0IGFsLiAyMDExKS4KLSAqKkZvb3RwcmludCBFeHRlbnNpb24qKjogRm9ybWFsaXppbmcgTkVYLTYgZGlyZWN0bHkgYXMgYSBub24taW5qZWN0aXZpdHkgLyBlcmFzdXJlIHRoZW9yZW0KICBmb3IgcG9zaXRpdmUgcHJvdmVuYW5jZSBzZW1pcmluZ3MsIGludHJvZHVjaW5nIGBEdWFsUHJvdmVuYW5jZWAsIGFuZCBkZWZpbmluZyBhbiBleHBsaWNpdAogIGRlY2lkYWJsZSBgRXhjbHVzaW9uQ2VydGAgKyBgdmVyaWZ5RXhjbHVzaW9uYCBmb3IgRm9vdHByaW50IGNvbmZpcm1hdGlvbiB1bml0cy4KLSAqKk5ldyBQcm9wb3NpdGlvbiAvIFRoZW9yZW0qKjoKICAxLiBgbmV4Nl9zZW1pcmluZ196ZXJvX2Fic29ycHRpb25fZXJhc2VzX2V4Y2x1c2lvbl9wcm92ZW5hbmNlYDogR2VuZXJhbCBhbGdlYnJhaWMgcHJvb2YKICAgICB0aGF0IGFueSB0d28gZGlzdGluY3QgcHJvdmVuYW5jZSBhbm5vdGF0aW9ucyBgcOKCgSDiiaAgcOKCgmAgY29sbGFwc2UgaWRlbnRpY2FsbHkgdW5kZXIgYCogMGAuCiAgMi4gYHZlcmlmeUV4Y2x1c2lvbl9zb3VuZGA6IGB2ZXJpZnlFeGNsdXNpb24gzqlfZmluIHEgc2F0IEUgdSBjZXJ0ID0gdHJ1ZSDihpIgdSDiiIkgQypfZmluKEUpYC4KICAzLiBgcHJvb2ZDYXJyeWluZ19mYWlsc2FmZV9yZXRlbnRpb25gOiBGb3IgQU5ZIHVudHJ1c3RlZCBzb2x2ZXIsIGBDKl9maW4oRSkg4oqGIENfdmVyaWZpZWRgLgotICoqTmV3IENvdW50ZXJleGFtcGxlIC8gV2l0bmVzcyoqOgogIDEuIGB3aXRuZXNzX2R1YWxfcHJvdmVuYW5jZV9wcmVzZXJ2ZXNfZGlzdGluY3RfZXhjbHVzaW9uc2A6IER1YWwgcHJvdmVuYW5jZSBgKHBvcywgbmVnKWAKICAgICBkaXN0aW5ndWlzaGVzIHR3byBkaXN0aW5jdCBleGNsdXNpb24gY2F1c2VzIGV2ZW4gd2hlbiBgcG9zID0gMGAuCiAgMi4gYHdpdG5lc3NfZm9yZ2VkX2NlcnRfcmVqZWN0ZWRfYW5kX3RydXRoX3JldGFpbmVkYDogQSBmb3JnZWQvaW52YWxpZCBjZXJ0aWZpY2F0ZSBmcm9tCiAgICAgYSBidWdneSBzb2x2ZXIgaXMgcmVqZWN0ZWQgYnkgYHZlcmlmeUV4Y2x1c2lvbmAsIGtlZXBpbmcgYHUqYCBzYWZlbHkgaW4gYENfdmVyaWZpZWRgLgotLwoKbmFtZXNwYWNlIEZvb3RwcmludFdlZnRNYXRoLkFkdmFuY2VkLlRoZW1lRgoKb3BlbiBGb290cHJpbnRXZWZ0TWF0aAoKLy0hICMjIFBhcnQgMTogRm9ybWFsIFByb29mIG9mIE5FWC02IChaZXJvLUFic29ycHRpb24gRXJhc3VyZSBpbiBQb3NpdGl2ZSBTZW1pcmluZ3MpIC0vCgovLS0gW0Zvb3RwcmludCBFeHRlbnNpb24gLyBORVgtNiBGb3JtYWxpemF0aW9uXQogICAgSW4gQU5ZIHNlbWlyaW5nIGBLYCwgbXVsdGlwbHlpbmcgYW55IHR3byBkaXN0aW5jdCBwcm92ZW5hbmNlIHRhZ3MgYHDigoEg4omgIHDigoJgIGJ5IHRoZQogICAgZXhjbHVzaW9uL2FubmloaWxhdGlvbiB2YWx1ZSBgMGAgeWllbGRzIGBw4oKBICogMCA9IHDigoIgKiAwID0gMGAgKGFuZCBgMCAqIHDigoEgPSAwICogcOKCgiA9IDBgKS4KICAgIFRoZXJlZm9yZSwgYSBzdGFuZGFyZCBzaW5nbGUtY2hhbm5lbCBwb3NpdGl2ZSBwcm92ZW5hbmNlIHNlbWlyaW5nIChHcmVlbiBldCBhbC4gMjAwNykKICAgIGNhbm5vdCBwcmVzZXJ2ZSAqd2hpY2gqIGV2aWRlbmNlIGNhdXNlZCBhIGNhbmRpZGF0ZSB0byBiZSBleGNsdWRlZCBvbmNlIGl0cyBwb3NpdGl2ZQogICAgc3VwcG9ydCBiZWNvbWVzIGAwYC4gLS8KdGhlb3JlbSBuZXg2X3NlbWlyaW5nX3plcm9fYWJzb3JwdGlvbl9lcmFzZXNfZXhjbHVzaW9uX3Byb3ZlbmFuY2UKICAgIHtLIDogVHlwZSp9IFtTZW1pcmluZyBLXSAocOKCgSBw4oKCIDogSykgOgogICAgcOKCgSAqICgwIDogSykgPSBw4oKCICogKDAgOiBLKSDiiKcgKDAgOiBLKSAqIHDigoEgPSAoMCA6IEspICogcOKCgiA6PSBieQogIHNpbXAKCi8tLSBEdWFsIFByb3ZlbmFuY2UgYChwb3MsIG5lZylgIG92ZXIgYSBzZW1pcmluZyBgS2AgKHJlc29sdmluZyBORVgtNik6CiAgICAtIGBwb3NgOiBwb3NpdGl2ZSBzdXBwb3J0IHByb3ZlbmFuY2UgKGZvciBjYW5kaWRhdGUgaW5jbHVzaW9uKQogICAgLSBgbmVnYDogbmVnYXRpdmUgcmVmdXRhdGlvbiBwcm92ZW5hbmNlIChmb3IgY2FuZGlkYXRlIGV4Y2x1c2lvbiDigJQgTkVWRVIgYW5uaWhpbGF0ZWQKICAgICAgd2hlbiBgcG9zID0gMGApLiAtLwpzdHJ1Y3R1cmUgRHVhbFByb3ZlbmFuY2UgKEsgOiBUeXBlKikgd2hlcmUKICBwb3MgOiBLCiAgbmVnIDogSwogIGRlcml2aW5nIERlY2lkYWJsZUVxLCBSZXByCgovLS0gU2VxdWVudGlhbCBjb25qdW5jdGlvbiBpbiBEdWFsIFByb3ZlbmFuY2U6CiAgICBwb3NpdGl2ZSBzdXBwb3J0IG11bHRpcGxpZXMgKGBhLnBvcyAqIGIucG9zYCksIHdoaWxlIG5lZ2F0aXZlIHJlZnV0YXRpb24gKmFjY3VtdWxhdGVzKgogICAgYWRkaXRpdmVseSAoYGEubmVnICsgYi5uZWdgKSwgc28gYW4gZXhjbHVzaW9uIHJlYXNvbiBpcyBuZXZlciBlcmFzZWQgYnkgYHBvcyA9IDBgLiAtLwpkZWYgRHVhbFByb3ZlbmFuY2UuY29uaiB7SyA6IFR5cGUqfSBbTXVsIEtdIFtBZGQgS10KICAgIChhIGIgOiBEdWFsUHJvdmVuYW5jZSBLKSA6IER1YWxQcm92ZW5hbmNlIEsgd2hlcmUKICBwb3MgOj0gYS5wb3MgKiBiLnBvcwogIG5lZyA6PSBhLm5lZyArIGIubmVnCgovLS0gW05ldyBDb3VudGVyZXhhbXBsZSAvIFdpdG5lc3NdIFVubGlrZSBhIHNpbmdsZSBzZW1pcmluZywgYER1YWxQcm92ZW5hbmNlYCBwcmVzZXJ2ZXMKICAgIGRpc3RpbmN0IGV4Y2x1c2lvbiByZWFzb25zIGBy4oKBIOKJoCBy4oKCYCBldmVuIHdoZW4gcG9zaXRpdmUgc3VwcG9ydCBpcyBgMGAuIC0vCnRoZW9yZW0gd2l0bmVzc19kdWFsX3Byb3ZlbmFuY2VfcHJlc2VydmVzX2Rpc3RpbmN0X2V4Y2x1c2lvbnMgOgogICAg4oiDIChk4oKBIGTigoIgOiBEdWFsUHJvdmVuYW5jZSBOYXQpLAogICAgICBk4oKBLnBvcyA9IDAg4oinIGTigoIucG9zID0gMCDiiKcgZOKCgSDiiaAgZOKCgiDiiKcKICAgICAgKER1YWxQcm92ZW5hbmNlLmNvbmog4p+oMSwgMOKfqSBk4oKBKS5uZWcg4omgIChEdWFsUHJvdmVuYW5jZS5jb25qIOKfqDEsIDDin6kgZOKCgikubmVnIDo9IGJ5CiAgcmVmaW5lIOKfqOKfqDAsIDHin6ksIOKfqDAsIDLin6ksIHJmbCwgcmZsLCBieSBkZWNpZGUsIGJ5IGRlY2lkZeKfqQoKLy0hICMjIFBhcnQgMjogUHJvb2YtQ2FycnlpbmcgRXhjbHVzaW9uICYgRmFpbC1TYWZlIEluZGVwZW5kZW50IFZlcmlmaWVyIC0vCgpzZWN0aW9uIFByb29mQ2FycnlpbmdFeGNsdXNpb24KCnZhcmlhYmxlIHvOqSBVIM65IDogVHlwZSp9IFtEZWNpZGFibGVFcSDOqV0gW0RlY2lkYWJsZUVxIFVdIFtEZWNpZGFibGVFcSDOuV0KCi8tLSBBbiBleHBsaWNpdCwgaW5zcGVjdGFibGUgKipFeGNsdXNpb24gQ2VydGlmaWNhdGUqKiBmb3IgYSBjb25maXJtYXRpb24gdW5pdCBgdSA6IFVgOgogICAgcHJvdmlkZXMgYSB3aXRuZXNzIG1hcCBgcmVmdXRlciA6IM6pIOKGkiDOuWAgbmFtaW5nLCBmb3IgZWFjaCBoaXN0b3J5IGBoIOKIiCDOqV9maW5gIHRoYXQKICAgIGNvdWxkIHBsYWNlIHRoZSB0YXJnZXQgYXQgYHVgLCBhIHNwZWNpZmljIGV2aWRlbmNlIGl0ZW0gYHJlZnV0ZXIgaCDiiIggRWAgdGhhdCBmYWxzaWZpZXMgYGhgLiAtLwpzdHJ1Y3R1cmUgRXhjbHVzaW9uQ2VydCAozqkgzrkgOiBUeXBlKikgd2hlcmUKICByZWZ1dGVyIDogzqkg4oaSIM65CgovLS0gVGlueSwgaW5kZXBlbmRlbnQsIGRlY2lkYWJsZSAqKkV4Y2x1c2lvbiBWZXJpZmllcioqOgogICAgcmV0dXJucyBgdHJ1ZWAgaWZmIGZvciBldmVyeSBoaXN0b3J5IGBoIOKIiCDOqV9maW5gIHdpdGggYHUg4oiIIHEgaGAsIHRoZSBjaXRlZCByZWZ1dGVyCiAgICBgZSA9IGNlcnQucmVmdXRlciBoYCBpcyBnZW51aW5lbHkgaW4gdGhlIGFkbWlzc2libGUgZXZpZGVuY2Ugc2V0IGBFYCBBTkQgZ2VudWluZWx5CiAgICBmYWxzaWZpZXMgYGhgIChgc2F0IGUgaCA9IGZhbHNlYCkuIC0vCmRlZiB2ZXJpZnlFeGNsdXNpb24gKM6pX2ZpbiA6IEZpbnNldCDOqSkgKGluVW5pdCA6IM6pIOKGkiBVIOKGkiBCb29sKSAoc2F0IDogzrkg4oaSIM6pIOKGkiBCb29sKQogICAgKEUgOiBGaW5zZXQgzrkpICh1IDogVSkgKGNlcnQgOiBFeGNsdXNpb25DZXJ0IM6pIM65KSA6IEJvb2wgOj0KICBkZWNpZGUgKOKIgCBoIOKIiCDOqV9maW4sIGluVW5pdCBoIHUgPSB0cnVlIOKGkgogICAgY2VydC5yZWZ1dGVyIGgg4oiIIEUg4oinIHNhdCAoY2VydC5yZWZ1dGVyIGgpIGggPSBmYWxzZSkKCi8tLSBJZGVhbCBmaW5pdGUgb3V0ZXIgY29uZmlybWF0aW9uLXVuaXQgc2V0IGBDKl9maW4oRSlgOgogICAgYHUg4oiIIGZpbklkZWFsT3V0ZXIg4oaUIOKIgyBoIOKIiCDOqV9maW4sICjiiIAgZSDiiIggRSwgc2F0IGUgaCA9IHRydWUpIOKIpyBpblVuaXQgaCB1ID0gdHJ1ZWAuIC0vCmRlZiBmaW5JZGVhbE91dGVyICjOqV9maW4gOiBGaW5zZXQgzqkpIChpblVuaXQgOiDOqSDihpIgVSDihpIgQm9vbCkgKHNhdCA6IM65IOKGkiDOqSDihpIgQm9vbCkKICAgIChFIDogRmluc2V0IM65KSA6IFNldCBVIDo9CiAge3UgfCDiiIMgaCDiiIggzqlfZmluLCAo4oiAIGUg4oiIIEUsIHNhdCBlIGggPSB0cnVlKSDiiKcgaW5Vbml0IGggdSA9IHRydWV9CgovLS0gW05ldyBQcm9wb3NpdGlvbl0gKipFeGNsdXNpb24gVmVyaWZpZXIgU291bmRuZXNzIFRoZW9yZW0qKjoKICAgIElmIHRoZSBpbmRlcGVuZGVudCB2ZXJpZmllciBhY2NlcHRzIGBjZXJ0YCBmb3IgdW5pdCBgdWAsIHRoZW4gYHVgIGlzIG1hdGhlbWF0aWNhbGx5CiAgICBndWFyYW50ZWVkIE5PVCB0byBiZSBpbiBgQypfZmluKEUpYC4gLS8KdGhlb3JlbSB2ZXJpZnlFeGNsdXNpb25fc291bmQKICAgICjOqV9maW4gOiBGaW5zZXQgzqkpIChpblVuaXQgOiDOqSDihpIgVSDihpIgQm9vbCkgKHNhdCA6IM65IOKGkiDOqSDihpIgQm9vbCkKICAgIChFIDogRmluc2V0IM65KSAodSA6IFUpIChjZXJ0IDogRXhjbHVzaW9uQ2VydCDOqSDOuSkKICAgIChodmVyIDogdmVyaWZ5RXhjbHVzaW9uIM6pX2ZpbiBpblVuaXQgc2F0IEUgdSBjZXJ0ID0gdHJ1ZSkgOgogICAgdSDiiIkgZmluSWRlYWxPdXRlciDOqV9maW4gaW5Vbml0IHNhdCBFIDo9IGJ5CiAgcmludHJvIOKfqGgsIGhozqksIGhzYXRBbGwsIGhpbuKfqQogIHVuZm9sZCB2ZXJpZnlFeGNsdXNpb24gYXQgaHZlcgogIHJ3IFtkZWNpZGVfZXFfdHJ1ZV9lcV0gYXQgaHZlcgogIHJjYXNlcyBodmVyIGggaGjOqSBoaW4gd2l0aCDin6hoZUUsIGhmYWxzZeKfqQogIGhhdmUgaHRydWUgOj0gaHNhdEFsbCAoY2VydC5yZWZ1dGVyIGgpIGhlRQogIHJ3IFtoZmFsc2VdIGF0IGh0cnVlCiAgZXhhY3QgQm9vbC5mYWxzZV9uZV90cnVlIGh0cnVlCgovLS0gKipQcm9vZi1DYXJyeWluZyBWZXJpZmllZCBPdXRlciBTZXQqKiBnaXZlbiBBTlkgdW50cnVzdGVkIHNvbHZlcgogICAgYHNvbHZlciA6IFUg4oaSIE9wdGlvbiAoRXhjbHVzaW9uQ2VydCDOqSDOuSlgOgogICAgYSB1bml0IGB1YCBpcyBleGNsdWRlZCBPTkxZIElGIGBzb2x2ZXIgdSA9IHNvbWUgY2VydGAgQU5EIGB2ZXJpZnlFeGNsdXNpb24gLi4uIGNlcnQgPSB0cnVlYC4KICAgIE90aGVyd2lzZSBgdWAgaXMgZmFpbC1zYWZlbHkgcmV0YWluZWQhIC0vCmRlZiB2ZXJpZmllZE91dGVyVW5pdHMgKM6pX2ZpbiA6IEZpbnNldCDOqSkgKGluVW5pdCA6IM6pIOKGkiBVIOKGkiBCb29sKSAoc2F0IDogzrkg4oaSIM6pIOKGkiBCb29sKQogICAgKEUgOiBGaW5zZXQgzrkpIChzb2x2ZXIgOiBVIOKGkiBPcHRpb24gKEV4Y2x1c2lvbkNlcnQgzqkgzrkpKSA6IFNldCBVIDo9CiAge3UgfCBtYXRjaCBzb2x2ZXIgdSB3aXRoCiAgICAgICB8IG5vbmUgPT4gVHJ1ZQogICAgICAgfCBzb21lIGNlcnQgPT4gdmVyaWZ5RXhjbHVzaW9uIM6pX2ZpbiBpblVuaXQgc2F0IEUgdSBjZXJ0ID0gZmFsc2V9CgovLS0gW05ldyBQcm9wb3NpdGlvbl0gKipGYWlsLVNhZmUgUmV0ZW50aW9uIFRoZW9yZW0qKjoKICAgIEZvciAqKkFOWSoqIHNvbHZlciBgc29sdmVyYCAoZXZlbiBhIGNvbXBsZXRlbHkgYnVnZ3ksIGhldXJpc3RpYywgb3IgYWR2ZXJzYXJpYWwgc29sdmVyKSwKICAgIGV2ZXJ5IHVuaXQgYHUg4oiIIEMqX2ZpbihFKWAgaXMgZ3VhcmFudGVlZCB0byByZW1haW4gaW4gYHZlcmlmaWVkT3V0ZXJVbml0cyAuLi4gc29sdmVyYC4KICAgIFRodXMsIHNvbHZlciBidWdzIGNhbiBjYXVzZSBvdmVyLXJldGVudGlvbiAoZXh0cmEgd29yayksIE5FVkVSIGZhbHNlIGV4Y2x1c2lvbiBvZiBgdSpgISAtLwp0aGVvcmVtIHByb29mQ2FycnlpbmdfZmFpbHNhZmVfcmV0ZW50aW9uCiAgICAozqlfZmluIDogRmluc2V0IM6pKSAoaW5Vbml0IDogzqkg4oaSIFUg4oaSIEJvb2wpIChzYXQgOiDOuSDihpIgzqkg4oaSIEJvb2wpCiAgICAoRSA6IEZpbnNldCDOuSkgKHNvbHZlciA6IFUg4oaSIE9wdGlvbiAoRXhjbHVzaW9uQ2VydCDOqSDOuSkpIDoKICAgIGZpbklkZWFsT3V0ZXIgzqlfZmluIGluVW5pdCBzYXQgRSDiioYgdmVyaWZpZWRPdXRlclVuaXRzIM6pX2ZpbiBpblVuaXQgc2F0IEUgc29sdmVyIDo9IGJ5CiAgaW50cm8gdSBodQogIHNpbXAgb25seSBbdmVyaWZpZWRPdXRlclVuaXRzLCBTZXQubWVtX29mUHJlZF9lcV0KICBjYXNlcyBoc29sIDogc29sdmVyIHUgd2l0aAogIHwgbm9uZSA9PiB0cml2aWFsCiAgfCBzb21lIGNlcnQgPT4KICAgIGNhc2VzIGh2IDogdmVyaWZ5RXhjbHVzaW9uIM6pX2ZpbiBpblVuaXQgc2F0IEUgdSBjZXJ0IHdpdGgKICAgIHwgZmFsc2UgPT4gZXhhY3QgaHYKICAgIHwgdHJ1ZSA9PiBleGFjdCBhYnN1cmQgaHUgKHZlcmlmeUV4Y2x1c2lvbl9zb3VuZCDOqV9maW4gaW5Vbml0IHNhdCBFIHUgY2VydCBodikKCi8tLSBbTmV3IENvdW50ZXJleGFtcGxlIC8gV2l0bmVzc10gKipGb3JnZWQgQ2VydGlmaWNhdGUgUmVqZWN0ZWQgJiBUcnV0aCBSZXRhaW5lZCoqOgogICAgQW4gYWR2ZXJzYXJpYWwgc29sdmVyIGF0dGVtcHRzIHRvIGV4Y2x1ZGUgdGhlIHRydWUgdW5pdCBgdSogPSAwYCBieSBmYWJyaWNhdGluZyBhCiAgICBjZXJ0aWZpY2F0ZSBjaXRpbmcgZXZpZGVuY2UgYGUgPSAwYCAod2hpY2ggYWN0dWFsbHkgaG9sZHMgZm9yIGBoKiA9IDBgKS4KICAgIGB2ZXJpZnlFeGNsdXNpb25gIHJldHVybnMgYGZhbHNlYCwgYW5kIGAwYCByZW1haW5zIHNhZmVseSBpbiBgdmVyaWZpZWRPdXRlclVuaXRzYC4gLS8KdGhlb3JlbSB3aXRuZXNzX2ZvcmdlZF9jZXJ0X3JlamVjdGVkX2FuZF90cnV0aF9yZXRhaW5lZCA6CiAgICDiiIMgKM6pX2ZpbiA6IEZpbnNldCAoRmluIDIpKSAoaW5Vbml0IDogRmluIDIg4oaSIEZpbiAyIOKGkiBCb29sKQogICAgICAoc2F0IDogRmluIDEg4oaSIEZpbiAyIOKGkiBCb29sKSAoRSA6IEZpbnNldCAoRmluIDEpKQogICAgICAoYnVnZ3lTb2x2ZXIgOiBGaW4gMiDihpIgT3B0aW9uIChFeGNsdXNpb25DZXJ0IChGaW4gMikgKEZpbiAxKSkpLAogICAgICAoMCA6IEZpbiAyKSDiiIggZmluSWRlYWxPdXRlciDOqV9maW4gaW5Vbml0IHNhdCBFIOKIpwogICAgICB2ZXJpZnlFeGNsdXNpb24gzqlfZmluIGluVW5pdCBzYXQgRSAwIOKfqGZ1biBfID0+IDDin6kgPSBmYWxzZSDiiKcKICAgICAgKDAgOiBGaW4gMikg4oiIIHZlcmlmaWVkT3V0ZXJVbml0cyDOqV9maW4gaW5Vbml0IHNhdCBFIGJ1Z2d5U29sdmVyIDo9IGJ5CiAgbGV0IM6pX2ZpbiA6IEZpbnNldCAoRmluIDIpIDo9IHswLCAxfQogIGxldCBpblVuaXQgOiBGaW4gMiDihpIgRmluIDIg4oaSIEJvb2wgOj0gZnVuIGggdSA9PiBoID09IHUKICBsZXQgc2F0IDogRmluIDEg4oaSIEZpbiAyIOKGkiBCb29sIDo9IGZ1biBfIGggPT4gaCA9PSAwCiAgbGV0IEUgOiBGaW5zZXQgKEZpbiAxKSA6PSB7MH0KICBsZXQgYnVnZ3lTb2x2ZXIgOiBGaW4gMiDihpIgT3B0aW9uIChFeGNsdXNpb25DZXJ0IChGaW4gMikgKEZpbiAxKSkgOj0KICAgIGZ1biBfID0+IHNvbWUg4p+oZnVuIF8gPT4gMOKfqQogIGhhdmUgaG1lbSA6ICgwIDogRmluIDIpIOKIiCBmaW5JZGVhbE91dGVyIM6pX2ZpbiBpblVuaXQgc2F0IEUgOj0gYnkKICAgIHJlZmluZSDin6gwLCBieSBkZWNpZGUsID9fLCBieSBkZWNpZGXin6kKICAgIGludHJvIGUgXwogICAgZGVjaWRlCiAgaGF2ZSBocmVqIDogdmVyaWZ5RXhjbHVzaW9uIM6pX2ZpbiBpblVuaXQgc2F0IEUgMCDin6hmdW4gXyA9PiAw4p+pID0gZmFsc2UgOj0gYnkKICAgIGRlY2lkZQogIHJlZmluZSDin6jOqV9maW4sIGluVW5pdCwgc2F0LCBFLCBidWdneVNvbHZlciwgaG1lbSwgaHJlaiwgP1/in6kKICBleGFjdCBwcm9vZkNhcnJ5aW5nX2ZhaWxzYWZlX3JldGVudGlvbiDOqV9maW4gaW5Vbml0IHNhdCBFIGJ1Z2d5U29sdmVyIGhtZW0KCmVuZCBQcm9vZkNhcnJ5aW5nRXhjbHVzaW9uCgplbmQgRm9vdHByaW50V2VmdE1hdGguQWR2YW5jZWQuVGhlbWVGCg==
+import Mathlib.Algebra.Ring.Defs
+import Mathlib.Data.Finset.Basic
+import FootprintWeftMath.Basic
+
+/-!
+# Theme F: Proof-Carrying Exclusion & Dual Provenance Semirings (Resolving NEX-6)
+
+Formalizes Research Question F and Issue #190 NEX-6 / Proposal R-A:
+1. **NEX-6 Formal Proof**: In ANY `Semiring K`, zero-absorption (`a * 0 = 0`) structurally
+   destroys exclusion provenance when an excluded branch is annotated with `0`.
+2. **Dual Provenance `(pos, neg)`**: Separates positive support provenance from negative
+   exclusion provenance so excluded candidates retain their full refutation witness.
+3. **Proof-Carrying Exclusion (`ExclusionCert` + Independent Verifier)**:
+   Every exclusion of a confirmation unit `u` from `C_alg` must carry an explicit,
+   machine-checkable certificate `cert` witnessing why every history `h ∈ Ω_fin` covering `u`
+   is falsified by an admissible evidence item in `E`.
+4. **Fail-Safe Retention Theorem**: Even if the upstream solver is completely untrusted,
+   heuristic, or buggy, retaining every unit lacking a verified `ExclusionCert` guarantees
+   `C*(E) ⊆ C_verified` with zero false exclusions!
+
+## Epistemic Classification
+- **Known Theorem Application**: Zero-absorption `a * 0 = 0` in any `Semiring K` (algebra),
+  and the Proof-Carrying Code / certifying-algorithm paradigm (Necula 1997; McConnell et al. 2011).
+- **Footprint Extension**: Formalizing NEX-6 directly as a non-injectivity / erasure theorem
+  for positive provenance semirings, introducing `DualProvenance`, and defining an explicit
+  decidable `ExclusionCert` + `verifyExclusion` for Footprint confirmation units.
+- **New Proposition / Theorem**:
+  1. `nex6_semiring_zero_absorption_erases_exclusion_provenance`: General algebraic proof
+     that any two distinct provenance annotations `p₁ ≠ p₂` collapse identically under `* 0`.
+  2. `verifyExclusion_sound`: `verifyExclusion Ω_fin q sat E u cert = true → u ∉ C*_fin(E)`.
+  3. `proofCarrying_failsafe_retention`: For ANY untrusted solver, `C*_fin(E) ⊆ C_verified`.
+- **New Counterexample / Witness**:
+  1. `witness_dual_provenance_preserves_distinct_exclusions`: Dual provenance `(pos, neg)`
+     distinguishes two distinct exclusion causes even when `pos = 0`.
+  2. `witness_forged_cert_rejected_and_truth_retained`: A forged/invalid certificate from
+     a buggy solver is rejected by `verifyExclusion`, keeping `u*` safely in `C_verified`.
+-/
+
+namespace FootprintWeftMath.Advanced.ThemeF
+
+open FootprintWeftMath
+
+/-! ## Part 1: Formal Proof of NEX-6 (Zero-Absorption Erasure in Positive Semirings) -/
+
+/-- [Footprint Extension / NEX-6 Formalization]
+    In ANY semiring `K`, multiplying any two distinct provenance tags `p₁ ≠ p₂` by the
+    exclusion/annihilation value `0` yields `p₁ * 0 = p₂ * 0 = 0` (and `0 * p₁ = 0 * p₂ = 0`).
+    Therefore, a standard single-channel positive provenance semiring (Green et al. 2007)
+    cannot preserve *which* evidence caused a candidate to be excluded once its positive
+    support becomes `0`. -/
+theorem nex6_semiring_zero_absorption_erases_exclusion_provenance
+    {K : Type*} [Semiring K] (p₁ p₂ : K) :
+    p₁ * (0 : K) = p₂ * (0 : K) ∧ (0 : K) * p₁ = (0 : K) * p₂ := by
+  simp
+
+/-- Dual Provenance `(pos, neg)` over a semiring `K` (resolving NEX-6):
+    - `pos`: positive support provenance (for candidate inclusion)
+    - `neg`: negative refutation provenance (for candidate exclusion — NEVER annihilated
+      when `pos = 0`). -/
+structure DualProvenance (K : Type*) where
+  pos : K
+  neg : K
+  deriving DecidableEq, Repr
+
+/-- Sequential conjunction in Dual Provenance:
+    positive support multiplies (`a.pos * b.pos`), while negative refutation *accumulates*
+    additively (`a.neg + b.neg`), so an exclusion reason is never erased by `pos = 0`. -/
+def DualProvenance.conj {K : Type*} [Mul K] [Add K]
+    (a b : DualProvenance K) : DualProvenance K where
+  pos := a.pos * b.pos
+  neg := a.neg + b.neg
+
+/-- [New Counterexample / Witness] Unlike a single semiring, `DualProvenance` preserves
+    distinct exclusion reasons `r₁ ≠ r₂` even when positive support is `0`. -/
+theorem witness_dual_provenance_preserves_distinct_exclusions :
+    ∃ (d₁ d₂ : DualProvenance Nat),
+      d₁.pos = 0 ∧ d₂.pos = 0 ∧ d₁ ≠ d₂ ∧
+      (DualProvenance.conj ⟨1, 0⟩ d₁).neg ≠ (DualProvenance.conj ⟨1, 0⟩ d₂).neg := by
+  refine ⟨⟨0, 1⟩, ⟨0, 2⟩, rfl, rfl, by decide, by decide⟩
+
+/-! ## Part 2: Proof-Carrying Exclusion & Fail-Safe Independent Verifier -/
+
+section ProofCarryingExclusion
+
+variable {Ω U ι : Type*} [DecidableEq Ω] [DecidableEq U] [DecidableEq ι]
+
+/-- An explicit, inspectable **Exclusion Certificate** for a confirmation unit `u : U`:
+    provides a witness map `refuter : Ω → ι` naming, for each history `h ∈ Ω_fin` that
+    could place the target at `u`, a specific evidence item `refuter h ∈ E` that falsifies `h`. -/
+structure ExclusionCert (Ω ι : Type*) where
+  refuter : Ω → ι
+
+/-- Tiny, independent, decidable **Exclusion Verifier**:
+    returns `true` iff for every history `h ∈ Ω_fin` with `u ∈ q h`, the cited refuter
+    `e = cert.refuter h` is genuinely in the admissible evidence set `E` AND genuinely
+    falsifies `h` (`sat e h = false`). -/
+def verifyExclusion (Ω_fin : Finset Ω) (inUnit : Ω → U → Bool) (sat : ι → Ω → Bool)
+    (E : Finset ι) (u : U) (cert : ExclusionCert Ω ι) : Bool :=
+  decide (∀ h ∈ Ω_fin, inUnit h u = true →
+    cert.refuter h ∈ E ∧ sat (cert.refuter h) h = false)
+
+/-- Ideal finite outer confirmation-unit set `C*_fin(E)`:
+    `u ∈ finIdealOuter ↔ ∃ h ∈ Ω_fin, (∀ e ∈ E, sat e h = true) ∧ inUnit h u = true`. -/
+def finIdealOuter (Ω_fin : Finset Ω) (inUnit : Ω → U → Bool) (sat : ι → Ω → Bool)
+    (E : Finset ι) : Set U :=
+  {u | ∃ h ∈ Ω_fin, (∀ e ∈ E, sat e h = true) ∧ inUnit h u = true}
+
+/-- [New Proposition] **Exclusion Verifier Soundness Theorem**:
+    If the independent verifier accepts `cert` for unit `u`, then `u` is mathematically
+    guaranteed NOT to be in `C*_fin(E)`. -/
+theorem verifyExclusion_sound
+    (Ω_fin : Finset Ω) (inUnit : Ω → U → Bool) (sat : ι → Ω → Bool)
+    (E : Finset ι) (u : U) (cert : ExclusionCert Ω ι)
+    (hver : verifyExclusion Ω_fin inUnit sat E u cert = true) :
+    u ∉ finIdealOuter Ω_fin inUnit sat E := by
+  rintro ⟨h, hhΩ, hsatAll, hin⟩
+  unfold verifyExclusion at hver
+  rw [decide_eq_true_eq] at hver
+  rcases hver h hhΩ hin with ⟨heE, hfalse⟩
+  have htrue := hsatAll (cert.refuter h) heE
+  rw [hfalse] at htrue
+  exact Bool.false_ne_true htrue
+
+/-- **Proof-Carrying Verified Outer Set** given ANY untrusted solver
+    `solver : U → Option (ExclusionCert Ω ι)`:
+    a unit `u` is excluded ONLY IF `solver u = some cert` AND `verifyExclusion ... cert = true`.
+    Otherwise `u` is fail-safely retained! -/
+def verifiedOuterUnits (Ω_fin : Finset Ω) (inUnit : Ω → U → Bool) (sat : ι → Ω → Bool)
+    (E : Finset ι) (solver : U → Option (ExclusionCert Ω ι)) : Set U :=
+  {u | match solver u with
+       | none => True
+       | some cert => verifyExclusion Ω_fin inUnit sat E u cert = false}
+
+/-- [New Proposition] **Fail-Safe Retention Theorem**:
+    For **ANY** solver `solver` (even a completely buggy, heuristic, or adversarial solver),
+    every unit `u ∈ C*_fin(E)` is guaranteed to remain in `verifiedOuterUnits ... solver`.
+    Thus, solver bugs can cause over-retention (extra work), NEVER false exclusion of `u*`! -/
+theorem proofCarrying_failsafe_retention
+    (Ω_fin : Finset Ω) (inUnit : Ω → U → Bool) (sat : ι → Ω → Bool)
+    (E : Finset ι) (solver : U → Option (ExclusionCert Ω ι)) :
+    finIdealOuter Ω_fin inUnit sat E ⊆ verifiedOuterUnits Ω_fin inUnit sat E solver := by
+  intro u hu
+  simp only [verifiedOuterUnits, Set.mem_ofPred_eq]
+  cases hsol : solver u with
+  | none => trivial
+  | some cert =>
+    cases hv : verifyExclusion Ω_fin inUnit sat E u cert with
+    | false => exact hv
+    | true => exact absurd hu (verifyExclusion_sound Ω_fin inUnit sat E u cert hv)
+
+/-- [New Counterexample / Witness] **Forged Certificate Rejected & Truth Retained**:
+    An adversarial solver attempts to exclude the true unit `u* = 0` by fabricating a
+    certificate citing evidence `e = 0` (which actually holds for `h* = 0`).
+    `verifyExclusion` returns `false`, and `0` remains safely in `verifiedOuterUnits`. -/
+theorem witness_forged_cert_rejected_and_truth_retained :
+    ∃ (Ω_fin : Finset (Fin 2)) (inUnit : Fin 2 → Fin 2 → Bool)
+      (sat : Fin 1 → Fin 2 → Bool) (E : Finset (Fin 1))
+      (buggySolver : Fin 2 → Option (ExclusionCert (Fin 2) (Fin 1))),
+      (0 : Fin 2) ∈ finIdealOuter Ω_fin inUnit sat E ∧
+      verifyExclusion Ω_fin inUnit sat E 0 ⟨fun _ => 0⟩ = false ∧
+      (0 : Fin 2) ∈ verifiedOuterUnits Ω_fin inUnit sat E buggySolver := by
+  let Ω_fin : Finset (Fin 2) := {0, 1}
+  let inUnit : Fin 2 → Fin 2 → Bool := fun h u => h == u
+  let sat : Fin 1 → Fin 2 → Bool := fun _ h => h == 0
+  let E : Finset (Fin 1) := {0}
+  let buggySolver : Fin 2 → Option (ExclusionCert (Fin 2) (Fin 1)) :=
+    fun _ => some ⟨fun _ => 0⟩
+  have hmem : (0 : Fin 2) ∈ finIdealOuter Ω_fin inUnit sat E := by
+    refine ⟨0, by decide, ?_, by decide⟩
+    intro e _
+    decide
+  have hrej : verifyExclusion Ω_fin inUnit sat E 0 ⟨fun _ => 0⟩ = false := by
+    decide
+  refine ⟨Ω_fin, inUnit, sat, E, buggySolver, hmem, hrej, ?_⟩
+  exact proofCarrying_failsafe_retention Ω_fin inUnit sat E buggySolver hmem
+
+end ProofCarryingExclusion
+
+end FootprintWeftMath.Advanced.ThemeF
