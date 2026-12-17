@@ -1,1 +1,95 @@
-ewogICJzZWVkIjogMjAyNjEyMTcsCiAgImJhc2VfZ3JpZCI6IHsKICAgICJ3aWR0aCI6IDQsCiAgICAiaGVpZ2h0IjogNCwKICAgICJUIjogMywKICAgICJtYXhfc3BlZWQiOiAxLAogICAgIm5fdW5pdHMiOiAxNiwKICAgICJuX2hpc3RvcmllcyI6IDExMDQsCiAgICAiaGlzdG9yeV9lbnVtX21zIjogMC43MTIKICB9LAogICJzY2VuYXJpb3MiOiB7CiAgICAiUzFfY2xlYW5fbm9taW5hbCI6IHsKICAgICAgImswX29yYWNsZV9zaXplIjogNSwKICAgICAgImswX3BjZV9zaXplIjogNSwKICAgICAgImswX3BjZV9zdXBlcnNldF9vZl9vcmFjbGUiOiB0cnVlLAogICAgICAiazBfdHJ1dGhfcmV0YWluZWQiOiB0cnVlLAogICAgICAiazFfb3JhY2xlX3NpemUiOiA4LAogICAgICAiazFfcGNlX3NpemUiOiA4LAogICAgICAiazFfYWJzX3NpemUiOiA4LAogICAgICAiazFfcGNlX3N1cGVyc2V0X29mX29yYWNsZSI6IHRydWUsCiAgICAgICJrMV9hYnNfc3VwZXJzZXRfb2Zfb3JhY2xlIjogdHJ1ZSwKICAgICAgImsxX3RydXRoX3JldGFpbmVkIjogdHJ1ZSwKICAgICAgImsxX3JlZHVjdGlvbl9yYXRlX3BjZSI6IDAuNQogICAgfSwKICAgICJTMl9wZXJzb25fZGV2aWNlX2NvbW1vbl9jYXVzZSI6IHsKICAgICAgInplcm9fZmF1bHRfdHJ1dGhfcmV0YWluZWQiOiBmYWxzZSwKICAgICAgInplcm9fZmF1bHRfb3V0ZXJfc2l6ZSI6IDAsCiAgICAgICJuYWl2ZV9yb290X2dyb3VwX2sxX3RydXRoX3JldGFpbmVkIjogZmFsc2UsCiAgICAgICJuYWl2ZV9yb290X2dyb3VwX2sxX291dGVyX3NpemUiOiAwLAogICAgICAiY2F1c2VfZnRfazFfb3JhY2xlX3RydXRoX3JldGFpbmVkIjogdHJ1ZSwKICAgICAgImNhdXNlX2Z0X2sxX29yYWNsZV9zaXplIjogNSwKICAgICAgImNvbXBhY3RfcGNlX2sxX3RydXRoX3JldGFpbmVkIjogdHJ1ZSwKICAgICAgImNvbXBhY3RfcGNlX2sxX3NpemUiOiA1LAogICAgICAiY29tcGFjdF9wY2VfazFfc3VwZXJzZXRfb2Zfb3JhY2xlIjogdHJ1ZSwKICAgICAgImFic3RyYWN0X3BjZV9rMV90cnV0aF9yZXRhaW5lZCI6IHRydWUsCiAgICAgICJhYnN0cmFjdF9wY2VfazFfc2l6ZSI6IDUsCiAgICAgICJhYnN0cmFjdF9wY2VfazFfc3VwZXJzZXRfb2Zfb3JhY2xlIjogdHJ1ZSwKICAgICAgImtleV9maW5kaW5nIjogIlplcm9GYXVsdCBhbmQgZGlzam9pbnQgUm9vdEdyb3VwKGs9MSkgQk9USCBmYWxzZWx5IGV4Y2x1ZGUgdSo9KDEsMSk7IENhdXNlRlQgJiBDb21wYWN0UENFKGs9MSkgcmV0YWluIHUqIHNhZmVseS4iCiAgICB9LAogICAgIlMzX2RlbGF5ZWRfcHJpdmF0ZV91bmtub3duIjogewogICAgICAib3V0ZXJfc2l6ZSI6IDE2LAogICAgICAiYWxsXzE2X3VuaXRzX3JldGFpbmVkIjogdHJ1ZSwKICAgICAgImNlcnRzX2FjY2VwdGVkIjogMAogICAgfSwKICAgICJTNF9yZXVzZV9hbmRfcmV0cmFjdGlvbiI6IHsKICAgICAgImluaXRpYWxfazFfY2VydHMiOiA4LAogICAgICAicmV1c2VkX3ZhbGlkX2FmdGVyX2FkZGl0aW9uIjogOCwKICAgICAgInJldXNlX3JhdGVfYWZ0ZXJfYWRkaXRpb24iOiAxLjAsCiAgICAgICJ2YWxpZF9hZnRlcl9yZXRyYWN0aW5nX2Vfd2l0MiI6IDAsCiAgICAgICJhbGxfYWZmZWN0ZWRfaW52YWxpZGF0ZWRfb25fcmV0cmFjdGlvbiI6IHRydWUKICAgIH0sCiAgICAiUzVfYWR2ZXJzYXJpYWxfZm9yZ2VkX2NlcnRzIjogewogICAgICAiZm9yZ2VkX2NlcnRzX2luamVjdGVkIjogNCwKICAgICAgImZvcmdlZF9jZXJ0c19yZWplY3RlZCI6IDQsCiAgICAgICJyZWplY3Rpb25fcmF0ZSI6IDEuMCwKICAgICAgInRydXRoX3JldGFpbmVkIjogdHJ1ZSwKICAgICAgInN1cGVyc2V0X29mX29yYWNsZSI6IHRydWUKICAgIH0sCiAgICAiUzZfc29sdmVyX3RpbWVvdXRfZmFpbHNhZmUiOiB7CiAgICAgICJ0cnV0aF9yZXRhaW5lZCI6IHRydWUsCiAgICAgICJzdXBlcnNldF9vZl9vcmFjbGUiOiB0cnVlLAogICAgICAib3V0ZXJfc2l6ZV93aXRoXzUwcGN0X3RpbWVvdXRzIjogMTIKICAgIH0sCiAgICAiUzdfYXNzdW1wdGlvbl92aW9sYXRpb25fZXhjZWVkc19idWRnZXQiOiB7CiAgICAgICJhY3R1YWxfaW5kZXBlbmRlbnRfZmF1bHRzIjogMiwKICAgICAgImF0X2J1ZGdldF9rMV90cnV0aF9yZXRhaW5lZCI6IGZhbHNlLAogICAgICAiYXRfYnVkZ2V0X2syX3RydXRoX3JldGFpbmVkIjogdHJ1ZSwKICAgICAgIm5vdGUiOiAiSG9uZXN0IGJvdW5kYXJ5OiB3aGVuIDIgaW5kZXBlbmRlbnQgY2F1c2VzIGZhaWwgYXQgYnVkZ2V0IGs9MSwgdSogSVMgZXhjbHVkZWQ7IHJhaXNpbmcgYnVkZ2V0IHRvIGs9MiByZXN0b3JlcyB1Ki4iCiAgICB9LAogICAgIlM4X3NjYWxpbmdfNng2X1Q1IjogewogICAgICAibl91bml0cyI6IDM2LAogICAgICAibl9oaXN0b3JpZXNfZW51bWVyYXRlZF9ieV9vcmFjbGUiOiA2NDAwNCwKICAgICAgIm9yYWNsZV90b3RhbF9tcyI6IDY4MC45MzcsCiAgICAgICJvcmFjbGVfcGVha19rYiI6IDEzMTA4LjgsCiAgICAgICJvcmFjbGVfb3V0ZXJfc2l6ZSI6IDQsCiAgICAgICJjb21wYWN0X3BjZV9nZW5fbXMiOiAxLjAxNjQsCiAgICAgICJjb21wYWN0X3BjZV92ZXJfbXMiOiAwLjI0NDYsCiAgICAgICJjb21wYWN0X3BjZV9wZWFrX2tiIjogMjAuOCwKICAgICAgImNvbXBhY3RfcGNlX291dGVyX3NpemUiOiA0LAogICAgICAiY29tcGFjdF9wY2VfY2VydHMiOiAzMiwKICAgICAgImNvbXBhY3RfcGNlX2J5dGVzIjogMjcyMCwKICAgICAgImNvbXBhY3RfcGNlX3N1cGVyc2V0X29mX29yYWNsZSI6IHRydWUsCiAgICAgICJhYnN0cmFjdF9wY2VfZ2VuX21zIjogMC4xNDM1LAogICAgICAiYWJzdHJhY3RfcGNlX3Zlcl9tcyI6IDAuMzA2OCwKICAgICAgImFic3RyYWN0X3BjZV9wZWFrX2tiIjogMTIuMCwKICAgICAgImFic3RyYWN0X3BjZV9vdXRlcl9zaXplIjogNCwKICAgICAgImFic3RyYWN0X3BjZV9ib3hlc192aXNpdGVkIjogMTksCiAgICAgICJhYnN0cmFjdF9wY2VfYm94X2NlcnRzIjogNiwKICAgICAgImFic3RyYWN0X3BjZV9ieXRlcyI6IDU0NiwKICAgICAgImFic3RyYWN0X3BjZV9zdXBlcnNldF9vZl9vcmFjbGUiOiB0cnVlLAogICAgICAic3BlZWR1cF9hYnN0cmFjdF92c19vcmFjbGUiOiAxNTEyLjIKICAgIH0KICB9Cn0K
+{
+  "seed": 20261217,
+  "base_grid": {
+    "width": 4,
+    "height": 4,
+    "T": 3,
+    "max_speed": 1,
+    "n_units": 16,
+    "n_histories": 1104,
+    "history_enum_ms": 0.712
+  },
+  "scenarios": {
+    "S1_clean_nominal": {
+      "k0_oracle_size": 5,
+      "k0_pce_size": 5,
+      "k0_pce_superset_of_oracle": true,
+      "k0_truth_retained": true,
+      "k1_oracle_size": 8,
+      "k1_pce_size": 8,
+      "k1_abs_size": 8,
+      "k1_pce_superset_of_oracle": true,
+      "k1_abs_superset_of_oracle": true,
+      "k1_truth_retained": true,
+      "k1_reduction_rate_pce": 0.5
+    },
+    "S2_person_device_common_cause": {
+      "zero_fault_truth_retained": false,
+      "zero_fault_outer_size": 0,
+      "naive_root_group_k1_truth_retained": false,
+      "naive_root_group_k1_outer_size": 0,
+      "cause_ft_k1_oracle_truth_retained": true,
+      "cause_ft_k1_oracle_size": 5,
+      "compact_pce_k1_truth_retained": true,
+      "compact_pce_k1_size": 5,
+      "compact_pce_k1_superset_of_oracle": true,
+      "abstract_pce_k1_truth_retained": true,
+      "abstract_pce_k1_size": 5,
+      "abstract_pce_k1_superset_of_oracle": true,
+      "key_finding": "ZeroFault and disjoint RootGroup(k=1) BOTH falsely exclude u*=(1,1); CauseFT & CompactPCE(k=1) retain u* safely."
+    },
+    "S3_delayed_private_unknown": {
+      "outer_size": 16,
+      "all_16_units_retained": true,
+      "certs_accepted": 0
+    },
+    "S4_reuse_and_retraction": {
+      "initial_k1_certs": 8,
+      "reused_valid_after_addition": 8,
+      "reuse_rate_after_addition": 1.0,
+      "valid_after_retracting_e_wit2": 0,
+      "all_affected_invalidated_on_retraction": true
+    },
+    "S5_adversarial_forged_certs": {
+      "forged_certs_injected": 4,
+      "forged_certs_rejected": 4,
+      "rejection_rate": 1.0,
+      "truth_retained": true,
+      "superset_of_oracle": true
+    },
+    "S6_solver_timeout_failsafe": {
+      "truth_retained": true,
+      "superset_of_oracle": true,
+      "outer_size_with_50pct_timeouts": 12
+    },
+    "S7_assumption_violation_exceeds_budget": {
+      "actual_independent_faults": 2,
+      "at_budget_k1_truth_retained": false,
+      "at_budget_k2_truth_retained": true,
+      "note": "Honest boundary: when 2 independent causes fail at budget k=1, u* IS excluded; raising budget to k=2 restores u*."
+    },
+    "S8_scaling_6x6_T5": {
+      "n_units": 36,
+      "n_histories_enumerated_by_oracle": 64004,
+      "oracle_total_ms": 680.937,
+      "oracle_peak_kb": 13108.8,
+      "oracle_outer_size": 4,
+      "compact_pce_gen_ms": 1.0164,
+      "compact_pce_ver_ms": 0.2446,
+      "compact_pce_peak_kb": 20.8,
+      "compact_pce_outer_size": 4,
+      "compact_pce_certs": 32,
+      "compact_pce_bytes": 2720,
+      "compact_pce_superset_of_oracle": true,
+      "abstract_pce_gen_ms": 0.1435,
+      "abstract_pce_ver_ms": 0.3068,
+      "abstract_pce_peak_kb": 12.0,
+      "abstract_pce_outer_size": 4,
+      "abstract_pce_boxes_visited": 19,
+      "abstract_pce_box_certs": 6,
+      "abstract_pce_bytes": 546,
+      "abstract_pce_superset_of_oracle": true,
+      "speedup_abstract_vs_oracle": 1512.2
+    }
+  }
+}
