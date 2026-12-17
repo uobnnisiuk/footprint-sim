@@ -1,1 +1,325 @@
-aW1wb3J0IE1hdGhsaWIuRGF0YS5TZXQuQmFzaWMKaW1wb3J0IE1hdGhsaWIuRGF0YS5GaW5zZXQuQmFzaWMKaW1wb3J0IE1hdGhsaWIuT3JkZXIuR2Fsb2lzQ29ubmVjdGlvbi5CYXNpYwppbXBvcnQgRm9vdHByaW50V2VmdE1hdGguQmFzaWMKCi8tIQojIFBoYXNlIDIgLyBSZXNlYXJjaCAxOiBDb250ZXh0LUJvdW5kIENvbXBhY3QgUHJvb2YtQ2FycnlpbmcgRXhjbHVzaW9uCgpBZGRyZXNzZXMgSXNzdWUgIzE5MCAoQ29tbWVudCA3ODA3NDg2Nzk4KSBjcml0aXF1ZSBvZiBQaGFzZSAxIFRoZW1lIEY6ClBoYXNlIDEncyBgdmVyaWZ5RXhjbHVzaW9uYCBpdGVyYXRlZCBvdmVyIGBoIOKIiCDOqV9maW5gLCB3aGljaCByZS1yYW4gZmluaXRlIGhpc3RvcnkKZW51bWVyYXRpb24gKGBPKHzOqXwpYCkuIEhlcmUgd2Ugc2VwYXJhdGU6CjEuICoqT3JhY2xlIHJlLWVudW1lcmF0aW9uKiogKGBPKHzOqXwpYCksIHZzLgoyLiAqKkNvbXBhY3QgQ2VydGlmaWNhdGUgVmVyaWZpY2F0aW9uKiogKGBPKDEpYCBmb3IgYSBkaXJlY3QgdW5pdCByZWZ1dGVyIG9yIGBPKHxibG9ja3N8KWAKICAgZm9yIGFuIGFic3RyYWN0LXBhcnRpdGlvbiBjZXJ0aWZpY2F0ZSksIHdoaWNoIHdvcmtzIG92ZXIgKiphcmJpdHJhcnkgKGV2ZW4gaW5maW5pdGUpKioKICAgaGlzdG9yeSBzcGFjZXMgYM6pYCB3aXRob3V0IGVudW1lcmF0aW5nIGhpc3RvcmllcyEKCkFkZGl0aW9uYWxseSwgZXZlcnkgY2VydGlmaWNhdGUgaXMgYm91bmQgdG8gYW4gZXhwbGljaXQgYFF1ZXJ5Q29udGV4dGA6CmAobW9kZWxJZCwgY3V0b2ZmVGltZSDPhCwgdGFyZ2V0S2luZCwgdGFyZ2V0VGltZSB0LCB1bml0IHUpYCwgZW5zdXJpbmcgdGhhdDoKLSBTdGFsZSBjZXJ0aWZpY2F0ZXMgKGFmdGVyIGV2aWRlbmNlIHJldHJhY3Rpb24pIGFyZSByZWplY3RlZCwKLSBXcm9uZy1jdXRvZmYgKGByZWNlaXB0VGltZSA+IM+EYCkgb3Igd3JvbmctZW50aXR5IChgRGV2aWNlYCB2cyBgUGVyc29uYCkgY2VydGlmaWNhdGVzCiAgYXJlIHJlamVjdGVkLAotIFZhbGlkIGNlcnRpZmljYXRlcyByZW1haW4gcmV1c2FibGUgdW5kZXIgbW9ub3RvbmUgZXZpZGVuY2UgYWRkaXRpb24sCi0gVW50cnVzdGVkIC8gYnVnZ3kgLyB0aW1lZC1vdXQgc29sdmVycyBORVZFUiBjYXVzZSBmYWxzZSBleGNsdXNpb24gb2YgYEMqX3QoRSlgLgoKIyMgRXBpc3RlbWljIENsYXNzaWZpY2F0aW9uCi0gKipLbm93biBUaGVvcmVtIEFwcGxpY2F0aW9uKio6IFByb29mLUNhcnJ5aW5nIENvZGUgLyBjZXJ0aWZ5aW5nLWFsZ29yaXRobSBzZXBhcmF0aW9uCiAgYmV0d2VlbiB1bnRydXN0ZWQgc29sdmVyIGFuZCBzbWFsbCB0cnVzdGVkIHZlcmlmaWVyIChOZWN1bGEgMTk5NzsgTWNDb25uZWxsIGV0IGFsLiAyMDExKS4KLSAqKkZvb3RwcmludCBFeHRlbnNpb24qKjogQmluZGluZyBleGNsdXNpb24gY2VydGlmaWNhdGVzIHRvIEZvb3RwcmludCdzIGZ1bGwgcXVlcnkgY29udGV4dAogIGAobW9kZWxJZCwgz4QsIEVudGl0eUtpbmQsIHQsIHUpYCBhbmQgYWRtaXNzaWJpbGl0eSBzZW1hbnRpY3MgKGBwdWJsaWNfYCwgYGNvbmZpcm1lZGAsCiAgYHJlY2VpcHRUaW1lIOKJpCDPhGApLgotICoqTmV3IFByb3Bvc2l0aW9uIC8gVGhlb3JlbSoqOgogIDEuIGB2ZXJpZnlDb21wYWN0Q2VydF9zb3VuZGA6IFNvdW5kbmVzcyBvdmVyIGFyYml0cmFyeSAocG90ZW50aWFsbHkgaW5maW5pdGUpIGDOqWAuCiAgMi4gYGNvbXBhY3RfZmFpbHNhZmVfcmV0ZW50aW9uYDogVW5jb25kaXRpb25hbCBgQypfdChFKSDiioYgQ192ZXJpZmllZGAgZm9yIEFOWSBzb2x2ZXIuCiAgMy4gYGNvbXBhY3RDZXJ0X3JldXNhYmxlX3VuZGVyX2FkZGl0aW9uYDogTW9ub3RvbmUgcmV1c2Ugd2hlbiBuZXcgZXZpZGVuY2UgYXJyaXZlcy4KLSAqKk5ldyBDb3VudGVyZXhhbXBsZSAvIFdpdG5lc3MqKjoKICAxLiBgY291bnRlcmV4YW1wbGVfcmV0cmFjdGlvbl9pbnZhbGlkYXRlc19jZXJ0YDogRXZpZGVuY2UgcmV0cmFjdGlvbiBpbnZhbGlkYXRlcyBhCiAgICAgcHJldmlvdXNseSB2YWxpZCBjZXJ0aWZpY2F0ZSBhbmQgZm9yY2VzIHJldGVudGlvbi4KICAyLiBgY291bnRlcmV4YW1wbGVfZGV2aWNlX29yX2Z1dHVyZV9jZXJ0X3JlamVjdGVkYDogQSBgRGV2aWNlYCBvciBmdXR1cmUtcmVjZWlwdAogICAgIGNlcnRpZmljYXRlIGlzIHJlamVjdGVkIGZvciBgKFBlcnNvbiwgz4QpYC4KLS8KCm5hbWVzcGFjZSBGb290cHJpbnRXZWZ0TWF0aC5QaGFzZTIuQ29tcGFjdFBDRQoKb3BlbiBGb290cHJpbnRXZWZ0TWF0aAoKLy0tIEV4cGxpY2l0IHF1ZXJ5IGNvbnRleHQgYmluZGluZyBhIGNlcnRpZmljYXRlIHRvIGEgc3BlY2lmaWMgRm9vdHByaW50IHF1ZXJ5LiAtLwpzdHJ1Y3R1cmUgUXVlcnlDb250ZXh0IChVIDogVHlwZSopIHdoZXJlCiAgbW9kZWxJZCA6IE5hdAogIGN1dG9mZlRpbWUgOiBUaW1lCiAgdGFyZ2V0S2luZCA6IEVudGl0eUtpbmQKICB0YXJnZXRUaW1lIDogVGltZQogIHVuaXQgOiBVCiAgZGVyaXZpbmcgRGVjaWRhYmxlRXEsIFJlcHIKCi8tLSBNZXRhZGF0YSBvZiBhbiBldmlkZW5jZSBpdGVtIGNoZWNrZWQgYnkgdGhlIGluZGVwZW5kZW50IHZlcmlmaWVyLiAtLwpzdHJ1Y3R1cmUgVmVyaWZpYWJsZUV2aWRlbmNlTWV0YSAozrkgOiBUeXBlKikgd2hlcmUKICBpZCA6IM65CiAgb2JzVGltZSA6IFRpbWUKICByZWNlaXB0VGltZSA6IFRpbWUKICB0YXJnZXRLaW5kIDogRW50aXR5S2luZAogIHZpc2liaWxpdHkgOiBWaXNpYmlsaXR5CiAgc3RhdGUgOiBFdmlkZW5jZVN0YXRlCiAgZGVyaXZpbmcgRGVjaWRhYmxlRXEsIFJlcHIKCi8tLSBEZWNpZGFibGUgYWRtaXNzaWJpbGl0eSBwcmVkaWNhdGUgY2hlY2tlZCBieSB0aGUgdmVyaWZpZXIgYXQgYCjPhCwga2luZClgLiAtLwpkZWYgVmVyaWZpYWJsZUV2aWRlbmNlTWV0YS5pc0FkbWlzc2libGVCIHvOuSA6IFR5cGUqfSAobSA6IFZlcmlmaWFibGVFdmlkZW5jZU1ldGEgzrkpCiAgICAoz4QgOiBUaW1lKSAoa2luZCA6IEVudGl0eUtpbmQpIDogQm9vbCA6PQogIChtLnZpc2liaWxpdHkgPT0gLnB1YmxpY18pICYmCiAgKG0uc3RhdGUgPT0gLmNvbmZpcm1lZCkgJiYKICAobS50YXJnZXRLaW5kID09IGtpbmQpICYmCiAgZGVjaWRlIChtLnJlY2VpcHRUaW1lIOKJpCDPhCkKCi8tLSBBICoqQ29tcGFjdCBFeGNsdXNpb24gQ2VydGlmaWNhdGUqKiB0aGF0IGRvZXMgTk9UIGVudW1lcmF0ZSBpbmRpdmlkdWFsIGhpc3RvcmllcyBgaCDiiIggzqlgOgogICAgLSBgZGlyZWN0VW5pdFJlZnV0ZXJgOiBBIHNpbmdsZSBhZG1pc3NpYmxlIGV2aWRlbmNlIGl0ZW0gYGVgIHdob3NlIHVuaXQtbGV2ZWwgbGVtbWEKICAgICAgcmVmdXRlcyBldmVyeSBoaXN0b3J5IHBsYWNpbmcgdGhlIHRhcmdldCBhdCBgY3R4LnVuaXRgLiBWZXJpZmljYXRpb24gY29zdDogYE8oMSlgLgogICAgLSBgYWJzdHJhY3RQYXJ0aXRpb25gOiBBIGZpbml0ZSBsaXN0IG9mIGFic3RyYWN0IGJsb2NrcyBgYmxvY2tzIDogTGlzdCBBYCB0aGF0IGNvdmVyCiAgICAgIGB7aCDiiIggzqlfTSB8IGN0eC51bml0IOKIiCBxIGh9YCwgdG9nZXRoZXIgd2l0aCBhIGNpdGVkIHJlZnV0ZXIgYHJlZnV0ZXJPZiBhYCBmb3IgZWFjaAogICAgICBibG9jay4gVmVyaWZpY2F0aW9uIGNvc3Q6IGBPKHxibG9ja3N8KWAsIGluZGVwZW5kZW50IG9mIGB8zqlfTXxgLiAtLwppbmR1Y3RpdmUgQ29tcGFjdENlcnRCb2R5IChBIM65IDogVHlwZSopIHdoZXJlCiAgfCBkaXJlY3RVbml0UmVmdXRlciAoZXZJZCA6IM65KQogIHwgYWJzdHJhY3RQYXJ0aXRpb24gKGJsb2NrcyA6IExpc3QgKEEgw5cgzrkpKQogIGRlcml2aW5nIERlY2lkYWJsZUVxLCBSZXByCgovLS0gQSBjb250ZXh0LWJvdW5kIGNvbXBhY3QgZXhjbHVzaW9uIGNlcnRpZmljYXRlLiAtLwpzdHJ1Y3R1cmUgQ29tcGFjdEV4Y2x1c2lvbkNlcnQgKFUgQSDOuSA6IFR5cGUqKSB3aGVyZQogIGN0eCA6IFF1ZXJ5Q29udGV4dCBVCiAgYm9keSA6IENvbXBhY3RDZXJ0Qm9keSBBIM65CiAgZGVyaXZpbmcgRGVjaWRhYmxlRXEsIFJlcHIKCnNlY3Rpb24gQ29tcGFjdFZlcmlmaWVyCgp2YXJpYWJsZSB7zqkgVSBBIM65IDogVHlwZSp9IFtEZWNpZGFibGVFcSBVXSBbRGVjaWRhYmxlRXEgzrldCgovLS0gVHJ1c3RlZCBzZW1hbnRpYyBjb250cmFjdCBvZiB0aGUgc21hbGwgdmVyaWZpZXIncyBhdG9taWMgY2hlY2tlcnMgKGNoZWNrZWQgaW5kZXBlbmRlbnRseQogICAgb2YgYW55IHVudHJ1c3RlZCBzb2x2ZXIsIGUuZy4gYnkgaW50ZXJ2YWwvcmVhY2hhYmlsaXR5IGJvdW5kcyBvciBleGFjdCBsZW1tYXMpOgogICAgLSBgdW5pdFJlZnV0ZWRCeSBlIHUgPSB0cnVlIOKGkiDiiIAgaCDiiIggzqlfTSwgdSDiiIggcSBoIOKGkiBoIOKIiSBTIGVgCiAgICAtIGBibG9ja1JlZnV0ZWRCeSBhIGUgPSB0cnVlIOKGkiDiiIAgaCDiiIggzrMgYSwgaCDiiIkgUyBlYAogICAgLSBgY292ZXJzVW5pdEZpYmVyIGJsb2NrcyB1ID0gdHJ1ZSDihpIg4oiAIGgg4oiIIM6pX00sIHUg4oiIIHEgaCDihpIg4oiDIGEg4oiIIGJsb2NrcywgaCDiiIggzrMgYWAuIC0vCnN0cnVjdHVyZSBBdG9taWNDaGVja2VyQ29udHJhY3QgKM6pIFUgQSDOuSA6IFR5cGUqKSB3aGVyZQogIG1vZGVsU3BhY2UgOiBTZXQgzqkKICBxIDogzqkg4oaSIFNldCBVCiAgc2F0IDogzrkg4oaSIFNldCDOqQogIM6zIDogQSDihpIgU2V0IM6pCiAgdW5pdFJlZnV0ZWRCeSA6IM65IOKGkiBVIOKGkiBCb29sCiAgYmxvY2tSZWZ1dGVkQnkgOiBBIOKGkiDOuSDihpIgQm9vbAogIGNvdmVyc1VuaXRGaWJlciA6IExpc3QgQSDihpIgVSDihpIgQm9vbAogIHVuaXRSZWZ1dGVkX3NvdW5kIDog4oiAIGUgdSwgdW5pdFJlZnV0ZWRCeSBlIHUgPSB0cnVlIOKGkgogICAg4oiAIGgg4oiIIG1vZGVsU3BhY2UsIHUg4oiIIHEgaCDihpIgaCDiiIkgc2F0IGUKICBibG9ja1JlZnV0ZWRfc291bmQgOiDiiIAgYSBlLCBibG9ja1JlZnV0ZWRCeSBhIGUgPSB0cnVlIOKGkgogICAg4oiAIGgg4oiIIM6zIGEsIGgg4oiJIHNhdCBlCiAgY292ZXJzVW5pdEZpYmVyX3NvdW5kIDog4oiAIGJsb2NrcyB1LCBjb3ZlcnNVbml0RmliZXIgYmxvY2tzIHUgPSB0cnVlIOKGkgogICAg4oiAIGgg4oiIIG1vZGVsU3BhY2UsIHUg4oiIIHEgaCDihpIg4oiDIGEg4oiIIGJsb2NrcywgaCDiiIggzrMgYQoKLy0tIEV4ZWN1dGFibGUsIGRlY2lkYWJsZSBjaGVjayB0aGF0IGV2aWRlbmNlIGBlSWRgIGlzIHByZXNlbnQgaW4gdGhlIGFjdGl2ZSBldmlkZW5jZSBsaXN0IGBFYAogICAgYW5kIHNhdGlzZmllcyBhZG1pc3NpYmlsaXR5IGZvciBgKGN0eC5jdXRvZmZUaW1lLCBjdHgudGFyZ2V0S2luZClgLiAtLwpkZWYgaXNBZG1pc3NpYmxlSW4gKEUgOiBMaXN0IChWZXJpZmlhYmxlRXZpZGVuY2VNZXRhIM65KSkKICAgICjPhCA6IFRpbWUpIChraW5kIDogRW50aXR5S2luZCkgKGVJZCA6IM65KSA6IEJvb2wgOj0KICBFLmFueSAoZnVuIG0gPT4gKG0uaWQgPT0gZUlkKSAmJiBtLmlzQWRtaXNzaWJsZUIgz4Qga2luZCkKCi8tLSAqKkV4ZWN1dGFibGUgQ29tcGFjdCBFeGNsdXNpb24gVmVyaWZpZXIqKiAocnVucyBpbiBgTyh8RXwpYCBmb3IgZGlyZWN0IHJlZnV0ZXIgb3IKICAgIGBPKHxibG9ja3N8ICogfEV8KWAgZm9yIGFic3RyYWN0IHBhcnRpdGlvbiDigJQgTkVWRVIgZW51bWVyYXRlcyBgzqlgISkuIC0vCmRlZiB2ZXJpZnlDb21wYWN0Q2VydCAoQyA6IEF0b21pY0NoZWNrZXJDb250cmFjdCDOqSBVIEEgzrkpCiAgICAoRSA6IExpc3QgKFZlcmlmaWFibGVFdmlkZW5jZU1ldGEgzrkpKQogICAgKGV4cGVjdGVkQ3R4IDogUXVlcnlDb250ZXh0IFUpCiAgICAoY2VydCA6IENvbXBhY3RFeGNsdXNpb25DZXJ0IFUgQSDOuSkgOiBCb29sIDo9CiAgaWYgY2VydC5jdHggPT0gZXhwZWN0ZWRDdHggdGhlbgogICAgbWF0Y2ggY2VydC5ib2R5IHdpdGgKICAgIHwgLmRpcmVjdFVuaXRSZWZ1dGVyIGVJZCA9PgogICAgICAgIGlzQWRtaXNzaWJsZUluIEUgZXhwZWN0ZWRDdHguY3V0b2ZmVGltZSBleHBlY3RlZEN0eC50YXJnZXRLaW5kIGVJZCAmJgogICAgICAgIEMudW5pdFJlZnV0ZWRCeSBlSWQgZXhwZWN0ZWRDdHgudW5pdAogICAgfCAuYWJzdHJhY3RQYXJ0aXRpb24gcGFpcnMgPT4KICAgICAgICBDLmNvdmVyc1VuaXRGaWJlciAocGFpcnMubWFwIFByb2QuZnN0KSBleHBlY3RlZEN0eC51bml0ICYmCiAgICAgICAgcGFpcnMuYWxsIChmdW4gcCA9PgogICAgICAgICAgaXNBZG1pc3NpYmxlSW4gRSBleHBlY3RlZEN0eC5jdXRvZmZUaW1lIGV4cGVjdGVkQ3R4LnRhcmdldEtpbmQgcC4yICYmCiAgICAgICAgICBDLmJsb2NrUmVmdXRlZEJ5IHAuMSBwLjIpCiAgZWxzZQogICAgZmFsc2UKCi8tLSBJZGVhbCBjb25zaXN0ZW50IGhpc3Rvcnkgc2V0IGZvciBhbGwgYWRtaXNzaWJsZSBldmlkZW5jZSBpdGVtcyBpbiBgRWAgYXQgYCjPhCwga2luZClgLiAtLwpkZWYgYWRtaXNzaWJsZUhpc3RvcmllcyAoQyA6IEF0b21pY0NoZWNrZXJDb250cmFjdCDOqSBVIEEgzrkpCiAgICAoRSA6IExpc3QgKFZlcmlmaWFibGVFdmlkZW5jZU1ldGEgzrkpKSAoz4QgOiBUaW1lKSAoa2luZCA6IEVudGl0eUtpbmQpIDogU2V0IM6pIDo9CiAge2gg4oiIIEMubW9kZWxTcGFjZSB8IOKIgCBtIOKIiCBFLCBtLmlzQWRtaXNzaWJsZUIgz4Qga2luZCA9IHRydWUg4oaSIGgg4oiIIEMuc2F0IG0uaWR9CgovLS0gSWRlYWwgb3V0ZXIgdW5pdCBzZXQgYEMqKEUsIM+ELCBraW5kKWAgb3ZlciBhcmJpdHJhcnkgKHBvc3NpYmx5IGluZmluaXRlKSBgzqlgLiAtLwpkZWYgaWRlYWxBZG1pc3NpYmxlVW5pdHMgKEMgOiBBdG9taWNDaGVja2VyQ29udHJhY3QgzqkgVSBBIM65KQogICAgKEUgOiBMaXN0IChWZXJpZmlhYmxlRXZpZGVuY2VNZXRhIM65KSkgKM+EIDogVGltZSkgKGtpbmQgOiBFbnRpdHlLaW5kKSA6IFNldCBVIDo9CiAgcHJvaiBDLnEgKGFkbWlzc2libGVIaXN0b3JpZXMgQyBFIM+EIGtpbmQpCgpsZW1tYSBpc0FkbWlzc2libGVJbl90cnVlX2lmZiB7RSA6IExpc3QgKFZlcmlmaWFibGVFdmlkZW5jZU1ldGEgzrkpfSB7z4QgOiBUaW1lfQogICAge2tpbmQgOiBFbnRpdHlLaW5kfSB7ZUlkIDogzrl9IDoKICAgIGlzQWRtaXNzaWJsZUluIEUgz4Qga2luZCBlSWQgPSB0cnVlIOKGlAogICAgICDiiIMgbSDiiIggRSwgbS5pZCA9IGVJZCDiiKcgbS5pc0FkbWlzc2libGVCIM+EIGtpbmQgPSB0cnVlIDo9IGJ5CiAgc2ltcCBbaXNBZG1pc3NpYmxlSW5dCgovLS0gW05ldyBQcm9wb3NpdGlvbl0gKipDb21wYWN0IFZlcmlmaWVyIFNvdW5kbmVzcyBUaGVvcmVtIChBcmJpdHJhcnkgYM6pYCkqKjoKICAgIElmIGB2ZXJpZnlDb21wYWN0Q2VydGAgcmV0dXJucyBgdHJ1ZWAsIHRoZW4gYGV4cGVjdGVkQ3R4LnVuaXQg4oiJIEMqKEUsIM+ELCBraW5kKWAg4oCUCiAgICBob2xkaW5nIGV2ZW4gd2hlbiBgzqlgIGlzIGh1Z2Ugb3IgaW5maW5pdGUsIHdpdGhvdXQgZW51bWVyYXRpbmcgYM6pYC4gLS8KdGhlb3JlbSB2ZXJpZnlDb21wYWN0Q2VydF9zb3VuZCAoQyA6IEF0b21pY0NoZWNrZXJDb250cmFjdCDOqSBVIEEgzrkpCiAgICAoRSA6IExpc3QgKFZlcmlmaWFibGVFdmlkZW5jZU1ldGEgzrkpKQogICAgKGV4cGVjdGVkQ3R4IDogUXVlcnlDb250ZXh0IFUpCiAgICAoY2VydCA6IENvbXBhY3RFeGNsdXNpb25DZXJ0IFUgQSDOuSkKICAgIChodmVyIDogdmVyaWZ5Q29tcGFjdENlcnQgQyBFIGV4cGVjdGVkQ3R4IGNlcnQgPSB0cnVlKSA6CiAgICBleHBlY3RlZEN0eC51bml0IOKIiSBpZGVhbEFkbWlzc2libGVVbml0cyBDIEUgZXhwZWN0ZWRDdHguY3V0b2ZmVGltZSBleHBlY3RlZEN0eC50YXJnZXRLaW5kIDo9IGJ5CiAgcmNhc2VzIGNlcnQgd2l0aCDin6hjdHgsIGJvZHnin6kKICB1bmZvbGQgdmVyaWZ5Q29tcGFjdENlcnQgYXQgaHZlcgogIGRzaW1wIG9ubHkgYXQgaHZlcgogIGJ5X2Nhc2VzIGhjdHggOiAoY3R4ID09IGV4cGVjdGVkQ3R4KSA9IHRydWUKICDCtyBydyBbaWZfcG9zIGhjdHhdIGF0IGh2ZXIKICAgIGNhc2VzIGJvZHkgd2l0aAogICAgfCBkaXJlY3RVbml0UmVmdXRlciBlSWQgPT4KICAgICAgc2ltcCBvbmx5IFtCb29sLmFuZF9lcV90cnVlXSBhdCBodmVyCiAgICAgIHJjYXNlcyBodmVyIHdpdGgg4p+oaGFkbSwgaHJlZuKfqQogICAgICByY2FzZXMgaXNBZG1pc3NpYmxlSW5fdHJ1ZV9pZmYubXAgaGFkbSB3aXRoIOKfqG0sIGhtRSwgcmZsLCBobWFkbeKfqQogICAgICByaW50cm8gaHUKICAgICAgcmNhc2VzIG1lbV9wcm9qLm1wIGh1IHdpdGgg4p+oaCwg4p+oaG1vZCwgaHNhdEFsbOKfqSwgaHVx4p+pCiAgICAgIGhhdmUgaHNhdCA6IGgg4oiIIEMuc2F0IG0uaWQgOj0gaHNhdEFsbCBtIGhtRSBobWFkbQogICAgICBleGFjdCBDLnVuaXRSZWZ1dGVkX3NvdW5kIG0uaWQgZXhwZWN0ZWRDdHgudW5pdCBocmVmIGggaG1vZCBodXEgaHNhdAogICAgfCBhYnN0cmFjdFBhcnRpdGlvbiBwYWlycyA9PgogICAgICBzaW1wIG9ubHkgW0Jvb2wuYW5kX2VxX3RydWUsIExpc3QuYWxsX2VxX3RydWVdIGF0IGh2ZXIKICAgICAgcmNhc2VzIGh2ZXIgd2l0aCDin6hoY292LCBoYWxs4p+pCiAgICAgIHJpbnRybyBodQogICAgICByY2FzZXMgbWVtX3Byb2oubXAgaHUgd2l0aCDin6hoLCDin6hobW9kLCBoc2F0QWxs4p+pLCBodXHin6kKICAgICAgcmNhc2VzIEMuY292ZXJzVW5pdEZpYmVyX3NvdW5kIChwYWlycy5tYXAgUHJvZC5mc3QpIGV4cGVjdGVkQ3R4LnVuaXQgaGNvdiBoIGhtb2QgaHVxIHdpdGgKICAgICAgICDin6hhLCBoYU1lbSwgaGhh4p+pCiAgICAgIHJjYXNlcyBMaXN0Lm1lbV9tYXAubXAgaGFNZW0gd2l0aCDin6hwLCBocE1lbSwgcmZs4p+pCiAgICAgIGhhdmUgaHAgOj0gaGFsbCBwIGhwTWVtCiAgICAgIHJjYXNlcyBocCB3aXRoIOKfqGhhZG0sIGhyZWbin6kKICAgICAgcmNhc2VzIGlzQWRtaXNzaWJsZUluX3RydWVfaWZmLm1wIGhhZG0gd2l0aCDin6htLCBobUUsIGhtaWQsIGhtYWRt4p+pCiAgICAgIGhhdmUgaHNhdCA6IGgg4oiIIEMuc2F0IHAuMiA6PSBobWlkIOKWuCBoc2F0QWxsIG0gaG1FIGhtYWRtCiAgICAgIGV4YWN0IEMuYmxvY2tSZWZ1dGVkX3NvdW5kIHAuMSBwLjIgaHJlZiBoIGhoYSBoc2F0CiAgwrcgcncgW2lmX25lZyBoY3R4XSBhdCBodmVyCiAgICBleGFjdCBhYnN1cmQgaHZlciAoYnkgZGVjaWRlKQoKLy0tICoqRmFpbC1TYWZlIFZlcmlmaWVkIE91dGVyIFNldCoqIGZvciBhbiB1bnRydXN0ZWQgc29sdmVyICh3aGljaCBtYXkgcmV0dXJuIGBub25lYCBvbgogICAgdGltZW91dC9mYWlsdXJlIG9yIHJldHVybiBhbiBhcmJpdHJhcnkgZm9yZ2VkL3N0YWxlIGNlcnRpZmljYXRlKS4gLS8KZGVmIHZlcmlmaWVkQ29tcGFjdE91dGVyVW5pdHMgKEMgOiBBdG9taWNDaGVja2VyQ29udHJhY3QgzqkgVSBBIM65KQogICAgKEUgOiBMaXN0IChWZXJpZmlhYmxlRXZpZGVuY2VNZXRhIM65KSkKICAgIChtb2RlbElkIDogTmF0KSAoz4QgOiBUaW1lKSAoa2luZCA6IEVudGl0eUtpbmQpICh0IDogVGltZSkKICAgIChzb2x2ZXIgOiBVIOKGkiBPcHRpb24gKENvbXBhY3RFeGNsdXNpb25DZXJ0IFUgQSDOuSkpIDogU2V0IFUgOj0KICB7dSB8IG1hdGNoIHNvbHZlciB1IHdpdGgKICAgICAgIHwgbm9uZSA9PiBUcnVlCiAgICAgICB8IHNvbWUgY2VydCA9PgogICAgICAgICAgIHZlcmlmeUNvbXBhY3RDZXJ0IEMgRSDin6htb2RlbElkLCDPhCwga2luZCwgdCwgdeKfqSBjZXJ0ID0gZmFsc2V9CgovLS0gW05ldyBQcm9wb3NpdGlvbl0gKipGYWlsLVNhZmUgUmV0ZW50aW9uIFVuZGVyIFVudHJ1c3RlZCAvIFRpbWVkLU91dCBTb2x2ZXJzKio6CiAgICBGb3IgQU5ZIHNvbHZlciBgc29sdmVyYCAoaW5jbHVkaW5nIGFkdmVyc2FyaWFsLCBidWdneSwgb3IgdGltZWQtb3V0IHJldHVybmluZyBgbm9uZWApLAogICAgYEMqKEUsIM+ELCBraW5kKSDiioYgdmVyaWZpZWRDb21wYWN0T3V0ZXJVbml0cyAuLi4gc29sdmVyYC4gLS8KdGhlb3JlbSBjb21wYWN0X2ZhaWxzYWZlX3JldGVudGlvbiAoQyA6IEF0b21pY0NoZWNrZXJDb250cmFjdCDOqSBVIEEgzrkpCiAgICAoRSA6IExpc3QgKFZlcmlmaWFibGVFdmlkZW5jZU1ldGEgzrkpKQogICAgKG1vZGVsSWQgOiBOYXQpICjPhCA6IFRpbWUpIChraW5kIDogRW50aXR5S2luZCkgKHQgOiBUaW1lKQogICAgKHNvbHZlciA6IFUg4oaSIE9wdGlvbiAoQ29tcGFjdEV4Y2x1c2lvbkNlcnQgVSBBIM65KSkgOgogICAgaWRlYWxBZG1pc3NpYmxlVW5pdHMgQyBFIM+EIGtpbmQg4oqGCiAgICAgIHZlcmlmaWVkQ29tcGFjdE91dGVyVW5pdHMgQyBFIG1vZGVsSWQgz4Qga2luZCB0IHNvbHZlciA6PSBieQogIGludHJvIHUgaHUKICBzaW1wIG9ubHkgW3ZlcmlmaWVkQ29tcGFjdE91dGVyVW5pdHMsIFNldC5tZW1fb2ZQcmVkX2VxXQogIGNhc2VzIGhzb2wgOiBzb2x2ZXIgdSB3aXRoCiAgfCBub25lID0+IHRyaXZpYWwKICB8IHNvbWUgY2VydCA9PgogICAgY2FzZXMgaHYgOiB2ZXJpZnlDb21wYWN0Q2VydCBDIEUg4p+obW9kZWxJZCwgz4QsIGtpbmQsIHQsIHXin6kgY2VydCB3aXRoCiAgICB8IGZhbHNlID0+IGV4YWN0IGh2CiAgICB8IHRydWUgPT4gZXhhY3QgYWJzdXJkIGh1ICh2ZXJpZnlDb21wYWN0Q2VydF9zb3VuZCBDIEUg4p+obW9kZWxJZCwgz4QsIGtpbmQsIHQsIHXin6kgY2VydCBodikKCi8tLSBbTmV3IFByb3Bvc2l0aW9uXSAqKkNlcnRpZmljYXRlIFJldXNhYmlsaXR5IFVuZGVyIE1vbm90b25lIEV2aWRlbmNlIEFkZGl0aW9uKio6CiAgICBBZGRpbmcgYSBuZXcgZXZpZGVuY2UgaXRlbSBgbU5ld2AgdG8gYEVgIE5FVkVSIGludmFsaWRhdGVzIGEgcHJldmlvdXNseSB2ZXJpZmllZAogICAgY29tcGFjdCBjZXJ0aWZpY2F0ZSEgLS8KdGhlb3JlbSBjb21wYWN0Q2VydF9yZXVzYWJsZV91bmRlcl9hZGRpdGlvbiAoQyA6IEF0b21pY0NoZWNrZXJDb250cmFjdCDOqSBVIEEgzrkpCiAgICAoRSA6IExpc3QgKFZlcmlmaWFibGVFdmlkZW5jZU1ldGEgzrkpKSAobU5ldyA6IFZlcmlmaWFibGVFdmlkZW5jZU1ldGEgzrkpCiAgICAoZXhwZWN0ZWRDdHggOiBRdWVyeUNvbnRleHQgVSkgKGNlcnQgOiBDb21wYWN0RXhjbHVzaW9uQ2VydCBVIEEgzrkpCiAgICAoaHZlciA6IHZlcmlmeUNvbXBhY3RDZXJ0IEMgRSBleHBlY3RlZEN0eCBjZXJ0ID0gdHJ1ZSkgOgogICAgdmVyaWZ5Q29tcGFjdENlcnQgQyAobU5ldyA6OiBFKSBleHBlY3RlZEN0eCBjZXJ0ID0gdHJ1ZSA6PSBieQogIGhhdmUgaGFkbV9jb25zIDog4oiAIGVJZCwKICAgICAgaXNBZG1pc3NpYmxlSW4gRSBleHBlY3RlZEN0eC5jdXRvZmZUaW1lIGV4cGVjdGVkQ3R4LnRhcmdldEtpbmQgZUlkID0gdHJ1ZSDihpIKICAgICAgaXNBZG1pc3NpYmxlSW4gKG1OZXcgOjogRSkgZXhwZWN0ZWRDdHguY3V0b2ZmVGltZSBleHBlY3RlZEN0eC50YXJnZXRLaW5kIGVJZCA9IHRydWUgOj0gYnkKICAgIGludHJvIGVJZCBoCiAgICByY2FzZXMgaXNBZG1pc3NpYmxlSW5fdHJ1ZV9pZmYubXAgaCB3aXRoIOKfqG0sIGhtRSwgaGlkLCBobWFkbeKfqQogICAgZXhhY3QgaXNBZG1pc3NpYmxlSW5fdHJ1ZV9pZmYubXByIOKfqG0sIExpc3QubWVtX2NvbnNfb2ZfbWVtIG1OZXcgaG1FLCBoaWQsIGhtYWRt4p+pCiAgcmNhc2VzIGNlcnQgd2l0aCDin6hjdHgsIGJvZHnin6kKICB1bmZvbGQgdmVyaWZ5Q29tcGFjdENlcnQgYXQgaHZlciDiiqIKICBkc2ltcCBvbmx5IGF0IGh2ZXIg4oqiCiAgYnlfY2FzZXMgaGN0eCA6IChjdHggPT0gZXhwZWN0ZWRDdHgpID0gdHJ1ZQogIMK3IHJ3IFtpZl9wb3MgaGN0eF0gYXQgaHZlciDiiqIKICAgIGNhc2VzIGJvZHkgd2l0aAogICAgfCBkaXJlY3RVbml0UmVmdXRlciBlSWQgPT4KICAgICAgc2ltcCBvbmx5IFtCb29sLmFuZF9lcV90cnVlXSBhdCBodmVyIOKKogogICAgICBleGFjdCDin6hoYWRtX2NvbnMgZUlkIGh2ZXIuMSwgaHZlci4y4p+pCiAgICB8IGFic3RyYWN0UGFydGl0aW9uIHBhaXJzID0+CiAgICAgIHNpbXAgb25seSBbQm9vbC5hbmRfZXFfdHJ1ZSwgTGlzdC5hbGxfZXFfdHJ1ZV0gYXQgaHZlciDiiqIKICAgICAgcmVmaW5lIOKfqGh2ZXIuMSwgZnVuIHAgaHAgPT4gP1/in6kKICAgICAgaGF2ZSBocHYgOj0gaHZlci4yIHAgaHAKICAgICAgZXhhY3Qg4p+oaGFkbV9jb25zIHAuMiBocHYuMSwgaHB2LjLin6kKICDCtyBydyBbaWZfbmVnIGhjdHhdIGF0IGh2ZXIKICAgIGV4YWN0IGFic3VyZCBodmVyIChieSBkZWNpZGUpCgplbmQgQ29tcGFjdFZlcmlmaWVyCgovLS0gW05ldyBDb3VudGVyZXhhbXBsZSAvIFdpdG5lc3NdICoqRXZpZGVuY2UgUmV0cmFjdGlvbiBJbnZhbGlkYXRlcyBDZXJ0aWZpY2F0ZSoqOgogICAgQSBjZXJ0aWZpY2F0ZSB2YWxpZCB1bmRlciBgRSA9IFtt4oKAXWAgaXMgcmVqZWN0ZWQgYWZ0ZXIgYG3igoBgIGlzIHJldHJhY3RlZCAoYEUnID0gW11gKS4gLS8KdGhlb3JlbSBjb3VudGVyZXhhbXBsZV9yZXRyYWN0aW9uX2ludmFsaWRhdGVzX2NlcnQgOgogICAg4oiDIChDIDogQXRvbWljQ2hlY2tlckNvbnRyYWN0IChGaW4gMikgKEZpbiAyKSBVbml0IChGaW4gMSkpCiAgICAgICht4oKAIDogVmVyaWZpYWJsZUV2aWRlbmNlTWV0YSAoRmluIDEpKQogICAgICAoY3R4IDogUXVlcnlDb250ZXh0IChGaW4gMikpCiAgICAgIChjZXJ0IDogQ29tcGFjdEV4Y2x1c2lvbkNlcnQgKEZpbiAyKSBVbml0IChGaW4gMSkpLAogICAgICB2ZXJpZnlDb21wYWN0Q2VydCBDIFtt4oKAXSBjdHggY2VydCA9IHRydWUg4oinCiAgICAgIHZlcmlmeUNvbXBhY3RDZXJ0IEMgW10gY3R4IGNlcnQgPSBmYWxzZSA6PSBieQogIGxldCBDIDogQXRvbWljQ2hlY2tlckNvbnRyYWN0IChGaW4gMikgKEZpbiAyKSBVbml0IChGaW4gMSkgOj0KICAgIHsgbW9kZWxTcGFjZSA6PSBTZXQudW5pdgogICAgICBxIDo9IGZ1biBoID0+IHtofQogICAgICBzYXQgOj0gZnVuIF8gPT4gezB9CiAgICAgIM6zIDo9IGZ1biBfID0+IFNldC51bml2CiAgICAgIHVuaXRSZWZ1dGVkQnkgOj0gZnVuIF8gdSA9PiB1ID09IDEKICAgICAgYmxvY2tSZWZ1dGVkQnkgOj0gZnVuIF8gXyA9PiBmYWxzZQogICAgICBjb3ZlcnNVbml0RmliZXIgOj0gZnVuIF8gXyA9PiBmYWxzZQogICAgICB1bml0UmVmdXRlZF9zb3VuZCA6PSBieQogICAgICAgIGludHJvIF8gdSBocmVmIGggXyBodXEgaHNhdAogICAgICAgIHNpbXAgb25seSBbYmVxX2lmZl9lcV0gYXQgaHJlZgogICAgICAgIHN1YnN0IGhyZWYKICAgICAgICBydyBbU2V0Lm1lbV9zaW5nbGV0b25faWZmXSBhdCBodXEgaHNhdAogICAgICAgIHJ3IFtoc2F0XSBhdCBodXEKICAgICAgICBleGFjdCBhYnN1cmQgaHVxIChieSBkZWNpZGUpCiAgICAgIGJsb2NrUmVmdXRlZF9zb3VuZCA6PSBieSBpbnRybyBfIF8gaDsgc2ltcCBhdCBoCiAgICAgIGNvdmVyc1VuaXRGaWJlcl9zb3VuZCA6PSBieSBpbnRybyBfIF8gaDsgc2ltcCBhdCBoIH0KICBsZXQgbeKCgCA6IFZlcmlmaWFibGVFdmlkZW5jZU1ldGEgKEZpbiAxKSA6PQogICAgeyBpZCA6PSAwLCBvYnNUaW1lIDo9IDEsIHJlY2VpcHRUaW1lIDo9IDIsIHRhcmdldEtpbmQgOj0gLnBlcnNvbiwKICAgICAgdmlzaWJpbGl0eSA6PSAucHVibGljXywgc3RhdGUgOj0gLmNvbmZpcm1lZCB9CiAgbGV0IGN0eCA6IFF1ZXJ5Q29udGV4dCAoRmluIDIpIDo9IOKfqDEsIDUsIC5wZXJzb24sIDEwLCAx4p+pCiAgbGV0IGNlcnQgOiBDb21wYWN0RXhjbHVzaW9uQ2VydCAoRmluIDIpIFVuaXQgKEZpbiAxKSA6PSDin6hjdHgsIC5kaXJlY3RVbml0UmVmdXRlciAw4p+pCiAgZXhhY3Qg4p+oQywgbeKCgCwgY3R4LCBjZXJ0LCBieSBkZWNpZGUsIGJ5IGRlY2lkZeKfqQoKLy0tIFtOZXcgQ291bnRlcmV4YW1wbGUgLyBXaXRuZXNzXSAqKldyb25nLUVudGl0eSAoYERldmljZWApIG9yIEZ1dHVyZS1SZWNlaXB0IChgcmVjZWlwdFRpbWUgPiDPhGApCiAgICBDZXJ0aWZpY2F0ZSBSZWplY3RlZCoqOgogICAgRXZlbiBpZiB0aGUgdW5kZXJseWluZyBsZW1tYSBob2xkcywgdGhlIHZlcmlmaWVyIHJlamVjdHMgYW55IGNlcnRpZmljYXRlIHdob3NlIGNpdGVkCiAgICBldmlkZW5jZSBpcyBmb3IgYERldmljZWAgKHdoZW4gcXVlcnlpbmcgYFBlcnNvbmApIG9yIHJlY2VpdmVkIGFmdGVyIGN1dG9mZiBgz4RgLiAtLwp0aGVvcmVtIGNvdW50ZXJleGFtcGxlX2RldmljZV9vcl9mdXR1cmVfY2VydF9yZWplY3RlZCA6CiAgICDiiIMgKEMgOiBBdG9taWNDaGVja2VyQ29udHJhY3QgKEZpbiAyKSAoRmluIDIpIFVuaXQgKEZpbiAyKSkKICAgICAgKG1EZXYgbUZ1dCA6IFZlcmlmaWFibGVFdmlkZW5jZU1ldGEgKEZpbiAyKSkKICAgICAgKGN0eCA6IFF1ZXJ5Q29udGV4dCAoRmluIDIpKSwKICAgICAgdmVyaWZ5Q29tcGFjdENlcnQgQyBbbURldiwgbUZ1dF0gY3R4IOKfqGN0eCwgLmRpcmVjdFVuaXRSZWZ1dGVyIDDin6kgPSBmYWxzZSDiiKcKICAgICAgdmVyaWZ5Q29tcGFjdENlcnQgQyBbbURldiwgbUZ1dF0gY3R4IOKfqGN0eCwgLmRpcmVjdFVuaXRSZWZ1dGVyIDHin6kgPSBmYWxzZSA6PSBieQogIGxldCBDIDogQXRvbWljQ2hlY2tlckNvbnRyYWN0IChGaW4gMikgKEZpbiAyKSBVbml0IChGaW4gMikgOj0KICAgIHsgbW9kZWxTcGFjZSA6PSBTZXQudW5pdgogICAgICBxIDo9IGZ1biBoID0+IHtofQogICAgICBzYXQgOj0gZnVuIF8gPT4gezB9CiAgICAgIM6zIDo9IGZ1biBfID0+IFNldC51bml2CiAgICAgIHVuaXRSZWZ1dGVkQnkgOj0gZnVuIF8gdSA9PiB1ID09IDEKICAgICAgYmxvY2tSZWZ1dGVkQnkgOj0gZnVuIF8gXyA9PiBmYWxzZQogICAgICBjb3ZlcnNVbml0RmliZXIgOj0gZnVuIF8gXyA9PiBmYWxzZQogICAgICB1bml0UmVmdXRlZF9zb3VuZCA6PSBieQogICAgICAgIGludHJvIF8gdSBocmVmIGggXyBodXEgaHNhdAogICAgICAgIHNpbXAgb25seSBbYmVxX2lmZl9lcV0gYXQgaHJlZgogICAgICAgIHN1YnN0IGhyZWYKICAgICAgICBydyBbU2V0Lm1lbV9zaW5nbGV0b25faWZmXSBhdCBodXEgaHNhdAogICAgICAgIHJ3IFtoc2F0XSBhdCBodXEKICAgICAgICBleGFjdCBhYnN1cmQgaHVxIChieSBkZWNpZGUpCiAgICAgIGJsb2NrUmVmdXRlZF9zb3VuZCA6PSBieSBpbnRybyBfIF8gaDsgc2ltcCBhdCBoCiAgICAgIGNvdmVyc1VuaXRGaWJlcl9zb3VuZCA6PSBieSBpbnRybyBfIF8gaDsgc2ltcCBhdCBoIH0KICBsZXQgbURldiA6IFZlcmlmaWFibGVFdmlkZW5jZU1ldGEgKEZpbiAyKSA6PQogICAgeyBpZCA6PSAwLCBvYnNUaW1lIDo9IDEsIHJlY2VpcHRUaW1lIDo9IDIsIHRhcmdldEtpbmQgOj0gLmRldmljZSwKICAgICAgdmlzaWJpbGl0eSA6PSAucHVibGljXywgc3RhdGUgOj0gLmNvbmZpcm1lZCB9CiAgbGV0IG1GdXQgOiBWZXJpZmlhYmxlRXZpZGVuY2VNZXRhIChGaW4gMikgOj0KICAgIHsgaWQgOj0gMSwgb2JzVGltZSA6PSAxLCByZWNlaXB0VGltZSA6PSAxMCwgdGFyZ2V0S2luZCA6PSAucGVyc29uLAogICAgICB2aXNpYmlsaXR5IDo9IC5wdWJsaWNfLCBzdGF0ZSA6PSAuY29uZmlybWVkIH0KICBsZXQgY3R4IDogUXVlcnlDb250ZXh0IChGaW4gMikgOj0g4p+oMSwgNSwgLnBlcnNvbiwgMTAsIDHin6kKICBleGFjdCDin6hDLCBtRGV2LCBtRnV0LCBjdHgsIGJ5IGRlY2lkZSwgYnkgZGVjaWRl4p+pCgplbmQgRm9vdHByaW50V2VmdE1hdGguUGhhc2UyLkNvbXBhY3RQQ0UK
+import Mathlib.Data.Set.Basic
+import Mathlib.Data.Finset.Basic
+import Mathlib.Order.GaloisConnection.Basic
+import FootprintWeftMath.Basic
+
+/-!
+# Phase 2 / Research 1: Context-Bound Compact Proof-Carrying Exclusion
+
+Addresses Issue #190 (Comment 7807486798) critique of Phase 1 Theme F:
+Phase 1's `verifyExclusion` iterated over `h ∈ Ω_fin`, which re-ran finite history
+enumeration (`O(|Ω|)`). Here we separate:
+1. **Oracle re-enumeration** (`O(|Ω|)`), vs.
+2. **Compact Certificate Verification** (`O(1)` for a direct unit refuter or `O(|blocks|)`
+   for an abstract-partition certificate), which works over **arbitrary (even infinite)**
+   history spaces `Ω` without enumerating histories!
+
+Additionally, every certificate is bound to an explicit `QueryContext`:
+`(modelId, cutoffTime τ, targetKind, targetTime t, unit u)`, ensuring that:
+- Stale certificates (after evidence retraction) are rejected,
+- Wrong-cutoff (`receiptTime > τ`) or wrong-entity (`Device` vs `Person`) certificates
+  are rejected,
+- Valid certificates remain reusable under monotone evidence addition,
+- Untrusted / buggy / timed-out solvers NEVER cause false exclusion of `C*_t(E)`.
+
+## Epistemic Classification
+- **Known Theorem Application**: Proof-Carrying Code / certifying-algorithm separation
+  between untrusted solver and small trusted verifier (Necula 1997; McConnell et al. 2011).
+- **Footprint Extension**: Binding exclusion certificates to Footprint's full query context
+  `(modelId, τ, EntityKind, t, u)` and admissibility semantics (`public_`, `confirmed`,
+  `receiptTime ≤ τ`).
+- **New Proposition / Theorem**:
+  1. `verifyCompactCert_sound`: Soundness over arbitrary (potentially infinite) `Ω`.
+  2. `compact_failsafe_retention`: Unconditional `C*_t(E) ⊆ C_verified` for ANY solver.
+  3. `compactCert_reusable_under_addition`: Monotone reuse when new evidence arrives.
+- **New Counterexample / Witness**:
+  1. `counterexample_retraction_invalidates_cert`: Evidence retraction invalidates a
+     previously valid certificate and forces retention.
+  2. `counterexample_device_or_future_cert_rejected`: A `Device` or future-receipt
+     certificate is rejected for `(Person, τ)`.
+-/
+
+namespace FootprintWeftMath.Phase2.CompactPCE
+
+open FootprintWeftMath
+
+/-- Explicit query context binding a certificate to a specific Footprint query. -/
+structure QueryContext (U : Type*) where
+  modelId : Nat
+  cutoffTime : Time
+  targetKind : EntityKind
+  targetTime : Time
+  unit : U
+  deriving DecidableEq, Repr
+
+/-- Metadata of an evidence item checked by the independent verifier. -/
+structure VerifiableEvidenceMeta (ι : Type*) where
+  id : ι
+  obsTime : Time
+  receiptTime : Time
+  targetKind : EntityKind
+  visibility : Visibility
+  state : EvidenceState
+  deriving DecidableEq, Repr
+
+/-- Decidable admissibility predicate checked by the verifier at `(τ, kind)`. -/
+def VerifiableEvidenceMeta.isAdmissibleB {ι : Type*} (m : VerifiableEvidenceMeta ι)
+    (τ : Time) (kind : EntityKind) : Bool :=
+  (m.visibility == .public_) &&
+  (m.state == .confirmed) &&
+  (m.targetKind == kind) &&
+  decide (m.receiptTime ≤ τ)
+
+/-- A **Compact Exclusion Certificate** that does NOT enumerate individual histories `h ∈ Ω`:
+    - `directUnitRefuter`: A single admissible evidence item `e` whose unit-level lemma
+      refutes every history placing the target at `ctx.unit`. Verification cost: `O(1)`.
+    - `abstractPartition`: A finite list of abstract blocks `blocks : List A` that cover
+      `{h ∈ Ω_M | ctx.unit ∈ q h}`, together with a cited refuter `refuterOf a` for each
+      block. Verification cost: `O(|blocks|)`, independent of `|Ω_M|`. -/
+inductive CompactCertBody (A ι : Type*) where
+  | directUnitRefuter (evId : ι)
+  | abstractPartition (blocks : List (A × ι))
+  deriving DecidableEq, Repr
+
+/-- A context-bound compact exclusion certificate. -/
+structure CompactExclusionCert (U A ι : Type*) where
+  ctx : QueryContext U
+  body : CompactCertBody A ι
+  deriving DecidableEq, Repr
+
+section CompactVerifier
+
+variable {Ω U A ι : Type*} [DecidableEq U] [DecidableEq ι]
+
+/-- Trusted semantic contract of the small verifier's atomic checkers (checked independently
+    of any untrusted solver, e.g. by interval/reachability bounds or exact lemmas):
+    - `unitRefutedBy e u = true → ∀ h ∈ Ω_M, u ∈ q h → h ∉ S e`
+    - `blockRefutedBy a e = true → ∀ h ∈ γ a, h ∉ S e`
+    - `coversUnitFiber blocks u = true → ∀ h ∈ Ω_M, u ∈ q h → ∃ a ∈ blocks, h ∈ γ a`. -/
+structure AtomicCheckerContract (Ω U A ι : Type*) where
+  modelSpace : Set Ω
+  q : Ω → Set U
+  sat : ι → Set Ω
+  γ : A → Set Ω
+  unitRefutedBy : ι → U → Bool
+  blockRefutedBy : A → ι → Bool
+  coversUnitFiber : List A → U → Bool
+  unitRefuted_sound : ∀ e u, unitRefutedBy e u = true →
+    ∀ h ∈ modelSpace, u ∈ q h → h ∉ sat e
+  blockRefuted_sound : ∀ a e, blockRefutedBy a e = true →
+    ∀ h ∈ γ a, h ∉ sat e
+  coversUnitFiber_sound : ∀ blocks u, coversUnitFiber blocks u = true →
+    ∀ h ∈ modelSpace, u ∈ q h → ∃ a ∈ blocks, h ∈ γ a
+
+/-- Executable, decidable check that evidence `eId` is present in the active evidence list `E`
+    and satisfies admissibility for `(ctx.cutoffTime, ctx.targetKind)`. -/
+def isAdmissibleIn (E : List (VerifiableEvidenceMeta ι))
+    (τ : Time) (kind : EntityKind) (eId : ι) : Bool :=
+  E.any (fun m => (m.id == eId) && m.isAdmissibleB τ kind)
+
+/-- **Executable Compact Exclusion Verifier** (runs in `O(|E|)` for direct refuter or
+    `O(|blocks| * |E|)` for abstract partition — NEVER enumerates `Ω`!). -/
+def verifyCompactCert (C : AtomicCheckerContract Ω U A ι)
+    (E : List (VerifiableEvidenceMeta ι))
+    (expectedCtx : QueryContext U)
+    (cert : CompactExclusionCert U A ι) : Bool :=
+  if cert.ctx == expectedCtx then
+    match cert.body with
+    | .directUnitRefuter eId =>
+        isAdmissibleIn E expectedCtx.cutoffTime expectedCtx.targetKind eId &&
+        C.unitRefutedBy eId expectedCtx.unit
+    | .abstractPartition pairs =>
+        C.coversUnitFiber (pairs.map Prod.fst) expectedCtx.unit &&
+        pairs.all (fun p =>
+          isAdmissibleIn E expectedCtx.cutoffTime expectedCtx.targetKind p.2 &&
+          C.blockRefutedBy p.1 p.2)
+  else
+    false
+
+/-- Ideal consistent history set for all admissible evidence items in `E` at `(τ, kind)`. -/
+def admissibleHistories (C : AtomicCheckerContract Ω U A ι)
+    (E : List (VerifiableEvidenceMeta ι)) (τ : Time) (kind : EntityKind) : Set Ω :=
+  {h ∈ C.modelSpace | ∀ m ∈ E, m.isAdmissibleB τ kind = true → h ∈ C.sat m.id}
+
+/-- Ideal outer unit set `C*(E, τ, kind)` over arbitrary (possibly infinite) `Ω`. -/
+def idealAdmissibleUnits (C : AtomicCheckerContract Ω U A ι)
+    (E : List (VerifiableEvidenceMeta ι)) (τ : Time) (kind : EntityKind) : Set U :=
+  proj C.q (admissibleHistories C E τ kind)
+
+lemma isAdmissibleIn_true_iff {E : List (VerifiableEvidenceMeta ι)} {τ : Time}
+    {kind : EntityKind} {eId : ι} :
+    isAdmissibleIn E τ kind eId = true ↔
+      ∃ m ∈ E, m.id = eId ∧ m.isAdmissibleB τ kind = true := by
+  simp [isAdmissibleIn]
+
+/-- [New Proposition] **Compact Verifier Soundness Theorem (Arbitrary `Ω`)**:
+    If `verifyCompactCert` returns `true`, then `expectedCtx.unit ∉ C*(E, τ, kind)` —
+    holding even when `Ω` is huge or infinite, without enumerating `Ω`. -/
+theorem verifyCompactCert_sound (C : AtomicCheckerContract Ω U A ι)
+    (E : List (VerifiableEvidenceMeta ι))
+    (expectedCtx : QueryContext U)
+    (cert : CompactExclusionCert U A ι)
+    (hver : verifyCompactCert C E expectedCtx cert = true) :
+    expectedCtx.unit ∉ idealAdmissibleUnits C E expectedCtx.cutoffTime expectedCtx.targetKind := by
+  rcases cert with ⟨ctx, body⟩
+  unfold verifyCompactCert at hver
+  dsimp only at hver
+  by_cases hctx : (ctx == expectedCtx) = true
+  · rw [if_pos hctx] at hver
+    cases body with
+    | directUnitRefuter eId =>
+      simp only [Bool.and_eq_true] at hver
+      rcases hver with ⟨hadm, href⟩
+      rcases isAdmissibleIn_true_iff.mp hadm with ⟨m, hmE, rfl, hmadm⟩
+      rintro hu
+      rcases mem_proj.mp hu with ⟨h, ⟨hmod, hsatAll⟩, huq⟩
+      have hsat : h ∈ C.sat m.id := hsatAll m hmE hmadm
+      exact C.unitRefuted_sound m.id expectedCtx.unit href h hmod huq hsat
+    | abstractPartition pairs =>
+      simp only [Bool.and_eq_true, List.all_eq_true] at hver
+      rcases hver with ⟨hcov, hall⟩
+      rintro hu
+      rcases mem_proj.mp hu with ⟨h, ⟨hmod, hsatAll⟩, huq⟩
+      rcases C.coversUnitFiber_sound (pairs.map Prod.fst) expectedCtx.unit hcov h hmod huq with
+        ⟨a, haMem, hha⟩
+      rcases List.mem_map.mp haMem with ⟨p, hpMem, rfl⟩
+      have hp := hall p hpMem
+      rcases hp with ⟨hadm, href⟩
+      rcases isAdmissibleIn_true_iff.mp hadm with ⟨m, hmE, hmid, hmadm⟩
+      have hsat : h ∈ C.sat p.2 := hmid ▸ hsatAll m hmE hmadm
+      exact C.blockRefuted_sound p.1 p.2 href h hha hsat
+  · rw [if_neg hctx] at hver
+    exact absurd hver (by decide)
+
+/-- **Fail-Safe Verified Outer Set** for an untrusted solver (which may return `none` on
+    timeout/failure or return an arbitrary forged/stale certificate). -/
+def verifiedCompactOuterUnits (C : AtomicCheckerContract Ω U A ι)
+    (E : List (VerifiableEvidenceMeta ι))
+    (modelId : Nat) (τ : Time) (kind : EntityKind) (t : Time)
+    (solver : U → Option (CompactExclusionCert U A ι)) : Set U :=
+  {u | match solver u with
+       | none => True
+       | some cert =>
+           verifyCompactCert C E ⟨modelId, τ, kind, t, u⟩ cert = false}
+
+/-- [New Proposition] **Fail-Safe Retention Under Untrusted / Timed-Out Solvers**:
+    For ANY solver `solver` (including adversarial, buggy, or timed-out returning `none`),
+    `C*(E, τ, kind) ⊆ verifiedCompactOuterUnits ... solver`. -/
+theorem compact_failsafe_retention (C : AtomicCheckerContract Ω U A ι)
+    (E : List (VerifiableEvidenceMeta ι))
+    (modelId : Nat) (τ : Time) (kind : EntityKind) (t : Time)
+    (solver : U → Option (CompactExclusionCert U A ι)) :
+    idealAdmissibleUnits C E τ kind ⊆
+      verifiedCompactOuterUnits C E modelId τ kind t solver := by
+  intro u hu
+  simp only [verifiedCompactOuterUnits, Set.mem_ofPred_eq]
+  cases hsol : solver u with
+  | none => trivial
+  | some cert =>
+    cases hv : verifyCompactCert C E ⟨modelId, τ, kind, t, u⟩ cert with
+    | false => exact hv
+    | true => exact absurd hu (verifyCompactCert_sound C E ⟨modelId, τ, kind, t, u⟩ cert hv)
+
+/-- [New Proposition] **Certificate Reusability Under Monotone Evidence Addition**:
+    Adding a new evidence item `mNew` to `E` NEVER invalidates a previously verified
+    compact certificate! -/
+theorem compactCert_reusable_under_addition (C : AtomicCheckerContract Ω U A ι)
+    (E : List (VerifiableEvidenceMeta ι)) (mNew : VerifiableEvidenceMeta ι)
+    (expectedCtx : QueryContext U) (cert : CompactExclusionCert U A ι)
+    (hver : verifyCompactCert C E expectedCtx cert = true) :
+    verifyCompactCert C (mNew :: E) expectedCtx cert = true := by
+  have hadm_cons : ∀ eId,
+      isAdmissibleIn E expectedCtx.cutoffTime expectedCtx.targetKind eId = true →
+      isAdmissibleIn (mNew :: E) expectedCtx.cutoffTime expectedCtx.targetKind eId = true := by
+    intro eId h
+    rcases isAdmissibleIn_true_iff.mp h with ⟨m, hmE, hid, hmadm⟩
+    exact isAdmissibleIn_true_iff.mpr ⟨m, List.mem_cons_of_mem mNew hmE, hid, hmadm⟩
+  rcases cert with ⟨ctx, body⟩
+  unfold verifyCompactCert at hver ⊢
+  dsimp only at hver ⊢
+  by_cases hctx : (ctx == expectedCtx) = true
+  · rw [if_pos hctx] at hver ⊢
+    cases body with
+    | directUnitRefuter eId =>
+      simp only [Bool.and_eq_true] at hver ⊢
+      exact ⟨hadm_cons eId hver.1, hver.2⟩
+    | abstractPartition pairs =>
+      simp only [Bool.and_eq_true, List.all_eq_true] at hver ⊢
+      refine ⟨hver.1, fun p hp => ?_⟩
+      have hpv := hver.2 p hp
+      exact ⟨hadm_cons p.2 hpv.1, hpv.2⟩
+  · rw [if_neg hctx] at hver
+    exact absurd hver (by decide)
+
+end CompactVerifier
+
+/-- [New Counterexample / Witness] **Evidence Retraction Invalidates Certificate**:
+    A certificate valid under `E = [m₀]` is rejected after `m₀` is retracted (`E' = []`). -/
+theorem counterexample_retraction_invalidates_cert :
+    ∃ (C : AtomicCheckerContract (Fin 2) (Fin 2) Unit (Fin 1))
+      (m₀ : VerifiableEvidenceMeta (Fin 1))
+      (ctx : QueryContext (Fin 2))
+      (cert : CompactExclusionCert (Fin 2) Unit (Fin 1)),
+      verifyCompactCert C [m₀] ctx cert = true ∧
+      verifyCompactCert C [] ctx cert = false := by
+  let C : AtomicCheckerContract (Fin 2) (Fin 2) Unit (Fin 1) :=
+    { modelSpace := Set.univ
+      q := fun h => {h}
+      sat := fun _ => {0}
+      γ := fun _ => Set.univ
+      unitRefutedBy := fun _ u => u == 1
+      blockRefutedBy := fun _ _ => false
+      coversUnitFiber := fun _ _ => false
+      unitRefuted_sound := by
+        intro _ u href h _ huq hsat
+        simp only [beq_iff_eq] at href
+        subst href
+        rw [Set.mem_singleton_iff] at huq hsat
+        rw [hsat] at huq
+        exact absurd huq (by decide)
+      blockRefuted_sound := by intro _ _ h; simp at h
+      coversUnitFiber_sound := by intro _ _ h; simp at h }
+  let m₀ : VerifiableEvidenceMeta (Fin 1) :=
+    { id := 0, obsTime := 1, receiptTime := 2, targetKind := .person,
+      visibility := .public_, state := .confirmed }
+  let ctx : QueryContext (Fin 2) := ⟨1, 5, .person, 10, 1⟩
+  let cert : CompactExclusionCert (Fin 2) Unit (Fin 1) := ⟨ctx, .directUnitRefuter 0⟩
+  exact ⟨C, m₀, ctx, cert, by decide, by decide⟩
+
+/-- [New Counterexample / Witness] **Wrong-Entity (`Device`) or Future-Receipt (`receiptTime > τ`)
+    Certificate Rejected**:
+    Even if the underlying lemma holds, the verifier rejects any certificate whose cited
+    evidence is for `Device` (when querying `Person`) or received after cutoff `τ`. -/
+theorem counterexample_device_or_future_cert_rejected :
+    ∃ (C : AtomicCheckerContract (Fin 2) (Fin 2) Unit (Fin 2))
+      (mDev mFut : VerifiableEvidenceMeta (Fin 2))
+      (ctx : QueryContext (Fin 2)),
+      verifyCompactCert C [mDev, mFut] ctx ⟨ctx, .directUnitRefuter 0⟩ = false ∧
+      verifyCompactCert C [mDev, mFut] ctx ⟨ctx, .directUnitRefuter 1⟩ = false := by
+  let C : AtomicCheckerContract (Fin 2) (Fin 2) Unit (Fin 2) :=
+    { modelSpace := Set.univ
+      q := fun h => {h}
+      sat := fun _ => {0}
+      γ := fun _ => Set.univ
+      unitRefutedBy := fun _ u => u == 1
+      blockRefutedBy := fun _ _ => false
+      coversUnitFiber := fun _ _ => false
+      unitRefuted_sound := by
+        intro _ u href h _ huq hsat
+        simp only [beq_iff_eq] at href
+        subst href
+        rw [Set.mem_singleton_iff] at huq hsat
+        rw [hsat] at huq
+        exact absurd huq (by decide)
+      blockRefuted_sound := by intro _ _ h; simp at h
+      coversUnitFiber_sound := by intro _ _ h; simp at h }
+  let mDev : VerifiableEvidenceMeta (Fin 2) :=
+    { id := 0, obsTime := 1, receiptTime := 2, targetKind := .device,
+      visibility := .public_, state := .confirmed }
+  let mFut : VerifiableEvidenceMeta (Fin 2) :=
+    { id := 1, obsTime := 1, receiptTime := 10, targetKind := .person,
+      visibility := .public_, state := .confirmed }
+  let ctx : QueryContext (Fin 2) := ⟨1, 5, .person, 10, 1⟩
+  exact ⟨C, mDev, mFut, ctx, by decide, by decide⟩
+
+end FootprintWeftMath.Phase2.CompactPCE
