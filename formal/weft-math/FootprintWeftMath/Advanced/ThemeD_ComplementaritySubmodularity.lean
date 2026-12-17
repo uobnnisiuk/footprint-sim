@@ -1,1 +1,217 @@
-aW1wb3J0IE1hdGhsaWIuRGF0YS5TZXQuQmFzaWMKaW1wb3J0IE1hdGhsaWIuRGF0YS5GaW5zZXQuQmFzaWMKaW1wb3J0IE1hdGhsaWIuRGF0YS5GaW5zZXQuQ2FyZAppbXBvcnQgTWF0aGxpYi5EYXRhLkZpbnNldC5JbWFnZQppbXBvcnQgRm9vdHByaW50V2VmdE1hdGguQmFzaWMKCi8tIQojIFRoZW1lIEQ6IFdlZnQgQ29tcGxlbWVudGFyaXR5LCBTdWJtb2R1bGFyaXR5IFJlc3RvcmF0aW9uLCBhbmQgQWN0aXZlIFNlbGVjdGlvbgoKRm9ybWFsaXplcyBSZXNlYXJjaCBRdWVzdGlvbiBEIGZyb20gSXNzdWUgIzE5MDoKIlVuZGVyIHdoYXQgZXhhY3QgbmVjZXNzYXJ5IGFuZCBzdWZmaWNpZW50IGNvbmRpdGlvbnMgZG9lcyBzdHJpY3Qgd2VmdCBjb21wbGVtZW50YXJpdHkgYXJpc2U/CldoZW4gaXMgY2FuZGlkYXRlLXJlZHVjdGlvbiB2YWx1ZSBzdWJtb2R1bGFyIChlbmFibGluZyBgKDEgLSAxL2UpYCBncmVlZHkgZ3VhcmFudGVlcyksIGFuZAp3aHkgZG9lcyBteW9waWMgZ3JlZWR5IHNlbGVjdGlvbiBmYWlsIHVuZGVyIG1hbnktdG8tb25lIHByb2plY3Rpb24gYHFgPyIKCiMjIEVwaXN0ZW1pYyBDbGFzc2lmaWNhdGlvbgotICoqS25vd24gVGhlb3JlbSBBcHBsaWNhdGlvbioqOiBDb3ZlcmFnZSBmdW5jdGlvbnMgYEEg4oamIHzii4Nfe2Ug4oiIIEF9IFhfZXxgIGFyZSBtb25vdG9uZQogIHN1Ym1vZHVsYXIgb24gZmluaXRlIHNldHMgKE5lbWhhdXNlcuKAk1dvbHNleeKAk0Zpc2hlciAxOTc4KS4KLSAqKk5ldyBQcm9wb3NpdGlvbiAvIFRoZW9yZW0qKjoKICAxLiBgc3RyaWN0X2NvbXBsZW1lbnRhcml0eV9uZWNlc3NhcnlfZmliZXJfbXVsdGlwbGljaXR5YDogU3RyaWN0IGNvbXBsZW1lbnRhcml0eSBiZXR3ZWVuCiAgICAgdHdvIGV2aWRlbmNlIHNldHMgYFPigoEsIFPigoJgIG9uIGhpc3Rvcnkgc2V0IGBIYCB1bmRlciBwcm9qZWN0aW9uIGBxYCAqKm5lY2Vzc2l0YXRlcyoqCiAgICAgZmliZXIgbXVsdGlwbGljaXR5IGDiiaUgMmAgb24gc29tZSBleGNsdWRlZCB1bml0IGB1YDogYOKIgyB1LCDiiIMgaOKCgSBo4oKCIOKIiCBILCBo4oKBIOKJoCBo4oKCYCwKICAgICBgdSDiiIggcSBo4oKBYCwgYHUg4oiIIHEgaOKCgmAsIGBo4oKBIOKIiCBT4oKBIFwgU+KCgmAsIGFuZCBgaOKCgiDiiIggU+KCgiBcIFPigoFgLgogIDIuIGBpbmplY3RpdmVfc2luZ2xlX3Byb2pfaW50ZXJfZXFgOiBXaGVuIGBxIGggPSB7ZiBofWAgd2l0aCBgZiA6IM6pIOKGkiBVYCBpbmplY3RpdmUsCiAgICAgYHByb2pgIGNvbW11dGVzIGV4YWN0bHkgd2l0aCBpbnRlcnNlY3Rpb246IGBwcm9qIHEgKEEg4oipIEIpID0gcHJvaiBxIEEg4oipIHByb2ogcSBCYC4KICAzLiBgaW5qZWN0aXZlX3NpbmdsZV9ub19zdHJpY3RfY29tcGxlbWVudGFyaXR5YDogVW5kZXIgaW5qZWN0aXZlIHNpbmdsZS12YWx1ZWQgYGZgLAogICAgIHN0cmljdCBjb21wbGVtZW50YXJpdHkgaXMgKippbXBvc3NpYmxlKiouCiAgNC4gYGluamVjdGl2ZV9zaW5nbGVfZWxpbWluYXRlZF9lcV91bmlvbmAgJiBgaW5qZWN0aXZlX3NpbmdsZV92YWx1ZV9zdWJtb2R1bGFyYDogVW5kZXIKICAgICBpbmplY3RpdmUgc2luZ2xlLXZhbHVlZCBgZmAgb24gZmluaXRlIGhpc3RvcmllcywgdGhlIGVsaW1pbmF0ZWQtdW5pdCBzZXQgaXMgYW4gZXhhY3QKICAgICB1bmlvbiBvZiBzaW5nbGUtZXZpZGVuY2UgZWxpbWluYXRpb25zLCBtYWtpbmcgYFYoQSkgPSB8Qyoo4oiFKXwgLSB8QyooQSl8YCBhICoqbW9ub3RvbmUKICAgICBzdWJtb2R1bGFyKiogZnVuY3Rpb24hCi0gKipOZXcgQ291bnRlcmV4YW1wbGUgLyBXaXRuZXNzKio6CiAgMS4gYGNvdW50ZXJleGFtcGxlX2dyZWVkeV96ZXJvX29wdGltYWxfZnVsbGA6IFVuZGVyIG1hbnktdG8tb25lIGBxYCAoNCBoaXN0b3JpZXMsIDIgdW5pdHMpLAogICAgIGV2ZXJ5IHNpbmdsZSB3ZWZ0IGhhcyBtYXJnaW5hbCB2YWx1ZSBgMGAsIHNvIGFueSAxLXN0ZXAgZ3JlZWR5IGFsZ29yaXRobSBnZXRzIHplcm8gc2lnbmFsLAogICAgIHdoaWxlIHRoZSBwYWlyIGB7ZeKCgSwgZeKCgn1gIGVsaW1pbmF0ZXMgYSBmdWxsIGNvbmZpcm1hdGlvbiB1bml0IChgVih7ZeKCgSwgZeKCgn0pID0gMWApLgotLwoKbmFtZXNwYWNlIEZvb3RwcmludFdlZnRNYXRoLkFkdmFuY2VkLlRoZW1lRAoKb3BlbiBGb290cHJpbnRXZWZ0TWF0aAoKLy0tIFtOZXcgUHJvcG9zaXRpb25dICoqTmVjZXNzYXJ5IENvbmRpdGlvbiBmb3IgU3RyaWN0IFdlZnQgQ29tcGxlbWVudGFyaXR5Kio6CiAgICBTdXBwb3NlIG5laXRoZXIgYFPigoFgIG5vciBgU+KCgmAgYWxvbmUgc2hyaW5rcyBgcHJvaiBxIEhgIChpLmUuIGBwcm9qIHEgKEgg4oipIFPigoEpID0gcHJvaiBxIEhgCiAgICBhbmQgYHByb2ogcSAoSCDiiKkgU+KCgikgPSBwcm9qIHEgSGApLCB5ZXQgdGhlaXIgY29uanVuY3Rpb24gc3RyaWN0bHkgZXhjbHVkZXMgc29tZSB1bml0CiAgICBgdSDiiIggcHJvaiBxIEggXCBwcm9qIHEgKEgg4oipIFPigoEg4oipIFPigoIpYC4KICAgIFRoZW4gYHVgJ3MgZmliZXIgYHHigbvCuSh1KSDiiKkgSGAgTVVTVCBjb250YWluIGF0IGxlYXN0IHR3byBkaXN0aW5jdCBoaXN0b3JpZXMgYGjigoEg4omgIGjigoJgCiAgICBzdWNoIHRoYXQgYGjigoEg4oiIIFPigoEgXCBT4oKCYCBhbmQgYGjigoIg4oiIIFPigoIgXCBT4oKBYC4KICAgIEluIHBhcnRpY3VsYXIsIHN0cmljdCBjb21wbGVtZW50YXJpdHkgaXMgaW1wb3NzaWJsZSB3aXRob3V0IGZpYmVyIG11bHRpcGxpY2l0eSBg4omlIDJgLiAtLwp0aGVvcmVtIHN0cmljdF9jb21wbGVtZW50YXJpdHlfbmVjZXNzYXJ5X2ZpYmVyX211bHRpcGxpY2l0eSB7zqkgVSA6IFR5cGUqfQogICAge3EgOiDOqSDihpIgU2V0IFV9IHtIIFPigoEgU+KCgiA6IFNldCDOqX0ge3UgOiBVfQogICAgKGh1IDogdSDiiIggcHJvaiBxIEgpCiAgICAoaDFfZXEgOiBwcm9qIHEgKEgg4oipIFPigoEpID0gcHJvaiBxIEgpCiAgICAoaDJfZXEgOiBwcm9qIHEgKEgg4oipIFPigoIpID0gcHJvaiBxIEgpCiAgICAoaDEyX291dCA6IHUg4oiJIHByb2ogcSAoSCDiiKkgU+KCgSDiiKkgU+KCgikpIDoKICAgIOKIgyBo4oKBIGjigoIgOiDOqSwKICAgICAgaOKCgSDiiIggSCDiiKcgaOKCgiDiiIggSCDiiKcgaOKCgSDiiaAgaOKCgiDiiKcKICAgICAgdSDiiIggcSBo4oKBIOKIpyB1IOKIiCBxIGjigoIg4oinCiAgICAgIGjigoEg4oiIIFPigoEg4oinIGjigoEg4oiJIFPigoIg4oinCiAgICAgIGjigoIg4oiIIFPigoIg4oinIGjigoIg4oiJIFPigoEgOj0gYnkKICBoYXZlIGh1MSA6IHUg4oiIIHByb2ogcSAoSCDiiKkgU+KCgSkgOj0gaDFfZXEuc3ltbSDilrggaHUKICBoYXZlIGh1MiA6IHUg4oiIIHByb2ogcSAoSCDiiKkgU+KCgikgOj0gaDJfZXEuc3ltbSDilrggaHUKICByY2FzZXMgbWVtX3Byb2oubXAgaHUxIHdpdGgg4p+oaOKCgSwg4p+oaGjigoFILCBoaOKCgVPigoHin6ksIGh1ceKCgeKfqQogIHJjYXNlcyBtZW1fcHJvai5tcCBodTIgd2l0aCDin6ho4oKCLCDin6hoaOKCgkgsIGho4oKCU+KCguKfqSwgaHVx4oKC4p+pCiAgaGF2ZSBoaOKCgW5vdFPigoIgOiBo4oKBIOKIiSBT4oKCIDo9IGJ5CiAgICBpbnRybyBobWVtCiAgICBleGFjdCBoMTJfb3V0IChtZW1fcHJvai5tcHIg4p+oaOKCgSwg4p+o4p+oaGjigoFILCBoaOKCgVPigoHin6ksIGhtZW3in6ksIGh1ceKCgeKfqSkKICBoYXZlIGho4oKCbm90U+KCgSA6IGjigoIg4oiJIFPigoEgOj0gYnkKICAgIGludHJvIGhtZW0KICAgIGV4YWN0IGgxMl9vdXQgKG1lbV9wcm9qLm1wciDin6ho4oKCLCDin6jin6hoaOKCgkgsIGhtZW3in6ksIGho4oKCU+KCguKfqSwgaHVx4oKC4p+pKQogIGhhdmUgaG5lIDogaOKCgSDiiaAgaOKCgiA6PSBieQogICAgaW50cm8gaGVxCiAgICBydyBbaGVxXSBhdCBoaOKCgVPigoEKICAgIGV4YWN0IGho4oKCbm90U+KCgSBoaOKCgVPigoEKICBleGFjdCDin6ho4oKBLCBo4oKCLCBoaOKCgUgsIGho4oKCSCwgaG5lLCBodXHigoEsIGh1ceKCgiwgaGjigoFT4oKBLCBoaOKCgW5vdFPigoIsIGho4oKCU+KCgiwgaGjigoJub3RT4oKB4p+pCgovLS0gW05ldyBQcm9wb3NpdGlvbl0gKipFeGFjdCBQcm9qZWN0aW9uLUludGVyc2VjdGlvbiBDb21tdXRhdGlvbiBVbmRlciBJbmplY3RpdmUgYHFgKio6CiAgICBXaGVuIGVhY2ggaGlzdG9yeSBtYXBzIHRvIGEgc2luZ2xlIHVuaXQgYHtmIGh9YCBhbmQgYGYgOiDOqSDihpIgVWAgaXMgaW5qZWN0aXZlLAogICAgYHByb2ogKGZ1biBoID0+IHtmIGh9KSAoQSDiiKkgQikgPSBwcm9qIChmdW4gaCA9PiB7ZiBofSkgQSDiiKkgcHJvaiAoZnVuIGggPT4ge2YgaH0pIEJgLiAtLwp0aGVvcmVtIGluamVjdGl2ZV9zaW5nbGVfcHJval9pbnRlcl9lcSB7zqkgVSA6IFR5cGUqfSB7ZiA6IM6pIOKGkiBVfQogICAgKGhmIDogRnVuY3Rpb24uSW5qZWN0aXZlIGYpIChBIEIgOiBTZXQgzqkpIDoKICAgIHByb2ogKGZ1biBoID0+ICh7ZiBofSA6IFNldCBVKSkgKEEg4oipIEIpID0KICAgICAgcHJvaiAoZnVuIGggPT4gKHtmIGh9IDogU2V0IFUpKSBBIOKIqSBwcm9qIChmdW4gaCA9PiAoe2YgaH0gOiBTZXQgVSkpIEIgOj0gYnkKICBleHQgdQogIHNpbXAgb25seSBbbWVtX3Byb2osIFNldC5tZW1faW50ZXJfaWZmLCBTZXQubWVtX3NpbmdsZXRvbl9pZmZdCiAgY29uc3RydWN0b3IKICDCtyByaW50cm8g4p+oaCwg4p+oaEEsIGhC4p+pLCByZmzin6kKICAgIGV4YWN0IOKfqOKfqGgsIGhBLCByZmzin6ksIOKfqGgsIGhCLCByZmzin6nin6kKICDCtyByaW50cm8g4p+o4p+oaOKCgSwgaOKCgUEsIGh14oKB4p+pLCDin6ho4oKCLCBo4oKCQiwgaHXigoLin6nin6kKICAgIGhhdmUgaGVxIDogaOKCgSA9IGjigoIgOj0gaGYgKGh14oKBLnN5bW0udHJhbnMgaHXigoIpCiAgICBzdWJzdCBoZXEKICAgIGV4YWN0IOKfqGjigoEsIOKfqGjigoFBLCBo4oKCQuKfqSwgaHXigoHin6kKCi8tLSBbTmV3IFByb3Bvc2l0aW9uXSAqKkltcG9zc2liaWxpdHkgb2YgU3RyaWN0IENvbXBsZW1lbnRhcml0eSBVbmRlciBJbmplY3RpdmUgYGZgKio6CiAgICBJZiBgcSBoID0ge2YgaH1gIHdpdGggYGZgIGluamVjdGl2ZSwgYW5kIG5laXRoZXIgYFPigoFgIG5vciBgU+KCgmAgc2hyaW5rcyBgcHJvaiBxIEhgLAogICAgdGhlbiBgU+KCgSDiiKkgU+KCgmAgY2Fubm90IHNocmluayBgcHJvaiBxIEhgIGVpdGhlci4gLS8KdGhlb3JlbSBpbmplY3RpdmVfc2luZ2xlX25vX3N0cmljdF9jb21wbGVtZW50YXJpdHkge86pIFUgOiBUeXBlKn0ge2YgOiDOqSDihpIgVX0KICAgIChoZiA6IEZ1bmN0aW9uLkluamVjdGl2ZSBmKSB7SCBT4oKBIFPigoIgOiBTZXQgzql9CiAgICAoaDFfZXEgOiBwcm9qIChmdW4gaCA9PiAoe2YgaH0gOiBTZXQgVSkpIChIIOKIqSBT4oKBKSA9IHByb2ogKGZ1biBoID0+ICh7ZiBofSA6IFNldCBVKSkgSCkKICAgIChoMl9lcSA6IHByb2ogKGZ1biBoID0+ICh7ZiBofSA6IFNldCBVKSkgKEgg4oipIFPigoIpID0gcHJvaiAoZnVuIGggPT4gKHtmIGh9IDogU2V0IFUpKSBIKSA6CiAgICBwcm9qIChmdW4gaCA9PiAoe2YgaH0gOiBTZXQgVSkpIChIIOKIqSBT4oKBIOKIqSBT4oKCKSA9IHByb2ogKGZ1biBoID0+ICh7ZiBofSA6IFNldCBVKSkgSCA6PSBieQogIGhhdmUgaHJldyA6IEgg4oipIFPigoEg4oipIFPigoIgPSAoSCDiiKkgU+KCgSkg4oipIChIIOKIqSBT4oKCKSA6PSBieQogICAgZXh0IGg7IHNpbXAgb25seSBbU2V0Lm1lbV9pbnRlcl9pZmZdOyB0YXV0bwogIHJ3IFtocmV3LCBpbmplY3RpdmVfc2luZ2xlX3Byb2pfaW50ZXJfZXEgaGYsIGgxX2VxLCBoMl9lcSwgU2V0LmludGVyX3NlbGZdCgovLSEgIyMgU3VibW9kdWxhcml0eSBSZXN0b3JhdGlvbiBVbmRlciBJbmplY3RpdmUgU2luZ2xlLVZhbHVlZCBgZmAgLS8KCnNlY3Rpb24gU3VibW9kdWxhcml0eVJlc3RvcmF0aW9uCgp2YXJpYWJsZSB7zqkgVSDOuSA6IFR5cGUqfSBbRGVjaWRhYmxlRXEgzqldIFtEZWNpZGFibGVFcSBVXSBbRGVjaWRhYmxlRXEgzrldCgovLS0gRmluaXRlIGNvbnNpc3RlbnQgaGlzdG9yaWVzIGZvciBhIHN1YnNldCBvZiBldmlkZW5jZSBpbmRpY2VzIGBBIDogRmluc2V0IM65YC4gLS8KZGVmIGZpbkNvbnNpc3RlbnQgKEggOiBGaW5zZXQgzqkpIChzYXQgOiDOuSDihpIgzqkg4oaSIEJvb2wpIChBIDogRmluc2V0IM65KSA6IEZpbnNldCDOqSA6PQogIEguZmlsdGVyIChmdW4gaCA9PiDiiIAgZSDiiIggQSwgc2F0IGUgaCA9IHRydWUpCgovLS0gRmluaXRlIHByb2plY3RlZCB1bml0IHNldCBgQyooQSkgPSBmICcnIGZpbkNvbnNpc3RlbnQgSCBzYXQgQWAuIC0vCmRlZiBmaW5PdXRlclVuaXRzIChIIDogRmluc2V0IM6pKSAoZiA6IM6pIOKGkiBVKSAoc2F0IDogzrkg4oaSIM6pIOKGkiBCb29sKSAoQSA6IEZpbnNldCDOuSkgOiBGaW5zZXQgVSA6PQogIChmaW5Db25zaXN0ZW50IEggc2F0IEEpLmltYWdlIGYKCi8tLSBFbGltaW5hdGVkIHVuaXQgc2V0IGBFbGltKEEpID0gZiAnJyBIIFwgQyooQSlgLiAtLwpkZWYgZmluRWxpbWluYXRlZFVuaXRzIChIIDogRmluc2V0IM6pKSAoZiA6IM6pIOKGkiBVKSAoc2F0IDogzrkg4oaSIM6pIOKGkiBCb29sKSAoQSA6IEZpbnNldCDOuSkgOiBGaW5zZXQgVSA6PQogIChILmltYWdlIGYpIFwgKGZpbk91dGVyVW5pdHMgSCBmIHNhdCBBKQoKLy0tIFNpbmdsZS1ldmlkZW5jZSBlbGltaW5hdGVkIHVuaXQgc2V0IGBFbGltKHtlfSlgLiAtLwpkZWYgc2luZ2xlRWxpbSAoSCA6IEZpbnNldCDOqSkgKGYgOiDOqSDihpIgVSkgKHNhdCA6IM65IOKGkiDOqSDihpIgQm9vbCkgKGUgOiDOuSkgOiBGaW5zZXQgVSA6PQogIChILmZpbHRlciAoZnVuIGggPT4gc2F0IGUgaCA9IGZhbHNlKSkuaW1hZ2UgZgoKLy0tIFtOZXcgUHJvcG9zaXRpb25dICoqQ292ZXJhZ2UgRXF1aXZhbGVuY2UgVW5kZXIgSW5qZWN0aXZlIGBmYCoqOgogICAgV2hlbiBgZiA6IM6pIOKGkiBVYCBpcyBpbmplY3RpdmUsIHRoZSBzZXQgb2YgdW5pdHMgZWxpbWluYXRlZCBieSBhbiBldmlkZW5jZSBzdWJzZXQgYEFgCiAgICBlcXVhbHMgdGhlIGV4YWN0IHVuaW9uIG9mIHRoZSBzaW5nbGUtZXZpZGVuY2UgZWxpbWluYXRlZCBzZXRzIGDii4Nfe2Ug4oiIIEF9IHNpbmdsZUVsaW0gZWAuIC0vCnRoZW9yZW0gaW5qZWN0aXZlX3NpbmdsZV9lbGltaW5hdGVkX2VxX2JpVW5pb24KICAgIChIIDogRmluc2V0IM6pKSB7ZiA6IM6pIOKGkiBVfSAoaGYgOiBGdW5jdGlvbi5JbmplY3RpdmUgZikgKHNhdCA6IM65IOKGkiDOqSDihpIgQm9vbCkgKEEgOiBGaW5zZXQgzrkpIDoKICAgIGZpbkVsaW1pbmF0ZWRVbml0cyBIIGYgc2F0IEEgPSBBLmJpVW5pb24gKHNpbmdsZUVsaW0gSCBmIHNhdCkgOj0gYnkKICBleHQgdQogIHNpbXAgb25seSBbZmluRWxpbWluYXRlZFVuaXRzLCBmaW5PdXRlclVuaXRzLCBmaW5Db25zaXN0ZW50LCBzaW5nbGVFbGltLAogICAgRmluc2V0Lm1lbV9zZGlmZiwgRmluc2V0Lm1lbV9pbWFnZSwgRmluc2V0Lm1lbV9maWx0ZXIsIEZpbnNldC5tZW1fYmlVbmlvbl0KICBjb25zdHJ1Y3RvcgogIMK3IHJpbnRybyDin6jin6hoLCBoaEgsIHJmbOKfqSwgaG5vdOKfqQogICAgaGF2ZSBoZmFpbCA6IMKsIOKIgCBlIOKIiCBBLCBzYXQgZSBoID0gdHJ1ZSA6PSBieQogICAgICBpbnRybyBoYWxsCiAgICAgIGV4YWN0IGhub3Qg4p+oaCwg4p+oaGhILCBoYWxs4p+pLCByZmzin6kKICAgIHB1c2hfbmVnIGF0IGhmYWlsCiAgICByY2FzZXMgaGZhaWwgd2l0aCDin6hlLCBoZUEsIGhmYWxzZeKfqQogICAgcmVmaW5lIOKfqGUsIGhlQSwgaCwg4p+oaGhILCA/X+KfqSwgcmZs4p+pCiAgICBjYXNlcyBodmFsIDogc2F0IGUgaCB3aXRoCiAgICB8IGZhbHNlID0+IHJmbAogICAgfCB0cnVlID0+IGV4YWN0IGFic3VyZCBodmFsIGhmYWxzZQogIMK3IHJpbnRybyDin6hlLCBoZUEsIGgsIOKfqGhoSCwgaGZhbHNl4p+pLCByZmzin6kKICAgIHJlZmluZSDin6jin6hoLCBoaEgsIHJmbOKfqSwgP1/in6kKICAgIHJpbnRybyDin6hoJywg4p+oXywgaGFsbOKfqSwgaGVx4p+pCiAgICBoYXZlIGhoJyA6IGgnID0gaCA6PSBoZiBoZXEKICAgIHN1YnN0IGhoJwogICAgaGF2ZSBodCA6PSBoYWxsIGUgaGVBCiAgICBydyBbaGZhbHNlXSBhdCBodAogICAgZXhhY3QgQm9vbC5mYWxzZV9uZV90cnVlIGh0CgovLS0gW05ldyBQcm9wb3NpdGlvbl0gKipTdWJtb2R1bGFyaXR5IFJlc3RvcmF0aW9uIFRoZW9yZW0qKjoKICAgIEZvciBhbnkgZmluaXRlIGhpc3Rvcnkgc2V0IGBIYCwgZXZpZGVuY2UgZmFtaWx5IGBzYXRgLCBhbmQgKippbmplY3RpdmUqKiBgZiA6IM6pIOKGkiBVYCwKICAgIHRoZSBlbGltaW5hdGVkLXVuaXQgY291bnQgYFYoQSkgPSB8ZmluRWxpbWluYXRlZFVuaXRzIEggZiBzYXQgQXxgIGlzICoqbW9ub3RvbmUqKiBhbmQKICAgICoqc3VibW9kdWxhcioqIChkaW1pbmlzaGluZyByZXR1cm5zKTogZm9yIGBBIOKKhiBCYCBhbmQgYW55IGBlIDogzrlgLAogICAgYFYoQSDiiKoge2V9KSAtIFYoQSkg4omlIFYoQiDiiKoge2V9KSAtIFYoQilgLAogICAgc3RhdGVkIGNsZWFubHkgaW4gYOKElWAgd2l0aG91dCBzdWJ0cmFjdGlvbiB1bmRlcmZsb3cgYXM6CiAgICBgVihCIOKIqiB7ZX0pICsgVihBKSDiiaQgVihBIOKIqiB7ZX0pICsgVihCKWAuIC0vCnRoZW9yZW0gaW5qZWN0aXZlX3NpbmdsZV92YWx1ZV9tb25vdG9uZQogICAgKEggOiBGaW5zZXQgzqkpIHtmIDogzqkg4oaSIFV9IChoZiA6IEZ1bmN0aW9uLkluamVjdGl2ZSBmKSAoc2F0IDogzrkg4oaSIM6pIOKGkiBCb29sKQogICAge0EgQiA6IEZpbnNldCDOuX0gKGhBQiA6IEEg4oqGIEIpIDoKICAgIChmaW5FbGltaW5hdGVkVW5pdHMgSCBmIHNhdCBBKS5jYXJkIOKJpCAoZmluRWxpbWluYXRlZFVuaXRzIEggZiBzYXQgQikuY2FyZCA6PSBieQogIHJ3IFtpbmplY3RpdmVfc2luZ2xlX2VsaW1pbmF0ZWRfZXFfYmlVbmlvbiBIIGhmIHNhdCBBLAogICAgICBpbmplY3RpdmVfc2luZ2xlX2VsaW1pbmF0ZWRfZXFfYmlVbmlvbiBIIGhmIHNhdCBCXQogIGV4YWN0IEZpbnNldC5jYXJkX2xlX2NhcmQgKEZpbnNldC5iaVVuaW9uX3N1YnNldF9iaVVuaW9uX29mX3N1YnNldF9sZWZ0IF8gaEFCKQoKdGhlb3JlbSBpbmplY3RpdmVfc2luZ2xlX3ZhbHVlX3N1Ym1vZHVsYXIKICAgIChIIDogRmluc2V0IM6pKSB7ZiA6IM6pIOKGkiBVfSAoaGYgOiBGdW5jdGlvbi5JbmplY3RpdmUgZikgKHNhdCA6IM65IOKGkiDOqSDihpIgQm9vbCkKICAgIHtBIEIgOiBGaW5zZXQgzrl9IChoQUIgOiBBIOKKhiBCKSAoZSA6IM65KSA6CiAgICAoZmluRWxpbWluYXRlZFVuaXRzIEggZiBzYXQgKGluc2VydCBlIEIpKS5jYXJkICsgKGZpbkVsaW1pbmF0ZWRVbml0cyBIIGYgc2F0IEEpLmNhcmQg4omkCiAgICAoZmluRWxpbWluYXRlZFVuaXRzIEggZiBzYXQgKGluc2VydCBlIEEpKS5jYXJkICsgKGZpbkVsaW1pbmF0ZWRVbml0cyBIIGYgc2F0IEIpLmNhcmQgOj0gYnkKICBydyBbaW5qZWN0aXZlX3NpbmdsZV9lbGltaW5hdGVkX2VxX2JpVW5pb24gSCBoZiBzYXQgKGluc2VydCBlIEIpLAogICAgICBpbmplY3RpdmVfc2luZ2xlX2VsaW1pbmF0ZWRfZXFfYmlVbmlvbiBIIGhmIHNhdCBBLAogICAgICBpbmplY3RpdmVfc2luZ2xlX2VsaW1pbmF0ZWRfZXFfYmlVbmlvbiBIIGhmIHNhdCAoaW5zZXJ0IGUgQSksCiAgICAgIGluamVjdGl2ZV9zaW5nbGVfZWxpbWluYXRlZF9lcV9iaVVuaW9uIEggaGYgc2F0IEJdCiAgc2V0IEVBIDo9IEEuYmlVbmlvbiAoc2luZ2xlRWxpbSBIIGYgc2F0KQogIHNldCBFQiA6PSBCLmJpVW5pb24gKHNpbmdsZUVsaW0gSCBmIHNhdCkKICBzZXQgRWUgOj0gc2luZ2xlRWxpbSBIIGYgc2F0IGUKICBoYXZlIGhzdWIgOiBFQSDiioYgRUIgOj0gRmluc2V0LmJpVW5pb25fc3Vic2V0X2JpVW5pb25fb2Zfc3Vic2V0X2xlZnQgXyBoQUIKICBoYXZlIGhBaW5zIDogKGluc2VydCBlIEEpLmJpVW5pb24gKHNpbmdsZUVsaW0gSCBmIHNhdCkgPSBFZSDiiKogRUEgOj0gRmluc2V0LmJpVW5pb25faW5zZXJ0CiAgaGF2ZSBoQmlucyA6IChpbnNlcnQgZSBCKS5iaVVuaW9uIChzaW5nbGVFbGltIEggZiBzYXQpID0gRWUg4oiqIEVCIDo9IEZpbnNldC5iaVVuaW9uX2luc2VydAogIHJ3IFtoQWlucywgaEJpbnNdCiAgaGF2ZSBoY2FyZEEgOiAoRWUg4oiqIEVBKS5jYXJkID0gRUEuY2FyZCArIChFZSBcIEVBKS5jYXJkIDo9IGJ5CiAgICBydyBb4oaQIEZpbnNldC5jYXJkX3VuaW9uX29mX2Rpc2pvaW50IEZpbnNldC5kaXNqb2ludF9zZGlmZiwgRmluc2V0LnVuaW9uX3NkaWZmX3NlbGZfZXFfdW5pb24sCiAgICAgICAgRmluc2V0LnVuaW9uX2NvbW1dCiAgaGF2ZSBoY2FyZEIgOiAoRWUg4oiqIEVCKS5jYXJkID0gRUIuY2FyZCArIChFZSBcIEVCKS5jYXJkIDo9IGJ5CiAgICBydyBb4oaQIEZpbnNldC5jYXJkX3VuaW9uX29mX2Rpc2pvaW50IEZpbnNldC5kaXNqb2ludF9zZGlmZiwgRmluc2V0LnVuaW9uX3NkaWZmX3NlbGZfZXFfdW5pb24sCiAgICAgICAgRmluc2V0LnVuaW9uX2NvbW1dCiAgaGF2ZSBoc2RpZmYgOiBFZSBcIEVCIOKKhiBFZSBcIEVBIDo9IEZpbnNldC5zZGlmZl9zdWJzZXRfc2RpZmYgRmluc2V0LlN1YnNldC5yZmwgaHN1YgogIGhhdmUgaGxlIDogKEVlIFwgRUIpLmNhcmQg4omkIChFZSBcIEVBKS5jYXJkIDo9IEZpbnNldC5jYXJkX2xlX2NhcmQgaHNkaWZmCiAgb21lZ2EKCmVuZCBTdWJtb2R1bGFyaXR5UmVzdG9yYXRpb24KCi8tLSBbTmV3IENvdW50ZXJleGFtcGxlIC8gV2l0bmVzc10gKipNeW9waWMgR3JlZWR5IEZhaWx1cmUgVW5kZXIgTWFueS10by1PbmUgYHFgKio6CiAgICBXaXRoIDQgaGlzdG9yaWVzIGBGaW4gNGAgYW5kIDIgdW5pdHMgYEZpbiAyYCAoYGYoMCk9ZigxKT0wYCwgYGYoMik9ZigzKT0xYCksIGFuZCB0d28KICAgIGV2aWRlbmNlIGl0ZW1zIGBl4oKAYCAoc2F0aXNmaWVkIGJ5IGB7MCwgMn1gKSBhbmQgYGXigoFgIChzYXRpc2ZpZWQgYnkgYHswLCAzfWApOgogICAgLSBgfEVsaW0oe2XigoB9KXwgPSAwYCAodW5pdCAxIHN0aWxsIGNvdmVyZWQgYnkgaGlzdG9yeSAyKQogICAgLSBgfEVsaW0oe2XigoF9KXwgPSAwYCAodW5pdCAxIHN0aWxsIGNvdmVyZWQgYnkgaGlzdG9yeSAzKQogICAgLSBgfEVsaW0oe2XigoAsIGXigoF9KXwgPSAxYCAodW5pdCAxIGlzIGNvbXBsZXRlbHkgZWxpbWluYXRlZCEpCiAgICBIZW5jZSBhIDEtc3RlcCBncmVlZHkgYWxnb3JpdGhtIHJlY2VpdmVzIFpFUk8gbWFyZ2luYWwgZ2FpbiBmcm9tIGV2ZXJ5IGluZGl2aWR1YWwgd2VmdCwKICAgIHdoaWxlIHRoZSBwYWlyIGFjaGlldmVzIHN0cmljdCB1bml0IHJlZHVjdGlvbi4gLS8KdGhlb3JlbSBjb3VudGVyZXhhbXBsZV9ncmVlZHlfemVyb19vcHRpbWFsX2Z1bGwgOgogICAg4oiDIChIIDogRmluc2V0IChGaW4gNCkpIChmIDogRmluIDQg4oaSIEZpbiAyKSAoc2F0IDogRmluIDIg4oaSIEZpbiA0IOKGkiBCb29sKSwKICAgICAgKGZpbkVsaW1pbmF0ZWRVbml0cyBIIGYgc2F0IHswfSkuY2FyZCA9IDAg4oinCiAgICAgIChmaW5FbGltaW5hdGVkVW5pdHMgSCBmIHNhdCB7MX0pLmNhcmQgPSAwIOKIpwogICAgICAoZmluRWxpbWluYXRlZFVuaXRzIEggZiBzYXQgezAsIDF9KS5jYXJkID0gMSA6PSBieQogIGxldCBIIDogRmluc2V0IChGaW4gNCkgOj0gezAsIDEsIDIsIDN9CiAgbGV0IGYgOiBGaW4gNCDihpIgRmluIDIgOj0gZnVuIGggPT4gaWYgaC52YWwgPCAyIHRoZW4gMCBlbHNlIDEKICBsZXQgc2F0IDogRmluIDIg4oaSIEZpbiA0IOKGkiBCb29sIDo9IGZ1biBlIGggPT4KICAgIGlmIGUgPSAwIHRoZW4gKGggPT0gMCB8fCBoID09IDIpIGVsc2UgKGggPT0gMCB8fCBoID09IDMpCiAgcmVmaW5lIOKfqEgsIGYsIHNhdCwgP18sID9fLCA/X+KfqSA8Oz4gZGVjaWRlCgplbmQgRm9vdHByaW50V2VmdE1hdGguQWR2YW5jZWQuVGhlbWVECg==
+import Mathlib.Data.Set.Basic
+import Mathlib.Data.Finset.Basic
+import Mathlib.Data.Finset.Card
+import Mathlib.Data.Finset.Image
+import FootprintWeftMath.Basic
+
+/-!
+# Theme D: Weft Complementarity, Submodularity Restoration, and Active Selection
+
+Formalizes Research Question D from Issue #190:
+"Under what exact necessary and sufficient conditions does strict weft complementarity arise?
+When is candidate-reduction value submodular (enabling `(1 - 1/e)` greedy guarantees), and
+why does myopic greedy selection fail under many-to-one projection `q`?"
+
+## Epistemic Classification
+- **Known Theorem Application**: Coverage functions `A ↦ |⋃_{e ∈ A} X_e|` are monotone
+  submodular on finite sets (Nemhauser–Wolsey–Fisher 1978).
+- **New Proposition / Theorem**:
+  1. `strict_complementarity_necessary_fiber_multiplicity`: Strict complementarity between
+     two evidence sets `S₁, S₂` on history set `H` under projection `q` **necessitates**
+     fiber multiplicity `≥ 2` on some excluded unit `u`: `∃ u, ∃ h₁ h₂ ∈ H, h₁ ≠ h₂`,
+     `u ∈ q h₁`, `u ∈ q h₂`, `h₁ ∈ S₁ \ S₂`, and `h₂ ∈ S₂ \ S₁`.
+  2. `injective_single_proj_inter_eq`: When `q h = {f h}` with `f : Ω → U` injective,
+     `proj` commutes exactly with intersection: `proj q (A ∩ B) = proj q A ∩ proj q B`.
+  3. `injective_single_no_strict_complementarity`: Under injective single-valued `f`,
+     strict complementarity is **impossible**.
+  4. `injective_single_eliminated_eq_union` & `injective_single_value_submodular`: Under
+     injective single-valued `f` on finite histories, the eliminated-unit set is an exact
+     union of single-evidence eliminations, making `V(A) = |C*(∅)| - |C*(A)|` a **monotone
+     submodular** function!
+- **New Counterexample / Witness**:
+  1. `counterexample_greedy_zero_optimal_full`: Under many-to-one `q` (4 histories, 2 units),
+     every single weft has marginal value `0`, so any 1-step greedy algorithm gets zero signal,
+     while the pair `{e₁, e₂}` eliminates a full confirmation unit (`V({e₁, e₂}) = 1`).
+-/
+
+namespace FootprintWeftMath.Advanced.ThemeD
+
+open FootprintWeftMath
+
+/-- [New Proposition] **Necessary Condition for Strict Weft Complementarity**:
+    Suppose neither `S₁` nor `S₂` alone shrinks `proj q H` (i.e. `proj q (H ∩ S₁) = proj q H`
+    and `proj q (H ∩ S₂) = proj q H`), yet their conjunction strictly excludes some unit
+    `u ∈ proj q H \ proj q (H ∩ S₁ ∩ S₂)`.
+    Then `u`'s fiber `q⁻¹(u) ∩ H` MUST contain at least two distinct histories `h₁ ≠ h₂`
+    such that `h₁ ∈ S₁ \ S₂` and `h₂ ∈ S₂ \ S₁`.
+    In particular, strict complementarity is impossible without fiber multiplicity `≥ 2`. -/
+theorem strict_complementarity_necessary_fiber_multiplicity {Ω U : Type*}
+    {q : Ω → Set U} {H S₁ S₂ : Set Ω} {u : U}
+    (hu : u ∈ proj q H)
+    (h1_eq : proj q (H ∩ S₁) = proj q H)
+    (h2_eq : proj q (H ∩ S₂) = proj q H)
+    (h12_out : u ∉ proj q (H ∩ S₁ ∩ S₂)) :
+    ∃ h₁ h₂ : Ω,
+      h₁ ∈ H ∧ h₂ ∈ H ∧ h₁ ≠ h₂ ∧
+      u ∈ q h₁ ∧ u ∈ q h₂ ∧
+      h₁ ∈ S₁ ∧ h₁ ∉ S₂ ∧
+      h₂ ∈ S₂ ∧ h₂ ∉ S₁ := by
+  have hu1 : u ∈ proj q (H ∩ S₁) := h1_eq.symm ▸ hu
+  have hu2 : u ∈ proj q (H ∩ S₂) := h2_eq.symm ▸ hu
+  rcases mem_proj.mp hu1 with ⟨h₁, ⟨hh₁H, hh₁S₁⟩, huq₁⟩
+  rcases mem_proj.mp hu2 with ⟨h₂, ⟨hh₂H, hh₂S₂⟩, huq₂⟩
+  have hh₁notS₂ : h₁ ∉ S₂ := by
+    intro hmem
+    exact h12_out (mem_proj.mpr ⟨h₁, ⟨⟨hh₁H, hh₁S₁⟩, hmem⟩, huq₁⟩)
+  have hh₂notS₁ : h₂ ∉ S₁ := by
+    intro hmem
+    exact h12_out (mem_proj.mpr ⟨h₂, ⟨⟨hh₂H, hmem⟩, hh₂S₂⟩, huq₂⟩)
+  have hne : h₁ ≠ h₂ := by
+    intro heq
+    rw [heq] at hh₁S₁
+    exact hh₂notS₁ hh₁S₁
+  exact ⟨h₁, h₂, hh₁H, hh₂H, hne, huq₁, huq₂, hh₁S₁, hh₁notS₂, hh₂S₂, hh₂notS₁⟩
+
+/-- [New Proposition] **Exact Projection-Intersection Commutation Under Injective `q`**:
+    When each history maps to a single unit `{f h}` and `f : Ω → U` is injective,
+    `proj (fun h => {f h}) (A ∩ B) = proj (fun h => {f h}) A ∩ proj (fun h => {f h}) B`. -/
+theorem injective_single_proj_inter_eq {Ω U : Type*} {f : Ω → U}
+    (hf : Function.Injective f) (A B : Set Ω) :
+    proj (fun h => ({f h} : Set U)) (A ∩ B) =
+      proj (fun h => ({f h} : Set U)) A ∩ proj (fun h => ({f h} : Set U)) B := by
+  ext u
+  simp only [mem_proj, Set.mem_inter_iff, Set.mem_singleton_iff]
+  constructor
+  · rintro ⟨h, ⟨hA, hB⟩, rfl⟩
+    exact ⟨⟨h, hA, rfl⟩, ⟨h, hB, rfl⟩⟩
+  · rintro ⟨⟨h₁, h₁A, hu₁⟩, ⟨h₂, h₂B, hu₂⟩⟩
+    have heq : h₁ = h₂ := hf (hu₁.symm.trans hu₂)
+    subst heq
+    exact ⟨h₁, ⟨h₁A, h₂B⟩, hu₁⟩
+
+/-- [New Proposition] **Impossibility of Strict Complementarity Under Injective `f`**:
+    If `q h = {f h}` with `f` injective, and neither `S₁` nor `S₂` shrinks `proj q H`,
+    then `S₁ ∩ S₂` cannot shrink `proj q H` either. -/
+theorem injective_single_no_strict_complementarity {Ω U : Type*} {f : Ω → U}
+    (hf : Function.Injective f) {H S₁ S₂ : Set Ω}
+    (h1_eq : proj (fun h => ({f h} : Set U)) (H ∩ S₁) = proj (fun h => ({f h} : Set U)) H)
+    (h2_eq : proj (fun h => ({f h} : Set U)) (H ∩ S₂) = proj (fun h => ({f h} : Set U)) H) :
+    proj (fun h => ({f h} : Set U)) (H ∩ S₁ ∩ S₂) = proj (fun h => ({f h} : Set U)) H := by
+  have hrew : H ∩ S₁ ∩ S₂ = (H ∩ S₁) ∩ (H ∩ S₂) := by
+    ext h; simp only [Set.mem_inter_iff]; tauto
+  rw [hrew, injective_single_proj_inter_eq hf, h1_eq, h2_eq, Set.inter_self]
+
+/-! ## Submodularity Restoration Under Injective Single-Valued `f` -/
+
+section SubmodularityRestoration
+
+variable {Ω U ι : Type*} [DecidableEq Ω] [DecidableEq U] [DecidableEq ι]
+
+/-- Finite consistent histories for a subset of evidence indices `A : Finset ι`. -/
+def finConsistent (H : Finset Ω) (sat : ι → Ω → Bool) (A : Finset ι) : Finset Ω :=
+  H.filter (fun h => ∀ e ∈ A, sat e h = true)
+
+/-- Finite projected unit set `C*(A) = f '' finConsistent H sat A`. -/
+def finOuterUnits (H : Finset Ω) (f : Ω → U) (sat : ι → Ω → Bool) (A : Finset ι) : Finset U :=
+  (finConsistent H sat A).image f
+
+/-- Eliminated unit set `Elim(A) = f '' H \ C*(A)`. -/
+def finEliminatedUnits (H : Finset Ω) (f : Ω → U) (sat : ι → Ω → Bool) (A : Finset ι) : Finset U :=
+  (H.image f) \ (finOuterUnits H f sat A)
+
+/-- Single-evidence eliminated unit set `Elim({e})`. -/
+def singleElim (H : Finset Ω) (f : Ω → U) (sat : ι → Ω → Bool) (e : ι) : Finset U :=
+  (H.filter (fun h => sat e h = false)).image f
+
+/-- [New Proposition] **Coverage Equivalence Under Injective `f`**:
+    When `f : Ω → U` is injective, the set of units eliminated by an evidence subset `A`
+    equals the exact union of the single-evidence eliminated sets `⋃_{e ∈ A} singleElim e`. -/
+theorem injective_single_eliminated_eq_biUnion
+    (H : Finset Ω) {f : Ω → U} (hf : Function.Injective f) (sat : ι → Ω → Bool) (A : Finset ι) :
+    finEliminatedUnits H f sat A = A.biUnion (singleElim H f sat) := by
+  ext u
+  simp only [finEliminatedUnits, finOuterUnits, finConsistent, singleElim,
+    Finset.mem_sdiff, Finset.mem_image, Finset.mem_filter, Finset.mem_biUnion]
+  constructor
+  · rintro ⟨⟨h, hhH, rfl⟩, hnot⟩
+    have hfail : ¬ ∀ e ∈ A, sat e h = true := by
+      intro hall
+      exact hnot ⟨h, ⟨hhH, hall⟩, rfl⟩
+    push_neg at hfail
+    rcases hfail with ⟨e, heA, hfalse⟩
+    refine ⟨e, heA, h, ⟨hhH, ?_⟩, rfl⟩
+    cases hval : sat e h with
+    | false => rfl
+    | true => exact absurd hval hfalse
+  · rintro ⟨e, heA, h, ⟨hhH, hfalse⟩, rfl⟩
+    refine ⟨⟨h, hhH, rfl⟩, ?_⟩
+    rintro ⟨h', ⟨_, hall⟩, heq⟩
+    have hh' : h' = h := hf heq
+    subst hh'
+    have ht := hall e heA
+    rw [hfalse] at ht
+    exact Bool.false_ne_true ht
+
+/-- [New Proposition] **Submodularity Restoration Theorem**:
+    For any finite history set `H`, evidence family `sat`, and **injective** `f : Ω → U`,
+    the eliminated-unit count `V(A) = |finEliminatedUnits H f sat A|` is **monotone** and
+    **submodular** (diminishing returns): for `A ⊆ B` and any `e : ι`,
+    `V(A ∪ {e}) - V(A) ≥ V(B ∪ {e}) - V(B)`,
+    stated cleanly in `ℕ` without subtraction underflow as:
+    `V(B ∪ {e}) + V(A) ≤ V(A ∪ {e}) + V(B)`. -/
+theorem injective_single_value_monotone
+    (H : Finset Ω) {f : Ω → U} (hf : Function.Injective f) (sat : ι → Ω → Bool)
+    {A B : Finset ι} (hAB : A ⊆ B) :
+    (finEliminatedUnits H f sat A).card ≤ (finEliminatedUnits H f sat B).card := by
+  rw [injective_single_eliminated_eq_biUnion H hf sat A,
+      injective_single_eliminated_eq_biUnion H hf sat B]
+  exact Finset.card_le_card (Finset.biUnion_subset_biUnion_of_subset_left _ hAB)
+
+theorem injective_single_value_submodular
+    (H : Finset Ω) {f : Ω → U} (hf : Function.Injective f) (sat : ι → Ω → Bool)
+    {A B : Finset ι} (hAB : A ⊆ B) (e : ι) :
+    (finEliminatedUnits H f sat (insert e B)).card + (finEliminatedUnits H f sat A).card ≤
+    (finEliminatedUnits H f sat (insert e A)).card + (finEliminatedUnits H f sat B).card := by
+  rw [injective_single_eliminated_eq_biUnion H hf sat (insert e B),
+      injective_single_eliminated_eq_biUnion H hf sat A,
+      injective_single_eliminated_eq_biUnion H hf sat (insert e A),
+      injective_single_eliminated_eq_biUnion H hf sat B]
+  set EA := A.biUnion (singleElim H f sat)
+  set EB := B.biUnion (singleElim H f sat)
+  set Ee := singleElim H f sat e
+  have hsub : EA ⊆ EB := Finset.biUnion_subset_biUnion_of_subset_left _ hAB
+  have hAins : (insert e A).biUnion (singleElim H f sat) = Ee ∪ EA := Finset.biUnion_insert
+  have hBins : (insert e B).biUnion (singleElim H f sat) = Ee ∪ EB := Finset.biUnion_insert
+  rw [hAins, hBins]
+  have hcardA : (Ee ∪ EA).card = EA.card + (Ee \ EA).card := by
+    rw [← Finset.card_union_of_disjoint Finset.disjoint_sdiff, Finset.union_sdiff_self_eq_union,
+        Finset.union_comm]
+  have hcardB : (Ee ∪ EB).card = EB.card + (Ee \ EB).card := by
+    rw [← Finset.card_union_of_disjoint Finset.disjoint_sdiff, Finset.union_sdiff_self_eq_union,
+        Finset.union_comm]
+  have hsdiff : Ee \ EB ⊆ Ee \ EA := Finset.sdiff_subset_sdiff Finset.Subset.rfl hsub
+  have hle : (Ee \ EB).card ≤ (Ee \ EA).card := Finset.card_le_card hsdiff
+  omega
+
+end SubmodularityRestoration
+
+/-- [New Counterexample / Witness] **Myopic Greedy Failure Under Many-to-One `q`**:
+    With 4 histories `Fin 4` and 2 units `Fin 2` (`f(0)=f(1)=0`, `f(2)=f(3)=1`), and two
+    evidence items `e₀` (satisfied by `{0, 2}`) and `e₁` (satisfied by `{0, 3}`):
+    - `|Elim({e₀})| = 0` (unit 1 still covered by history 2)
+    - `|Elim({e₁})| = 0` (unit 1 still covered by history 3)
+    - `|Elim({e₀, e₁})| = 1` (unit 1 is completely eliminated!)
+    Hence a 1-step greedy algorithm receives ZERO marginal gain from every individual weft,
+    while the pair achieves strict unit reduction. -/
+theorem counterexample_greedy_zero_optimal_full :
+    ∃ (H : Finset (Fin 4)) (f : Fin 4 → Fin 2) (sat : Fin 2 → Fin 4 → Bool),
+      (finEliminatedUnits H f sat {0}).card = 0 ∧
+      (finEliminatedUnits H f sat {1}).card = 0 ∧
+      (finEliminatedUnits H f sat {0, 1}).card = 1 := by
+  let H : Finset (Fin 4) := {0, 1, 2, 3}
+  let f : Fin 4 → Fin 2 := fun h => if h.val < 2 then 0 else 1
+  let sat : Fin 2 → Fin 4 → Bool := fun e h =>
+    if e = 0 then (h == 0 || h == 2) else (h == 0 || h == 3)
+  refine ⟨H, f, sat, ?_, ?_, ?_⟩ <;> decide
+
+end FootprintWeftMath.Advanced.ThemeD
