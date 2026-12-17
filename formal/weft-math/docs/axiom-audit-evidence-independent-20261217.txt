@@ -1,0 +1,81 @@
+'FootprintWeftMath.PropositionII.propII_1_history_eq' depends on axioms: [propext, Quot.sound]
+'FootprintWeftMath.PropositionII.propII_1_history_inclusion' depends on axioms: [propext, Quot.sound]
+'FootprintWeftMath.PropositionII.propII_1_unit_projection_inclusion' depends on axioms: [propext, Quot.sound]
+'FootprintWeftMath.PropositionII.propII_1_nonvacuous_history' depends on axioms: [propext, Quot.sound]
+'FootprintWeftMath.PropositionII.propII_1_conditional_truth_inclusion' depends on axioms: [propext, Quot.sound]
+'FootprintWeftMath.PropositionII.propII_1_two_stage_truth_inclusion' depends on axioms: [propext, Quot.sound]
+'FootprintWeftMath.PropositionII.propII_1_conservative_approx_truth_inclusion' depends on axioms: [propext, Quot.sound]
+'FootprintWeftMath.PropositionII.propII_1_empty_history_gives_empty_outer' depends on axioms: [propext, Quot.sound]
+'FootprintWeftMath.PropositionII.counterexample_false_evidence_excludes_truth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.PropositionII.counterexample_model_expansion_breaks_monotonicity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.PropositionII.counterexample_conservative_approx_not_shrinking' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.PropositionII.counterexample_unsafe_approx_excludes_truth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.PropositionII.counterexample_partial_mapping_empty_known_not_zero_search' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.PropositionII.counterexample_history_and_region_shrink_unit_unchanged' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.PropositionI.propI_1_deterministic_single_unit_impossible' does not depend on any axioms
+'FootprintWeftMath.PropositionI.propI_1_safe_outer_must_contain_both' does not depend on any axioms
+'FootprintWeftMath.PropositionI.propI_1_safe_outer_finset_card_ge_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.PropositionI.propI_1_ideal_outer_contains_both' depends on axioms: [propext, Quot.sound]
+'FootprintWeftMath.PropositionI.propI_1_future_receipt_inadmissible' does not depend on any axioms
+'FootprintWeftMath.PropositionI.propI_1_private_inadmissible' does not depend on any axioms
+'FootprintWeftMath.PropositionI.witness_person_device_separation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.PropositionI.contrast_public_received_person_obs_breaks_premise' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.PropositionI.contrast_future_or_private_inadmissible' does not depend on any axioms
+'FootprintWeftMath.PropositionI.contrast_distinct_histories_same_unit_identifiable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.PropositionI.contrast_set_valued_single_history_ambiguity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.PropositionIII.propIII_projection_inter_subset' depends on axioms: [propext, Quot.sound]
+'FootprintWeftMath.PropositionIII.propIII_idempotent_history' depends on axioms: [propext, Quot.sound]
+'FootprintWeftMath.PropositionIII.propIII_idempotent_units' depends on axioms: [propext, Quot.sound]
+'FootprintWeftMath.PropositionIII.propIII_joint_subset_alternative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.PropositionIII.propIII_unknown_branch_alternative_nonrestricting' does not depend on any axioms
+'FootprintWeftMath.PropositionIII.witness_complementarity_4hist_2unit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.PropositionIII.witness_projection_order_strict_subset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.PropositionIII.counterexample_value_not_submodular' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.PropositionIII.counterexample_value_not_supermodular' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.PropositionIII.counterexample_alternative_role_no_reduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.PropositionIII.counterexample_alternative_unknown_branch_unsafe_drop' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.PropositionIII.witness_same_source_distinct_joint_valid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.proj_mono' depends on axioms: [propext, Quot.sound]
+'FootprintWeftMath.mem_proj' depends on axioms: [propext, Quot.sound]
+'FootprintWeftMath.proj_empty' depends on axioms: [propext, Quot.sound]
+'FootprintWeftMath.PublicModel.mem_personUnits_of_twoStageCoversTruth' depends on axioms: [propext, Quot.sound]
+'FootprintWeftMath.consistentHistoriesJoint_nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FootprintWeftMath.consistentHistoriesJoint_cons' depends on axioms: [propext, Quot.sound]

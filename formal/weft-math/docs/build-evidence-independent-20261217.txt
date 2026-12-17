@@ -1,0 +1,358 @@
+# Independent clean rebuild after mochi fixes (2026-12-17)
+# host: K8 Atlas, isolated clone ~/lean-verify-20261217/repo
+✔ [3/10] Built Cache.Cli (219ms)
+✔ [5/10] Built Cache.Lean (226ms)
+✔ [11/67] Built Cache.Env (164ms)
+✔ [13/67] Built Cache.Infra (217ms)
+✔ [15/67] Built Cache.Cli:c.o (351ms)
+✔ [16/67] Built Cache.Lean:c.o (357ms)
+✔ [17/67] Built Cache.Env:c.o (185ms)
+✔ [18/67] Built Batteries.Tactic.OpenPrivate (518ms)
+✔ [20/67] Built Cache.Infra:c.o (105ms)
+✔ [21/67] Built Cache.Location (248ms)
+✔ [23/67] Built Cache.Location:c.o (150ms)
+✔ [24/67] Built Batteries.Tactic.OpenPrivate:c.o (671ms)
+✔ [25/67] Built Cache.IO (790ms)
+✔ [27/67] Built Cache.Hashing (322ms)
+✔ [29/67] Built Cache.Hashing:c.o (383ms)
+✔ [30/67] Built Cache.IO:c.o (1.0s)
+✔ [31/67] Built Cache.Requests (1.1s)
+✔ [33/67] Built Cache.Marker (190ms)
+✔ [35/67] Built Cache.Marker:c.o (90ms)
+✔ [36/67] Built Cache.Upload.Curl (233ms)
+✔ [38/67] Built Cache.Upload.Rclone (282ms)
+✔ [40/67] Built Cache.Query (301ms)
+✔ [42/67] Built Cache.Upload.Curl:c.o (193ms)
+✔ [43/67] Built Cache.Upload.Azure (232ms)
+✔ [45/67] Built Cache.Upload.Rclone:c.o (222ms)
+✔ [46/67] Built Cache.Upload.S3 (331ms)
+✔ [48/67] Built Cache.Warning (294ms)
+✔ [50/67] Built Cache.Upload.Azure:c.o (112ms)
+✔ [51/67] Built Cache.Query:c.o (258ms)
+✔ [52/67] Built Cache.Upload.S3:c.o (184ms)
+✔ [53/67] Built Cache.Warning:c.o (202ms)
+✔ [54/67] Built Cache.Upload.Defs (228ms)
+✔ [56/67] Built Cache.Upload (181ms)
+✔ [58/67] Built Cache.Upload.Defs:c.o (102ms)
+✔ [59/67] Built Cache.Upload:c.o (72ms)
+✔ [60/67] Built Cache.Lake (603ms)
+✔ [62/67] Built Cache.Requests:c.o (1.0s)
+✔ [63/67] Built Cache.Main (491ms)
+✔ [65/67] Built Cache.Lake:c.o (907ms)
+✔ [66/67] Built Cache.Main:c.o (641ms)
+✔ [67/67] Built cache:exe (2.2s)
+Current branch: HEAD
+Using cache from origin: (some leanprover-community/mathlib4)
+Decompressing 9210 already-cached file(s) (1 already decompressed)
+No files to download
+Decompressed 9210 already-cached file(s)
+Completed successfully in 28033 ms!
+cache_get_exit:0
+⚠ [1475/1485] Built FootprintWeftMath.Basic (3.9s)
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Lattice.Indexed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Union` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1476/1485] Ran FootprintWeftMath.Basic:irArts
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Lattice.Indexed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Union` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1477/1485] Built FootprintWeftMath.PropositionII (1.1s)
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Lattice.Indexed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Union` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Lattice.Indexed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Union` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1478/1485] Ran FootprintWeftMath.PropositionII:irArts
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Lattice.Indexed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Union` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Lattice.Indexed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Union` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1479/1485] Built FootprintWeftMath.PropositionI (1.1s)
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Lattice.Indexed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Union` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Lattice.Indexed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Union` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1480/1485] Ran FootprintWeftMath.PropositionI:irArts
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Lattice.Indexed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Union` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Lattice.Indexed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Union` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1481/1485] Built FootprintWeftMath.PropositionIII (1.1s)
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Lattice.Indexed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Union` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Lattice.Indexed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Union` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1482/1485] Ran FootprintWeftMath.PropositionIII:irArts
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Lattice.Indexed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Union` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Lattice.Indexed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Union` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1483/1485] Built FootprintWeftMath (698ms)
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Lattice.Indexed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Union` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Lattice.Indexed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Union` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Lattice.Indexed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Union` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Lattice.Indexed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Union` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Lattice.Indexed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Union` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Lattice.Indexed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Union` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Lattice.Indexed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Union` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Lattice.Indexed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Union` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Lattice.Indexed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Union` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Lattice.Indexed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Union` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Lattice.Indexed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Union` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Lattice.Indexed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Union` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Lattice.Indexed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Union` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Lattice.Indexed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Union` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1484/1485] Ran FootprintWeftMath:irArts
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Lattice.Indexed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Union` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Lattice.Indexed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Union` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Lattice.Indexed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Union` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Lattice.Indexed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Union` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Lattice.Indexed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Union` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Lattice.Indexed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Union` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Lattice.Indexed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Union` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Lattice.Indexed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Union` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Lattice.Indexed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Union` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Lattice.Indexed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Union` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Lattice.Indexed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Union` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Lattice.Indexed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Union` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Lattice.Indexed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Union` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Set.Lattice.Indexed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: FootprintWeftMath/Basic.lean: imports `Mathlib.Data.Finset.Union` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (1485 jobs).
+
+real	0m6.663s
+user	0m4.245s
+sys	0m4.176s
+build_exit:0
+'FootprintWeftMath.PropositionII.propII_1_history_eq' depends on axioms: [propext, Quot.sound]
+'FootprintWeftMath.PropositionII.propII_1_history_inclusion' depends on axioms: [propext, Quot.sound]
+'FootprintWeftMath.PropositionII.propII_1_unit_projection_inclusion' depends on axioms: [propext, Quot.sound]
+'FootprintWeftMath.PropositionII.propII_1_nonvacuous_history' depends on axioms: [propext, Quot.sound]
+'FootprintWeftMath.PropositionII.propII_1_conditional_truth_inclusion' depends on axioms: [propext, Quot.sound]
+'FootprintWeftMath.PropositionII.propII_1_two_stage_truth_inclusion' depends on axioms: [propext, Quot.sound]
+'FootprintWeftMath.PropositionII.propII_1_conservative_approx_truth_inclusion' depends on axioms: [propext, Quot.sound]
+'FootprintWeftMath.PropositionII.propII_1_empty_history_gives_empty_outer' depends on axioms: [propext, Quot.sound]
+'FootprintWeftMath.PropositionII.counterexample_false_evidence_excludes_truth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.PropositionII.counterexample_model_expansion_breaks_monotonicity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.PropositionII.counterexample_conservative_approx_not_shrinking' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.PropositionII.counterexample_unsafe_approx_excludes_truth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.PropositionII.counterexample_partial_mapping_empty_known_not_zero_search' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.PropositionII.counterexample_history_and_region_shrink_unit_unchanged' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.PropositionI.propI_1_deterministic_single_unit_impossible' does not depend on any axioms
+'FootprintWeftMath.PropositionI.propI_1_safe_outer_must_contain_both' does not depend on any axioms
+'FootprintWeftMath.PropositionI.propI_1_safe_outer_finset_card_ge_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.PropositionI.propI_1_ideal_outer_contains_both' depends on axioms: [propext, Quot.sound]
+'FootprintWeftMath.PropositionI.propI_1_future_receipt_inadmissible' does not depend on any axioms
+'FootprintWeftMath.PropositionI.propI_1_private_inadmissible' does not depend on any axioms
+'FootprintWeftMath.PropositionI.witness_person_device_separation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.PropositionI.contrast_public_received_person_obs_breaks_premise' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.PropositionI.contrast_future_or_private_inadmissible' does not depend on any axioms
+'FootprintWeftMath.PropositionI.contrast_distinct_histories_same_unit_identifiable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.PropositionI.contrast_set_valued_single_history_ambiguity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.PropositionIII.propIII_projection_inter_subset' depends on axioms: [propext, Quot.sound]
+'FootprintWeftMath.PropositionIII.propIII_idempotent_history' depends on axioms: [propext, Quot.sound]
+'FootprintWeftMath.PropositionIII.propIII_idempotent_units' depends on axioms: [propext, Quot.sound]
+'FootprintWeftMath.PropositionIII.propIII_joint_subset_alternative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.PropositionIII.propIII_unknown_branch_alternative_nonrestricting' does not depend on any axioms
+'FootprintWeftMath.PropositionIII.witness_complementarity_4hist_2unit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.PropositionIII.witness_projection_order_strict_subset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.PropositionIII.counterexample_value_not_submodular' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.PropositionIII.counterexample_value_not_supermodular' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.PropositionIII.counterexample_alternative_role_no_reduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.PropositionIII.counterexample_alternative_unknown_branch_unsafe_drop' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.PropositionIII.witness_same_source_distinct_joint_valid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.proj_mono' depends on axioms: [propext, Quot.sound]
+'FootprintWeftMath.mem_proj' depends on axioms: [propext, Quot.sound]
+'FootprintWeftMath.proj_empty' depends on axioms: [propext, Quot.sound]
+'FootprintWeftMath.PublicModel.mem_personUnits_of_twoStageCoversTruth' depends on axioms: [propext, Quot.sound]
+'FootprintWeftMath.consistentHistoriesJoint_nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FootprintWeftMath.consistentHistoriesJoint_cons' depends on axioms: [propext, Quot.sound]
+audit_exit:0
