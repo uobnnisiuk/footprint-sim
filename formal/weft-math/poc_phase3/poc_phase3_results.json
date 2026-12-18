@@ -5,7 +5,15 @@
   "metric_definitions": {
     "additional_reduction_over_baseline": "Per scenario: max(0, M0_Baseline remaining count - this mode's remaining count), counted ONLY in scenarios where this mode has zero false exclusions in that scenario; if the mode falsely excludes the true unit in a scenario, that scenario contributes 0. This is a SAFETY DISCOUNT: e.g. M3's raw total-exclusion difference vs M0 is 25 - 20 = 5, but its reported additional reduction is +3 because the S09 contribution (where M3 falsely excludes the true unit) is zeroed. Totals are sums over the 11 benchmark scenarios.",
     "approx_loss_recovery_rate": "additional_reduction_over_baseline (as defined above, safety-discounted) divided by the total approximation loss available (sum over scenarios of max(0, M0 remaining - exact-oracle C_k remaining)). The numerator uses the safety-discounted value, so M3's rate is 30% (= 3/10), not 50%.",
-    "baseline_note": "M0_Baseline is a Phase 2-equivalent single-evidence method (exact single-evidence refutation over the full history space + cause-disjoint packing). It is NOT a reimplementation of the current Footprint .NET implementation and NOT a local filter; no direct comparison with the production implementation exists in this PoC."
+    "baseline_note": "M0_Baseline is a Phase 2-equivalent single-evidence method (exact single-evidence refutation over the full history space + cause-disjoint packing). It is NOT a reimplementation of the current Footprint .NET implementation and NOT a local filter; no direct comparison with the production implementation exists in this PoC.",
+    "safety_discount_scope": "The safety discount in `additional_reduction_over_baseline` (and hence in `approx_loss_recovery_rate`) certifies only an empirical, per-scenario fact: in each counted scenario the mode did not falsely exclude THAT scenario's specific ground-truth unit. It is NOT the soundness property C_k^cause ⊆ C_alg (inclusion of the ENTIRE ideal candidate set) that is machine-proven in Lean for the verified modes. In particular M3_GlobalSheafCSP has no such inclusion guarantee: it falsely excludes the true unit in S09, and its +3 must not be read as a soundness-backed reduction.",
+    "measurement_methodology": {
+      "window_definition": "For every mode, the measured window is the full body of `run_mode`: admissibility filtering, per-unit history bucketing (preprocessing shared by all modes, charged to every mode equally), the mode's own search/packing, certificate verification (for modes that verify), and the deterministic metric computation. Scenario construction is outside every window.",
+      "oracle_attribution": "The exact-oracle computation (`compute_exact_oracle`) is measured separately per scenario (wall clock + tracemalloc peak) and its cost is attributed IN FULL to M1_ExactOracle: M1's reported runtime is oracle_ms + its in-window lookup/copy time, and its reported peak memory is the maximum of the two sequential phases' traced peaks. No other mode is charged for the oracle computation: the other modes do not use the oracle sets for their search (the sets are used only for scoring, inside their windows like every other metric computation).",
+      "memory": "Peak memory is the tracemalloc traced peak of the measured window (Python-level allocations only; the interpreter and pre-loaded scenario data are excluded).",
+      "status": "All timing/memory values are single-run wall-clock samples kept in the separate profiling artifact `poc_phase3_profiling.json`; they are non-deterministic and are NOT part of the reproducible results in `poc_phase3_results.json`."
+    },
+    "determinism": "This file (`poc_phase3_results.json`) contains only deterministic results: identical scenario definitions and the fixed seed reproduce it byte-for-byte (repository AGENTS.md determinism requirement). All wall-clock timings and measured memory are confined to the separate optional profiling artifact `poc_phase3_profiling.json`."
   },
   "scenarios": [
     {
@@ -44,9 +52,6 @@
           "reduction_per_evidence": 2.0,
           "certs_accepted": 0,
           "cert_total_bytes": 0,
-          "verify_ms": 0.0,
-          "runtime_ms": 0.1527,
-          "peak_mem_kib": 8.03,
           "additional_reduction_over_baseline": 0,
           "approx_loss_recovery_rate": 1.0
         },
@@ -63,9 +68,6 @@
           "reduction_per_evidence": 2.0,
           "certs_accepted": 0,
           "cert_total_bytes": 0,
-          "verify_ms": 0.0,
-          "runtime_ms": 0.0108,
-          "peak_mem_kib": 2.16,
           "additional_reduction_over_baseline": 0,
           "approx_loss_recovery_rate": 1.0
         },
@@ -82,9 +84,6 @@
           "reduction_per_evidence": 2.0,
           "certs_accepted": 4,
           "cert_total_bytes": 184,
-          "verify_ms": 0.027,
-          "runtime_ms": 0.1564,
-          "peak_mem_kib": 9.38,
           "additional_reduction_over_baseline": 0,
           "approx_loss_recovery_rate": 1.0
         },
@@ -101,9 +100,6 @@
           "reduction_per_evidence": 2.0,
           "certs_accepted": 0,
           "cert_total_bytes": 0,
-          "verify_ms": 0.0,
-          "runtime_ms": 0.1137,
-          "peak_mem_kib": 3.31,
           "additional_reduction_over_baseline": 0,
           "approx_loss_recovery_rate": 1.0
         },
@@ -120,9 +116,6 @@
           "reduction_per_evidence": 2.0,
           "certs_accepted": 0,
           "cert_total_bytes": 0,
-          "verify_ms": 0.0,
-          "runtime_ms": 0.1856,
-          "peak_mem_kib": 7.62,
           "additional_reduction_over_baseline": 0,
           "approx_loss_recovery_rate": 1.0
         },
@@ -139,9 +132,6 @@
           "reduction_per_evidence": 2.0,
           "certs_accepted": 0,
           "cert_total_bytes": 0,
-          "verify_ms": 0.0,
-          "runtime_ms": 0.179,
-          "peak_mem_kib": 7.97,
           "additional_reduction_over_baseline": 0,
           "approx_loss_recovery_rate": 1.0
         },
@@ -158,9 +148,6 @@
           "reduction_per_evidence": 2.0,
           "certs_accepted": 4,
           "cert_total_bytes": 184,
-          "verify_ms": 0.0274,
-          "runtime_ms": 0.5528,
-          "peak_mem_kib": 9.88,
           "additional_reduction_over_baseline": 0,
           "approx_loss_recovery_rate": 1.0
         }
@@ -234,9 +221,6 @@
           "reduction_per_evidence": 0.0,
           "certs_accepted": 0,
           "cert_total_bytes": 0,
-          "verify_ms": 0.0,
-          "runtime_ms": 0.0735,
-          "peak_mem_kib": 4.34,
           "additional_reduction_over_baseline": 0,
           "approx_loss_recovery_rate": 0.0
         },
@@ -253,9 +237,6 @@
           "reduction_per_evidence": 1.0,
           "certs_accepted": 0,
           "cert_total_bytes": 0,
-          "verify_ms": 0.0,
-          "runtime_ms": 0.0099,
-          "peak_mem_kib": 1.63,
           "additional_reduction_over_baseline": 3,
           "approx_loss_recovery_rate": 1.0
         },
@@ -275,9 +256,6 @@
           "reduction_per_evidence": 0.0,
           "certs_accepted": 0,
           "cert_total_bytes": 0,
-          "verify_ms": 0.0,
-          "runtime_ms": 0.0777,
-          "peak_mem_kib": 4.1,
           "additional_reduction_over_baseline": 0,
           "approx_loss_recovery_rate": 0.0
         },
@@ -297,9 +275,6 @@
           "reduction_per_evidence": 0.0,
           "certs_accepted": 0,
           "cert_total_bytes": 0,
-          "verify_ms": 0.0,
-          "runtime_ms": 0.0151,
-          "peak_mem_kib": 1.55,
           "additional_reduction_over_baseline": 0,
           "approx_loss_recovery_rate": 0.0
         },
@@ -316,9 +291,6 @@
           "reduction_per_evidence": 1.0,
           "certs_accepted": 0,
           "cert_total_bytes": 0,
-          "verify_ms": 0.0,
-          "runtime_ms": 0.2243,
-          "peak_mem_kib": 6.29,
           "additional_reduction_over_baseline": 3,
           "approx_loss_recovery_rate": 1.0
         },
@@ -338,9 +310,6 @@
           "reduction_per_evidence": 0.0,
           "certs_accepted": 0,
           "cert_total_bytes": 0,
-          "verify_ms": 0.0,
-          "runtime_ms": 0.0909,
-          "peak_mem_kib": 3.03,
           "additional_reduction_over_baseline": 0,
           "approx_loss_recovery_rate": 0.0
         },
@@ -357,9 +326,6 @@
           "reduction_per_evidence": 1.0,
           "certs_accepted": 3,
           "cert_total_bytes": 189,
-          "verify_ms": 0.0246,
-          "runtime_ms": 0.3388,
-          "peak_mem_kib": 6.66,
           "additional_reduction_over_baseline": 3,
           "approx_loss_recovery_rate": 1.0
         }
@@ -445,9 +411,6 @@
           "reduction_per_evidence": 0.0,
           "certs_accepted": 0,
           "cert_total_bytes": 0,
-          "verify_ms": 0.0,
-          "runtime_ms": 0.1099,
-          "peak_mem_kib": 3.83,
           "additional_reduction_over_baseline": 0,
           "approx_loss_recovery_rate": 0.0
         },
@@ -464,9 +427,6 @@
           "reduction_per_evidence": 1.0,
           "certs_accepted": 0,
           "cert_total_bytes": 0,
-          "verify_ms": 0.0,
-          "runtime_ms": 0.0151,
-          "peak_mem_kib": 2.01,
           "additional_reduction_over_baseline": 3,
           "approx_loss_recovery_rate": 1.0
         },
@@ -486,9 +446,6 @@
           "reduction_per_evidence": 0.0,
           "certs_accepted": 0,
           "cert_total_bytes": 0,
-          "verify_ms": 0.0,
-          "runtime_ms": 0.1054,
-          "peak_mem_kib": 3.59,
           "additional_reduction_over_baseline": 0,
           "approx_loss_recovery_rate": 0.0
         },
@@ -505,9 +462,6 @@
           "reduction_per_evidence": 1.0,
           "certs_accepted": 0,
           "cert_total_bytes": 0,
-          "verify_ms": 0.0,
-          "runtime_ms": 0.308,
-          "peak_mem_kib": 2.93,
           "additional_reduction_over_baseline": 3,
           "approx_loss_recovery_rate": 1.0
         },
@@ -524,9 +478,6 @@
           "reduction_per_evidence": 1.0,
           "certs_accepted": 0,
           "cert_total_bytes": 0,
-          "verify_ms": 0.0,
-          "runtime_ms": 0.3618,
-          "peak_mem_kib": 5.75,
           "additional_reduction_over_baseline": 3,
           "approx_loss_recovery_rate": 1.0
         },
@@ -546,9 +497,6 @@
           "reduction_per_evidence": 0.0,
           "certs_accepted": 0,
           "cert_total_bytes": 0,
-          "verify_ms": 0.0,
-          "runtime_ms": 0.0512,
-          "peak_mem_kib": 3.38,
           "additional_reduction_over_baseline": 0,
           "approx_loss_recovery_rate": 0.0
         },
@@ -565,9 +513,6 @@
           "reduction_per_evidence": 1.0,
           "certs_accepted": 3,
           "cert_total_bytes": 216,
-          "verify_ms": 0.0663,
-          "runtime_ms": 0.9347,
-          "peak_mem_kib": 7.84,
           "additional_reduction_over_baseline": 3,
           "approx_loss_recovery_rate": 1.0
         }
@@ -661,9 +606,6 @@
           "reduction_per_evidence": 0.0,
           "certs_accepted": 0,
           "cert_total_bytes": 0,
-          "verify_ms": 0.0,
-          "runtime_ms": 0.8518,
-          "peak_mem_kib": 18.42,
           "additional_reduction_over_baseline": 0,
           "approx_loss_recovery_rate": 0.0
         },
@@ -682,9 +624,6 @@
           "reduction_per_evidence": 1.0,
           "certs_accepted": 0,
           "cert_total_bytes": 0,
-          "verify_ms": 0.0,
-          "runtime_ms": 0.1452,
-          "peak_mem_kib": 14.7,
           "additional_reduction_over_baseline": 3,
           "approx_loss_recovery_rate": 1.0
         },
@@ -706,9 +645,6 @@
           "reduction_per_evidence": 0.0,
           "certs_accepted": 0,
           "cert_total_bytes": 0,
-          "verify_ms": 0.0,
-          "runtime_ms": 0.8559,
-          "peak_mem_kib": 17.96,
           "additional_reduction_over_baseline": 0,
           "approx_loss_recovery_rate": 0.0
         },
@@ -730,9 +666,6 @@
           "reduction_per_evidence": 0.0,
           "certs_accepted": 0,
           "cert_total_bytes": 0,
-          "verify_ms": 0.0,
-          "runtime_ms": 0.1546,
-          "peak_mem_kib": 14.61,
           "additional_reduction_over_baseline": 0,
           "approx_loss_recovery_rate": 0.0
         },
@@ -751,9 +684,6 @@
           "reduction_per_evidence": 1.0,
           "certs_accepted": 0,
           "cert_total_bytes": 0,
-          "verify_ms": 0.0,
-          "runtime_ms": 3.1909,
-          "peak_mem_kib": 20.54,
           "additional_reduction_over_baseline": 3,
           "approx_loss_recovery_rate": 1.0
         },
@@ -772,9 +702,6 @@
           "reduction_per_evidence": 1.0,
           "certs_accepted": 0,
           "cert_total_bytes": 0,
-          "verify_ms": 0.0,
-          "runtime_ms": 3.1504,
-          "peak_mem_kib": 20.59,
           "additional_reduction_over_baseline": 3,
           "approx_loss_recovery_rate": 1.0
         },
@@ -793,9 +720,6 @@
           "reduction_per_evidence": 1.0,
           "certs_accepted": 3,
           "cert_total_bytes": 255,
-          "verify_ms": 0.7548,
-          "runtime_ms": 7.7022,
-          "peak_mem_kib": 21.99,
           "additional_reduction_over_baseline": 3,
           "approx_loss_recovery_rate": 1.0
         }
@@ -890,9 +814,6 @@
           "reduction_per_evidence": 0.5,
           "certs_accepted": 0,
           "cert_total_bytes": 0,
-          "verify_ms": 0.0,
-          "runtime_ms": 0.3533,
-          "peak_mem_kib": 14.01,
           "additional_reduction_over_baseline": 0,
           "approx_loss_recovery_rate": 1.0
         },
@@ -910,9 +831,6 @@
           "reduction_per_evidence": 0.5,
           "certs_accepted": 0,
           "cert_total_bytes": 0,
-          "verify_ms": 0.0,
-          "runtime_ms": 0.013,
-          "peak_mem_kib": 2.4,
           "additional_reduction_over_baseline": 0,
           "approx_loss_recovery_rate": 1.0
         },
@@ -930,9 +848,6 @@
           "reduction_per_evidence": 0.5,
           "certs_accepted": 3,
           "cert_total_bytes": 138,
-          "verify_ms": 0.0197,
-          "runtime_ms": 0.2705,
-          "peak_mem_kib": 15.2,
           "additional_reduction_over_baseline": 0,
           "approx_loss_recovery_rate": 1.0
         },
@@ -950,9 +865,6 @@
           "reduction_per_evidence": 0.5,
           "certs_accepted": 0,
           "cert_total_bytes": 0,
-          "verify_ms": 0.0,
-          "runtime_ms": 0.928,
-          "peak_mem_kib": 5.64,
           "additional_reduction_over_baseline": 0,
           "approx_loss_recovery_rate": 1.0
         },
@@ -970,9 +882,6 @@
           "reduction_per_evidence": 0.5,
           "certs_accepted": 0,
           "cert_total_bytes": 0,
-          "verify_ms": 0.0,
-          "runtime_ms": 0.85,
-          "peak_mem_kib": 14.35,
           "additional_reduction_over_baseline": 0,
           "approx_loss_recovery_rate": 1.0
         },
@@ -990,9 +899,6 @@
           "reduction_per_evidence": 0.5,
           "certs_accepted": 0,
           "cert_total_bytes": 0,
-          "verify_ms": 0.0,
-          "runtime_ms": 1.045,
-          "peak_mem_kib": 14.35,
           "additional_reduction_over_baseline": 0,
           "approx_loss_recovery_rate": 1.0
         },
@@ -1010,9 +916,6 @@
           "reduction_per_evidence": 0.5,
           "certs_accepted": 3,
           "cert_total_bytes": 138,
-          "verify_ms": 0.0201,
-          "runtime_ms": 2.7763,
-          "peak_mem_kib": 16.89,
           "additional_reduction_over_baseline": 0,
           "approx_loss_recovery_rate": 1.0
         }
@@ -1106,9 +1009,6 @@
           "reduction_per_evidence": 2.0,
           "certs_accepted": 0,
           "cert_total_bytes": 0,
-          "verify_ms": 0.0,
-          "runtime_ms": 0.1172,
-          "peak_mem_kib": 8.34,
           "additional_reduction_over_baseline": 0,
           "approx_loss_recovery_rate": 1.0
         },
@@ -1130,9 +1030,6 @@
           "reduction_per_evidence": 2.0,
           "certs_accepted": 0,
           "cert_total_bytes": 0,
-          "verify_ms": 0.0,
-          "runtime_ms": 0.0123,
-          "peak_mem_kib": 2.63,
           "additional_reduction_over_baseline": 0,
           "approx_loss_recovery_rate": 1.0
         },
@@ -1154,9 +1051,6 @@
           "reduction_per_evidence": 2.0,
           "certs_accepted": 2,
           "cert_total_bytes": 94,
-          "verify_ms": 0.0136,
-          "runtime_ms": 0.1347,
-          "peak_mem_kib": 8.98,
           "additional_reduction_over_baseline": 0,
           "approx_loss_recovery_rate": 1.0
         },
@@ -1178,9 +1072,6 @@
           "reduction_per_evidence": 2.0,
           "certs_accepted": 0,
           "cert_total_bytes": 0,
-          "verify_ms": 0.0,
-          "runtime_ms": 0.0742,
-          "peak_mem_kib": 3.29,
           "additional_reduction_over_baseline": 0,
           "approx_loss_recovery_rate": 1.0
         },
@@ -1202,9 +1093,6 @@
           "reduction_per_evidence": 2.0,
           "certs_accepted": 0,
           "cert_total_bytes": 0,
-          "verify_ms": 0.0,
-          "runtime_ms": 0.1508,
-          "peak_mem_kib": 7.99,
           "additional_reduction_over_baseline": 0,
           "approx_loss_recovery_rate": 1.0
         },
@@ -1226,9 +1114,6 @@
           "reduction_per_evidence": 2.0,
           "certs_accepted": 0,
           "cert_total_bytes": 0,
-          "verify_ms": 0.0,
-          "runtime_ms": 0.2542,
-          "peak_mem_kib": 6.55,
           "additional_reduction_over_baseline": 0,
           "approx_loss_recovery_rate": 1.0
         },
@@ -1250,9 +1135,6 @@
           "reduction_per_evidence": 2.0,
           "certs_accepted": 2,
           "cert_total_bytes": 94,
-          "verify_ms": 0.0135,
-          "runtime_ms": 0.3702,
-          "peak_mem_kib": 7.85,
           "additional_reduction_over_baseline": 0,
           "approx_loss_recovery_rate": 1.0
         }
@@ -1371,9 +1253,6 @@
           "reduction_per_evidence": 2.0,
           "certs_accepted": 0,
           "cert_total_bytes": 0,
-          "verify_ms": 0.0,
-          "runtime_ms": 0.0749,
-          "peak_mem_kib": 5.81,
           "additional_reduction_over_baseline": 0,
           "approx_loss_recovery_rate": 1.0
         },
@@ -1392,9 +1271,6 @@
           "reduction_per_evidence": 2.0,
           "certs_accepted": 0,
           "cert_total_bytes": 0,
-          "verify_ms": 0.0,
-          "runtime_ms": 0.01,
-          "peak_mem_kib": 2.16,
           "additional_reduction_over_baseline": 0,
           "approx_loss_recovery_rate": 1.0
         },
@@ -1413,9 +1289,6 @@
           "reduction_per_evidence": 2.0,
           "certs_accepted": 2,
           "cert_total_bytes": 102,
-          "verify_ms": 0.0151,
-          "runtime_ms": 0.1182,
-          "peak_mem_kib": 6.49,
           "additional_reduction_over_baseline": 0,
           "approx_loss_recovery_rate": 1.0
         },
@@ -1434,9 +1307,6 @@
           "reduction_per_evidence": 2.0,
           "certs_accepted": 0,
           "cert_total_bytes": 0,
-          "verify_ms": 0.0,
-          "runtime_ms": 0.0559,
-          "peak_mem_kib": 3.07,
           "additional_reduction_over_baseline": 0,
           "approx_loss_recovery_rate": 1.0
         },
@@ -1455,9 +1325,6 @@
           "reduction_per_evidence": 2.0,
           "certs_accepted": 0,
           "cert_total_bytes": 0,
-          "verify_ms": 0.0,
-          "runtime_ms": 0.1075,
-          "peak_mem_kib": 6.23,
           "additional_reduction_over_baseline": 0,
           "approx_loss_recovery_rate": 1.0
         },
@@ -1476,9 +1343,6 @@
           "reduction_per_evidence": 2.0,
           "certs_accepted": 0,
           "cert_total_bytes": 0,
-          "verify_ms": 0.0,
-          "runtime_ms": 0.1189,
-          "peak_mem_kib": 6.39,
           "additional_reduction_over_baseline": 0,
           "approx_loss_recovery_rate": 1.0
         },
@@ -1497,9 +1361,6 @@
           "reduction_per_evidence": 2.0,
           "certs_accepted": 2,
           "cert_total_bytes": 102,
-          "verify_ms": 0.0186,
-          "runtime_ms": 0.3101,
-          "peak_mem_kib": 7.45,
           "additional_reduction_over_baseline": 0,
           "approx_loss_recovery_rate": 1.0
         }
@@ -1585,9 +1446,6 @@
           "reduction_per_evidence": 2.0,
           "certs_accepted": 0,
           "cert_total_bytes": 0,
-          "verify_ms": 0.0,
-          "runtime_ms": 0.0807,
-          "peak_mem_kib": 6.85,
           "additional_reduction_over_baseline": 0,
           "approx_loss_recovery_rate": 1.0
         },
@@ -1606,9 +1464,6 @@
           "reduction_per_evidence": 2.0,
           "certs_accepted": 0,
           "cert_total_bytes": 0,
-          "verify_ms": 0.0,
-          "runtime_ms": 0.0097,
-          "peak_mem_kib": 2.16,
           "additional_reduction_over_baseline": 0,
           "approx_loss_recovery_rate": 1.0
         },
@@ -1627,9 +1482,6 @@
           "reduction_per_evidence": 2.0,
           "certs_accepted": 2,
           "cert_total_bytes": 108,
-          "verify_ms": 0.0129,
-          "runtime_ms": 0.0955,
-          "peak_mem_kib": 7.2,
           "additional_reduction_over_baseline": 0,
           "approx_loss_recovery_rate": 1.0
         },
@@ -1648,9 +1500,6 @@
           "reduction_per_evidence": 2.0,
           "certs_accepted": 0,
           "cert_total_bytes": 0,
-          "verify_ms": 0.0,
-          "runtime_ms": 0.0477,
-          "peak_mem_kib": 3.07,
           "additional_reduction_over_baseline": 0,
           "approx_loss_recovery_rate": 1.0
         },
@@ -1669,9 +1518,6 @@
           "reduction_per_evidence": 2.0,
           "certs_accepted": 0,
           "cert_total_bytes": 0,
-          "verify_ms": 0.0,
-          "runtime_ms": 0.1066,
-          "peak_mem_kib": 6.23,
           "additional_reduction_over_baseline": 0,
           "approx_loss_recovery_rate": 1.0
         },
@@ -1690,9 +1536,6 @@
           "reduction_per_evidence": 2.0,
           "certs_accepted": 0,
           "cert_total_bytes": 0,
-          "verify_ms": 0.0,
-          "runtime_ms": 0.1082,
-          "peak_mem_kib": 6.47,
           "additional_reduction_over_baseline": 0,
           "approx_loss_recovery_rate": 1.0
         },
@@ -1711,9 +1554,6 @@
           "reduction_per_evidence": 2.0,
           "certs_accepted": 2,
           "cert_total_bytes": 108,
-          "verify_ms": 0.0127,
-          "runtime_ms": 0.2779,
-          "peak_mem_kib": 7.84,
           "additional_reduction_over_baseline": 0,
           "approx_loss_recovery_rate": 1.0
         }
@@ -1792,9 +1632,6 @@
           "reduction_per_evidence": 0.0,
           "certs_accepted": 0,
           "cert_total_bytes": 0,
-          "verify_ms": 0.0,
-          "runtime_ms": 0.1556,
-          "peak_mem_kib": 4.02,
           "additional_reduction_over_baseline": 0,
           "approx_loss_recovery_rate": 0.0
         },
@@ -1812,9 +1649,6 @@
           "reduction_per_evidence": 0.1667,
           "certs_accepted": 0,
           "cert_total_bytes": 0,
-          "verify_ms": 0.0,
-          "runtime_ms": 0.0103,
-          "peak_mem_kib": 1.84,
           "additional_reduction_over_baseline": 1,
           "approx_loss_recovery_rate": 1.0
         },
@@ -1833,9 +1667,6 @@
           "reduction_per_evidence": 0.0,
           "certs_accepted": 0,
           "cert_total_bytes": 0,
-          "verify_ms": 0.0,
-          "runtime_ms": 0.0929,
-          "peak_mem_kib": 4.36,
           "additional_reduction_over_baseline": 0,
           "approx_loss_recovery_rate": 0.0
         },
@@ -1852,9 +1683,6 @@
           "reduction_per_evidence": 0.3333,
           "certs_accepted": 0,
           "cert_total_bytes": 0,
-          "verify_ms": 0.0,
-          "runtime_ms": 0.059,
-          "peak_mem_kib": 2.75,
           "additional_reduction_over_baseline": 0,
           "approx_loss_recovery_rate": 0.0
         },
@@ -1872,9 +1700,6 @@
           "reduction_per_evidence": 0.1667,
           "certs_accepted": 0,
           "cert_total_bytes": 0,
-          "verify_ms": 0.0,
-          "runtime_ms": 0.5389,
-          "peak_mem_kib": 5.5,
           "additional_reduction_over_baseline": 1,
           "approx_loss_recovery_rate": 1.0
         },
@@ -1893,9 +1718,6 @@
           "reduction_per_evidence": 0.0,
           "certs_accepted": 0,
           "cert_total_bytes": 0,
-          "verify_ms": 0.0,
-          "runtime_ms": 0.0769,
-          "peak_mem_kib": 3.8,
           "additional_reduction_over_baseline": 0,
           "approx_loss_recovery_rate": 0.0
         },
@@ -1913,9 +1735,6 @@
           "reduction_per_evidence": 0.1667,
           "certs_accepted": 1,
           "cert_total_bytes": 74,
-          "verify_ms": 0.0222,
-          "runtime_ms": 0.7357,
-          "peak_mem_kib": 6.25,
           "additional_reduction_over_baseline": 1,
           "approx_loss_recovery_rate": 1.0
         }
@@ -1996,9 +1815,6 @@
           "reduction_per_evidence": 1.0,
           "certs_accepted": 0,
           "cert_total_bytes": 0,
-          "verify_ms": 0.0,
-          "runtime_ms": 0.0872,
-          "peak_mem_kib": 5.96,
           "additional_reduction_over_baseline": 0,
           "approx_loss_recovery_rate": 1.0
         },
@@ -2016,9 +1832,6 @@
           "reduction_per_evidence": 1.0,
           "certs_accepted": 0,
           "cert_total_bytes": 0,
-          "verify_ms": 0.0,
-          "runtime_ms": 0.0099,
-          "peak_mem_kib": 1.63,
           "additional_reduction_over_baseline": 0,
           "approx_loss_recovery_rate": 1.0
         },
@@ -2036,9 +1849,6 @@
           "reduction_per_evidence": 1.0,
           "certs_accepted": 2,
           "cert_total_bytes": 96,
-          "verify_ms": 0.0133,
-          "runtime_ms": 0.1081,
-          "peak_mem_kib": 6.59,
           "additional_reduction_over_baseline": 0,
           "approx_loss_recovery_rate": 1.0
         },
@@ -2056,9 +1866,6 @@
           "reduction_per_evidence": 1.0,
           "certs_accepted": 0,
           "cert_total_bytes": 0,
-          "verify_ms": 0.0,
-          "runtime_ms": 0.0768,
-          "peak_mem_kib": 3.08,
           "additional_reduction_over_baseline": 0,
           "approx_loss_recovery_rate": 1.0
         },
@@ -2076,9 +1883,6 @@
           "reduction_per_evidence": 1.0,
           "certs_accepted": 0,
           "cert_total_bytes": 0,
-          "verify_ms": 0.0,
-          "runtime_ms": 0.1313,
-          "peak_mem_kib": 6.21,
           "additional_reduction_over_baseline": 0,
           "approx_loss_recovery_rate": 1.0
         },
@@ -2096,9 +1900,6 @@
           "reduction_per_evidence": 1.0,
           "certs_accepted": 0,
           "cert_total_bytes": 0,
-          "verify_ms": 0.0,
-          "runtime_ms": 0.1447,
-          "peak_mem_kib": 6.38,
           "additional_reduction_over_baseline": 0,
           "approx_loss_recovery_rate": 1.0
         },
@@ -2116,9 +1917,6 @@
           "reduction_per_evidence": 1.0,
           "certs_accepted": 2,
           "cert_total_bytes": 96,
-          "verify_ms": 0.0183,
-          "runtime_ms": 0.3818,
-          "peak_mem_kib": 7.44,
           "additional_reduction_over_baseline": 0,
           "approx_loss_recovery_rate": 1.0
         }
@@ -2195,9 +1993,6 @@
           "reduction_per_evidence": 1.6667,
           "certs_accepted": 0,
           "cert_total_bytes": 0,
-          "verify_ms": 0.0,
-          "runtime_ms": 0.2043,
-          "peak_mem_kib": 11.99,
           "additional_reduction_over_baseline": 0,
           "approx_loss_recovery_rate": 1.0
         },
@@ -2214,9 +2009,6 @@
           "reduction_per_evidence": 1.6667,
           "certs_accepted": 0,
           "cert_total_bytes": 0,
-          "verify_ms": 0.0,
-          "runtime_ms": 0.0127,
-          "peak_mem_kib": 2.32,
           "additional_reduction_over_baseline": 0,
           "approx_loss_recovery_rate": 1.0
         },
@@ -2233,9 +2025,6 @@
           "reduction_per_evidence": 1.6667,
           "certs_accepted": 5,
           "cert_total_bytes": 230,
-          "verify_ms": 0.03,
-          "runtime_ms": 0.2234,
-          "peak_mem_kib": 12.52,
           "additional_reduction_over_baseline": 0,
           "approx_loss_recovery_rate": 1.0
         },
@@ -2252,9 +2041,6 @@
           "reduction_per_evidence": 1.6667,
           "certs_accepted": 0,
           "cert_total_bytes": 0,
-          "verify_ms": 0.0,
-          "runtime_ms": 0.1809,
-          "peak_mem_kib": 3.89,
           "additional_reduction_over_baseline": 0,
           "approx_loss_recovery_rate": 1.0
         },
@@ -2271,9 +2057,6 @@
           "reduction_per_evidence": 1.6667,
           "certs_accepted": 0,
           "cert_total_bytes": 0,
-          "verify_ms": 0.0,
-          "runtime_ms": 0.3517,
-          "peak_mem_kib": 10.15,
           "additional_reduction_over_baseline": 0,
           "approx_loss_recovery_rate": 1.0
         },
@@ -2290,9 +2073,6 @@
           "reduction_per_evidence": 1.6667,
           "certs_accepted": 0,
           "cert_total_bytes": 0,
-          "verify_ms": 0.0,
-          "runtime_ms": 0.2871,
-          "peak_mem_kib": 10.44,
           "additional_reduction_over_baseline": 0,
           "approx_loss_recovery_rate": 1.0
         },
@@ -2309,9 +2089,6 @@
           "reduction_per_evidence": 1.6667,
           "certs_accepted": 5,
           "cert_total_bytes": 230,
-          "verify_ms": 0.0336,
-          "runtime_ms": 0.812,
-          "peak_mem_kib": 11.84,
           "additional_reduction_over_baseline": 0,
           "approx_loss_recovery_rate": 1.0
         }
@@ -2361,8 +2138,6 @@
       "total_additional_over_baseline": 0,
       "total_approx_loss_available": 10,
       "total_approx_loss_recovered": 0,
-      "sum_runtime_ms": 2.2611,
-      "sum_verify_ms": 0.0,
       "sum_cert_bytes": 0,
       "overall_approx_loss_recovery_rate": 0.0
     },
@@ -2373,8 +2148,6 @@
       "total_additional_over_baseline": 10,
       "total_approx_loss_available": 10,
       "total_approx_loss_recovered": 10,
-      "sum_runtime_ms": 0.2589,
-      "sum_verify_ms": 0.0,
       "sum_cert_bytes": 0,
       "overall_approx_loss_recovery_rate": 1.0
     },
@@ -2385,8 +2158,6 @@
       "total_additional_over_baseline": 0,
       "total_approx_loss_available": 10,
       "total_approx_loss_recovered": 0,
-      "sum_runtime_ms": 2.2387,
-      "sum_verify_ms": 0.1316,
       "sum_cert_bytes": 952,
       "overall_approx_loss_recovery_rate": 0.0
     },
@@ -2397,8 +2168,6 @@
       "total_additional_over_baseline": 3,
       "total_approx_loss_available": 10,
       "total_approx_loss_recovered": 3,
-      "sum_runtime_ms": 2.0139,
-      "sum_verify_ms": 0.0,
       "sum_cert_bytes": 0,
       "overall_approx_loss_recovery_rate": 0.3
     },
@@ -2409,8 +2178,6 @@
       "total_additional_over_baseline": 10,
       "total_approx_loss_available": 10,
       "total_approx_loss_recovered": 10,
-      "sum_runtime_ms": 6.1994,
-      "sum_verify_ms": 0.0,
       "sum_cert_bytes": 0,
       "overall_approx_loss_recovery_rate": 1.0
     },
@@ -2421,8 +2188,6 @@
       "total_additional_over_baseline": 3,
       "total_approx_loss_available": 10,
       "total_approx_loss_recovered": 3,
-      "sum_runtime_ms": 5.5065,
-      "sum_verify_ms": 0.0,
       "sum_cert_bytes": 0,
       "overall_approx_loss_recovery_rate": 0.3
     },
@@ -2433,8 +2198,6 @@
       "total_additional_over_baseline": 10,
       "total_approx_loss_available": 10,
       "total_approx_loss_recovered": 10,
-      "sum_runtime_ms": 15.1925,
-      "sum_verify_ms": 1.0121,
       "sum_cert_bytes": 1686,
       "overall_approx_loss_recovery_rate": 1.0
     }
