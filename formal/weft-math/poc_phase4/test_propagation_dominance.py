@@ -20,7 +20,8 @@ Tests:
      the only onward weft must not prune a slightly worse state that has not
      consumed it; the latter's cause-distinct ball must survive.
   3. Randomized comparison against a brute-force reference that enumerates
-     ALL simple paths (no weft reuse) and computes the exact Pareto frontier
+     ALL weft-simple paths (no weft reuse; entities may be revisited) and
+     computes the exact Pareto frontier
      of balls per (observation, entity): the propagation output must match
      the reference frontier (compared as (center, radius, hops, causes)
      classes) and yield identical candidate sets for the order-insensitive
@@ -150,7 +151,7 @@ def reference_frontier(
     target_kind: str,
     max_hops: int,
 ) -> Dict[int, List[PropagatedBall]]:
-    """Enumerate ALL simple paths (no weft reuse) from one observation and
+    """Enumerate ALL weft-simple paths (no weft reuse) from one observation and
     return the exact Pareto frontier (radius, hops, causes) of balls per
     entity. Mirrors the propagation semantics step by step."""
     diam = 2 * (side - 1)

@@ -178,9 +178,12 @@ def propagate_multipath_balls(
       exactly this and could lose reachable balls). Under this dominance, every
       continuation of a pruned state is a legal continuation of the dominating
       state and yields a ball dominating the pruned state's ball, so the
-      per-entity output below is exactly the Pareto frontier (radius, hops,
-      causes) of the balls of ALL simple paths up to max_hops -- up to the
-      explicit limits listed next.
+      per-(observation, entity) output below is exactly the Pareto frontier
+      (radius, hops, causes) of the balls of ALL weft-simple paths (no weft
+      reuse; entities may be revisited) up to max_hops -- up to the explicit
+      limits listed next. The per-entity result returned to callers is the
+      union of these frontiers over all observations, truncated by the
+      retention cap described below.
     - Output balls are retained per (observation, entity) as a Pareto frontier
       under (radius <=, hops <=, causes subset), not just the single
       minimum-radius ball, so cause-distinct alternative balls survive.
@@ -202,8 +205,9 @@ def propagate_multipath_balls(
         adj[w.u].append(w)
         adj[w.v].append(w)
 
-    # For each observation, run Dijkstra over (entity, time_interval) to find the tightest
-    # propagation ball from that observation to every reachable entity!
+    # For each observation, run a label-correcting search over
+    # (entity, time_interval) states, keeping the Pareto frontier of
+    # (radius, hops, evidence set) per state (see the docstring above).
     balls_by_ent: Dict[int, List[PropagatedBall]] = {i: [] for i in range(n)}
 
     for obs in adm_obs:

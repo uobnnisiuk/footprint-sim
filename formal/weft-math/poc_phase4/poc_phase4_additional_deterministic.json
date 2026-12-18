@@ -2247,7 +2247,7 @@
     }
   },
   "meta": {
-    "base_suite": "run_phase4_experiments.py (Exp 1-6, unchanged)",
+    "base_suite": "run_phase4_experiments.py (Exp 1-6)",
     "date": "2026-12-18",
     "deterministic": true,
     "suite": "phase4_additional_experiments_independent_verification"

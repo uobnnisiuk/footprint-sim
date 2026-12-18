@@ -4,7 +4,11 @@ Footprint Phase 4: Additional Experiments for Independent Verification (2026-12-
 ==================================================================================
 Added during the independent verification of Phase 4 (owner-directed stage 2).
 These suites are SEPARATE from the original 6 experiment suites in
-`run_phase4_experiments.py` and do not modify their results:
+`run_phase4_experiments.py` and do not modify their results. Both suites
+share the propagation implementation in `run_phase4_experiments.py`; its
+dominance relation was revised on 2026-12-18 (hop-aware Pareto retention,
+see test_propagation_dominance.py), and Exp 1-9 were all re-measured after
+that revision:
 
   Exp 7: Common-cause fault cases beyond the original minimal configuration
          (clock-synchronization faults across many wefts, multiple paths from
@@ -649,7 +653,7 @@ def main() -> None:
         "meta": {
             "suite": "phase4_additional_experiments_independent_verification",
             "date": "2026-12-18",
-            "base_suite": "run_phase4_experiments.py (Exp 1-6, unchanged)",
+            "base_suite": "run_phase4_experiments.py (Exp 1-6)",
             "deterministic": True,
         },
         "exp7_common_cause_additional_cases": e7,
