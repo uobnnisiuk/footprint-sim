@@ -49,8 +49,14 @@ Tolerance!
   1. `compound_pigeonhole_cores_sound`: Generalized `(k+1)`-core-packing refutation theorem.
   2. `verifyCompoundFTCert_sound`: Soundness of the executable compound FT verifier over
      arbitrary (possibly infinite) `Ω`.
-  3. `compound_ft_failsafe_retention`: Unconditional `C_k^{cause}(E) ⊆ C_verified_compound`
-     for ANY untrusted solver.
+  3. `compound_ft_failsafe_retention`: Solver-independent fail-safe inclusion
+     `C_k^{cause}(E) ⊆ C_verified_compound` for ANY untrusted solver. The
+     guarantee does not depend on the solver's correctness, but it is NOT
+     premise-free: it is conditional on the soundness of the given
+     `CompoundCheckerContract` (its `coreRefutesUnit_sound` field), through
+     `verifyCompoundFTCert_sound`. (Wording precision, Codex review 2026-12-18:
+     an earlier version of this summary said "unconditional", which overstated
+     the guarantee.)
 - **New Counterexample / Witness**:
   1. `witness_phase2_incomplete_and_phase3_compound_succeeds` (single merged theorem):
      exhibits an instance where neither single evidence refutes the unit (so Phase 2's
@@ -212,7 +218,10 @@ theorem verifyCompoundFTCert_sound (CC : CompoundCheckerContract Ω U ι) (CM : 
   · rw [if_neg hcond] at hver
     exact absurd hver (by decide)
 
-/-- Fail-safe verified outer unit set for ANY untrusted compound-certificate solver. -/
+/-- Fail-safe verified outer unit set for ANY untrusted compound-certificate solver,
+    under a FIXED `CompoundCheckerContract CC`: the retention guarantee below is
+    independent of the solver's correctness, but conditional on the contract's
+    soundness field `CC.coreRefutesUnit_sound`. -/
 def verifiedCompoundFTOuter (CC : CompoundCheckerContract Ω U ι) (CM : CauseModel C ι)
     (E : List (VerifiableEvidenceMeta ι))
     (modelId : Nat) (τ : Time) (kind : EntityKind) (t : Time) (k : Nat)
@@ -224,7 +233,13 @@ def verifiedCompoundFTOuter (CC : CompoundCheckerContract Ω U ι) (CM : CauseMo
 
 /-- [New Proposition] **Compound Fault-Tolerant Fail-Safe Retention Theorem**:
     For ANY untrusted / buggy / timed-out solver,
-    `C_k^{cause}(E, τ, kind) ⊆ verifiedCompoundFTOuter ... solver`. -/
+    `C_k^{cause}(E, τ, kind) ⊆ verifiedCompoundFTOuter ... solver`.
+    Precision (Codex review 2026-12-18): the quantification over solvers is
+    unrestricted — no assumption on the solver is made — but the statement is
+    about a FIXED `CompoundCheckerContract CC` and the proof routes through
+    `verifyCompoundFTCert_sound`, hence through the soundness hypothesis
+    `CC.coreRefutesUnit_sound`. The guarantee is solver-independent, NOT
+    premise-free ("unconditional" in earlier prose was an overstatement). -/
 theorem compound_ft_failsafe_retention (CC : CompoundCheckerContract Ω U ι) (CM : CauseModel C ι)
     (E : List (VerifiableEvidenceMeta ι))
     (modelId : Nat) (τ : Time) (kind : EntityKind) (t : Time) (k : Nat)
