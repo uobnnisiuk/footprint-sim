@@ -1,0 +1,371 @@
+{
+  "exp6_fault_amplification_resilience": {
+    "degrees": [
+      1.0,
+      2.0,
+      4.0,
+      6.0,
+      8.0
+    ],
+    "results": [
+      {
+        "avg_degree": 1.0,
+        "cause_disjoint_ft": {
+          "false_exclusion_count": 0,
+          "false_exclusion_rate": 0.0,
+          "mean_reduction_rate": 0.1673
+        },
+        "edge_disjoint_k1": {
+          "false_exclusion_count": 6,
+          "false_exclusion_rate": 0.0333,
+          "mean_reduction_rate": 0.1704
+        },
+        "multipath_k0": {
+          "false_exclusion_count": 32,
+          "false_exclusion_rate": 0.1778,
+          "mean_reduction_rate": 0.5443
+        }
+      },
+      {
+        "avg_degree": 2.0,
+        "cause_disjoint_ft": {
+          "false_exclusion_count": 0,
+          "false_exclusion_rate": 0.0,
+          "mean_reduction_rate": 0.4526
+        },
+        "edge_disjoint_k1": {
+          "false_exclusion_count": 51,
+          "false_exclusion_rate": 0.2833,
+          "mean_reduction_rate": 0.4893
+        },
+        "multipath_k0": {
+          "false_exclusion_count": 98,
+          "false_exclusion_rate": 0.5444,
+          "mean_reduction_rate": 0.7985
+        }
+      },
+      {
+        "avg_degree": 4.0,
+        "cause_disjoint_ft": {
+          "false_exclusion_count": 0,
+          "false_exclusion_rate": 0.0,
+          "mean_reduction_rate": 0.7642
+        },
+        "edge_disjoint_k1": {
+          "false_exclusion_count": 138,
+          "false_exclusion_rate": 0.7667,
+          "mean_reduction_rate": 0.8624
+        },
+        "multipath_k0": {
+          "false_exclusion_count": 172,
+          "false_exclusion_rate": 0.9556,
+          "mean_reduction_rate": 0.9788
+        }
+      },
+      {
+        "avg_degree": 6.0,
+        "cause_disjoint_ft": {
+          "false_exclusion_count": 0,
+          "false_exclusion_rate": 0.0,
+          "mean_reduction_rate": 0.8791
+        },
+        "edge_disjoint_k1": {
+          "false_exclusion_count": 176,
+          "false_exclusion_rate": 0.9778,
+          "mean_reduction_rate": 0.9856
+        },
+        "multipath_k0": {
+          "false_exclusion_count": 179,
+          "false_exclusion_rate": 0.9944,
+          "mean_reduction_rate": 0.9944
+        }
+      },
+      {
+        "avg_degree": 8.0,
+        "cause_disjoint_ft": {
+          "false_exclusion_count": 0,
+          "false_exclusion_rate": 0.0,
+          "mean_reduction_rate": 0.9122
+        },
+        "edge_disjoint_k1": {
+          "false_exclusion_count": 180,
+          "false_exclusion_rate": 1.0,
+          "mean_reduction_rate": 0.9968
+        },
+        "multipath_k0": {
+          "false_exclusion_count": 180,
+          "false_exclusion_rate": 1.0,
+          "mean_reduction_rate": 0.9998
+        }
+      }
+    ]
+  },
+  "exp7_common_cause_additional_cases": {
+    "cases": {
+      "case_a_clock_sync_shared_across_wefts": {
+        "description": "All encounter wefts in the later time window are falsified by one shared clock-synchronization cause (registered, completely tagged).",
+        "mean_faulty_items": 20.0,
+        "modes": {
+          "cause_disjoint_ft@k1": {
+            "denominator_subjects_x_seeds": 180,
+            "false_exclusion_count": 0,
+            "false_exclusion_rate": 0.0,
+            "mean_reduction_rate": 0.6786
+          },
+          "cause_disjoint_ft@k2": {
+            "denominator_subjects_x_seeds": 180,
+            "false_exclusion_count": 0,
+            "false_exclusion_rate": 0.0,
+            "mean_reduction_rate": 0.4397
+          },
+          "edge_disjoint_k1@k1": {
+            "denominator_subjects_x_seeds": 180,
+            "false_exclusion_count": 1,
+            "false_exclusion_rate": 0.0056,
+            "mean_reduction_rate": 0.6964
+          },
+          "multipath_k0@k0": {
+            "denominator_subjects_x_seeds": 180,
+            "false_exclusion_count": 22,
+            "false_exclusion_rate": 0.1222,
+            "mean_reduction_rate": 0.877
+          }
+        },
+        "note": "1 active cause <= k=1; tags complete.",
+        "within_guarantee_for_k1": true
+      },
+      "case_b_single_faulty_origin_observation": {
+        "description": "A single faulty public observation on the highest-degree node; many paths share this one origin (and its single cause).",
+        "mean_faulty_items": 1.0,
+        "modes": {
+          "cause_disjoint_ft@k1": {
+            "denominator_subjects_x_seeds": 180,
+            "false_exclusion_count": 0,
+            "false_exclusion_rate": 0.0,
+            "mean_reduction_rate": 0.7619
+          },
+          "cause_disjoint_ft@k2": {
+            "denominator_subjects_x_seeds": 180,
+            "false_exclusion_count": 0,
+            "false_exclusion_rate": 0.0,
+            "mean_reduction_rate": 0.5383
+          },
+          "edge_disjoint_k1@k1": {
+            "denominator_subjects_x_seeds": 180,
+            "false_exclusion_count": 0,
+            "false_exclusion_rate": 0.0,
+            "mean_reduction_rate": 0.7619
+          },
+          "multipath_k0@k0": {
+            "denominator_subjects_x_seeds": 180,
+            "false_exclusion_count": 174,
+            "false_exclusion_rate": 0.9667,
+            "mean_reduction_rate": 0.9809
+          }
+        },
+        "note": "1 faulty observation, 1 cause <= k=1.",
+        "within_guarantee_for_k1": true
+      },
+      "case_c_shared_relay_device": {
+        "description": "All wefts incident to one relay node are falsified by the relay's single shared cause (registered, completely tagged).",
+        "mean_faulty_items": 2.4,
+        "modes": {
+          "cause_disjoint_ft@k1": {
+            "denominator_subjects_x_seeds": 180,
+            "false_exclusion_count": 0,
+            "false_exclusion_rate": 0.0,
+            "mean_reduction_rate": 0.6386
+          },
+          "cause_disjoint_ft@k2": {
+            "denominator_subjects_x_seeds": 180,
+            "false_exclusion_count": 0,
+            "false_exclusion_rate": 0.0,
+            "mean_reduction_rate": 0.4378
+          },
+          "edge_disjoint_k1@k1": {
+            "denominator_subjects_x_seeds": 180,
+            "false_exclusion_count": 0,
+            "false_exclusion_rate": 0.0,
+            "mean_reduction_rate": 0.6386
+          },
+          "multipath_k0@k0": {
+            "denominator_subjects_x_seeds": 180,
+            "false_exclusion_count": 0,
+            "false_exclusion_rate": 0.0,
+            "mean_reduction_rate": 0.8432
+          }
+        },
+        "note": "1 active cause <= k=1; tags complete.",
+        "within_guarantee_for_k1": true
+      },
+      "case_d_two_overlapping_causes": {
+        "description": "Clock-sync fault and relay fault active simultaneously (2 independent causes). Exceeds budget k=1; covered by k=2.",
+        "mean_faulty_items": 22.4,
+        "modes": {
+          "cause_disjoint_ft@k1": {
+            "denominator_subjects_x_seeds": 180,
+            "false_exclusion_count": 0,
+            "false_exclusion_rate": 0.0,
+            "mean_reduction_rate": 0.6792
+          },
+          "cause_disjoint_ft@k2": {
+            "denominator_subjects_x_seeds": 180,
+            "false_exclusion_count": 0,
+            "false_exclusion_rate": 0.0,
+            "mean_reduction_rate": 0.4359
+          },
+          "edge_disjoint_k1@k1": {
+            "denominator_subjects_x_seeds": 180,
+            "false_exclusion_count": 1,
+            "false_exclusion_rate": 0.0056,
+            "mean_reduction_rate": 0.6973
+          },
+          "multipath_k0@k0": {
+            "denominator_subjects_x_seeds": 180,
+            "false_exclusion_count": 22,
+            "false_exclusion_rate": 0.1222,
+            "mean_reduction_rate": 0.8771
+          }
+        },
+        "note": "2 active causes: k=1 exceeded, k=2 sufficient.",
+        "within_guarantee_for_k1": false,
+        "within_guarantee_for_k2": true
+      },
+      "case_e_missing_shared_cause_tags": {
+        "description": "Same physical fault as case (a), but the shared cause is NOT modelled: every falsified weft carries a unique cause tag (cause-model under-estimation). Guarantee void by construction.",
+        "mean_faulty_items": 20.0,
+        "modes": {
+          "cause_disjoint_ft@k1": {
+            "denominator_subjects_x_seeds": 180,
+            "false_exclusion_count": 1,
+            "false_exclusion_rate": 0.0056,
+            "mean_reduction_rate": 0.6964
+          },
+          "cause_disjoint_ft@k2": {
+            "denominator_subjects_x_seeds": 180,
+            "false_exclusion_count": 0,
+            "false_exclusion_rate": 0.0,
+            "mean_reduction_rate": 0.4989
+          },
+          "edge_disjoint_k1@k1": {
+            "denominator_subjects_x_seeds": 180,
+            "false_exclusion_count": 1,
+            "false_exclusion_rate": 0.0056,
+            "mean_reduction_rate": 0.6964
+          },
+          "multipath_k0@k0": {
+            "denominator_subjects_x_seeds": 180,
+            "false_exclusion_count": 22,
+            "false_exclusion_rate": 0.1222,
+            "mean_reduction_rate": 0.877
+          }
+        },
+        "note": "Model violation: shared cause split into unique tags.",
+        "within_guarantee_for_k1": false
+      },
+      "case_f_budget_exceeded_two_cause_groups": {
+        "description": "Four faulty observations in two independent cause groups (2 active causes). Exceeds budget k=1; covered by k=2.",
+        "mean_faulty_items": 4.0,
+        "modes": {
+          "cause_disjoint_ft@k1": {
+            "denominator_subjects_x_seeds": 180,
+            "false_exclusion_count": 164,
+            "false_exclusion_rate": 0.9111,
+            "mean_reduction_rate": 0.9265
+          },
+          "cause_disjoint_ft@k2": {
+            "denominator_subjects_x_seeds": 180,
+            "false_exclusion_count": 0,
+            "false_exclusion_rate": 0.0,
+            "mean_reduction_rate": 0.7031
+          },
+          "edge_disjoint_k1@k1": {
+            "denominator_subjects_x_seeds": 180,
+            "false_exclusion_count": 164,
+            "false_exclusion_rate": 0.9111,
+            "mean_reduction_rate": 0.9276
+          },
+          "multipath_k0@k0": {
+            "denominator_subjects_x_seeds": 180,
+            "false_exclusion_count": 177,
+            "false_exclusion_rate": 0.9833,
+            "mean_reduction_rate": 0.9875
+          }
+        },
+        "note": "2 active causes: k=1 exceeded, k=2 sufficient.",
+        "within_guarantee_for_k1": false,
+        "within_guarantee_for_k2": true
+      },
+      "case_g_sparse_insufficient_disjoint_paths": {
+        "description": "Sparse network (avg degree 1.0) with one faulty origin observation: cause-disjoint refutation pairs rarely exist, so the FT mode retains almost everything.",
+        "mean_faulty_items": 1.0,
+        "modes": {
+          "cause_disjoint_ft@k1": {
+            "denominator_subjects_x_seeds": 180,
+            "false_exclusion_count": 0,
+            "false_exclusion_rate": 0.0,
+            "mean_reduction_rate": 0.1416
+          },
+          "cause_disjoint_ft@k2": {
+            "denominator_subjects_x_seeds": 180,
+            "false_exclusion_count": 0,
+            "false_exclusion_rate": 0.0,
+            "mean_reduction_rate": 0.0169
+          },
+          "edge_disjoint_k1@k1": {
+            "denominator_subjects_x_seeds": 180,
+            "false_exclusion_count": 0,
+            "false_exclusion_rate": 0.0,
+            "mean_reduction_rate": 0.1416
+          },
+          "multipath_k0@k0": {
+            "denominator_subjects_x_seeds": 180,
+            "false_exclusion_count": 29,
+            "false_exclusion_rate": 0.1611,
+            "mean_reduction_rate": 0.5379
+          }
+        },
+        "note": "1 cause <= k=1; safety by retention.",
+        "within_guarantee_for_k1": true
+      }
+    },
+    "config": {
+      "modes": [
+        "multipath_k0@k0",
+        "edge_disjoint_k1@k1",
+        "cause_disjoint_ft@k1",
+        "cause_disjoint_ft@k2"
+      ],
+      "n": 36,
+      "obs_frac": 0.25,
+      "seeds": [
+        20261218,
+        20261219,
+        20261220,
+        20261221,
+        20261222
+      ],
+      "side": 10,
+      "t_query": 2,
+      "topology": "random_er"
+    }
+  },
+  "meta": {
+    "base_suites": "run_phase4_experiments.py Exp 6; run_phase4_additional_experiments.py Exp 7",
+    "date": "2026-12-18",
+    "deterministic": true,
+    "reproduction": "python3 run_phase4_cap_sensitivity.py (in formal/weft-math/poc_phase4/); the output must be byte-identical to the committed poc_phase4_cap_sensitivity_deterministic.json.",
+    "retention_cap_override": {
+      "mechanism": "run_phase4_cap_sensitivity.py wraps propagate_multipath_balls and forces max_balls_per_node = 1000000; the experiment sources are not modified.",
+      "override_max_balls_per_node": 1000000,
+      "standard_max_balls_per_node": 10
+    },
+    "suite": "phase4_retention_cap_sensitivity"
+  },
+  "metric_definitions": {
+    "false_exclusion_rate": "Share of (subject, seed) pairs whose true location was excluded by the mode; denominators are identical to the base suites.",
+    "mean_reduction_rate": "Mean candidate-reduction rate over the same (subject, seed) denominators as the base suites.",
+    "not_an_exact_solution": "Removing the retention cap does NOT produce an exact solution that retains all paths completely. The per-mode candidate evaluation (evaluate_candidates_from_balls) still selects / prunes balls by cause sets -- e.g. edge_disjoint_k1 packs pairwise cause-disjoint balls -- and max_hops still bounds the search depth. These numbers must therefore be distinguished from an exact all-paths solution, in particular for the edge-disjoint mode, where cause-set-based output pruning can still influence the result.",
+    "retention_cap": "Standard Exp 6 / Exp 7 runs call propagate_multipath_balls with max_balls_per_node = 10: after merging, at most 10 balls per entity are retained (smallest radius first, across observations). This suite forces the cap to 1,000,000, so the retention cap is effectively removed. All other parameters (max_hops = 4, seeds, worlds, fault configurations) are unchanged."
+  }
+}
