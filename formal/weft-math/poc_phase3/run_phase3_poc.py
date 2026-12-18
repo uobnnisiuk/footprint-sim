@@ -8,7 +8,10 @@ Evaluates 7 inference modes across 11 benchmark scenarios, strictly measuring:
   recovery rate, reduction per evidence, complementarity gain, fault-tolerance
   margin, information-limit floor, and minimax/expected VOI.
 - Secondary metrics: runtime (ms), peak memory (KiB), certificate size (bytes),
-  independent compound verification time (ms).
+  independent compound verification time (ms). Of these, ONLY the certificate
+  size is deterministic; runtime / memory / verification time are profiling
+  measurements and are written to the separate artifact
+  `poc_phase3_profiling.json`, never to the reproducible results file.
 
 Fixed seed: 20261217 (fully deterministic, zero external dependencies).
 
@@ -20,6 +23,29 @@ Independent-verification notes (2026-12-18):
   `metric_definitions` in the output JSON for the exact definition.
 - Two extra diagnostic scenarios (S12/S13) are reported separately under
   `extra_diagnostic_scenarios`; they are NOT part of the 11-scenario benchmark.
+
+Codex automated-review corrections (2026-12-18, PR #194):
+- DETERMINISM (P1): `poc_phase3_results.json` now contains ONLY deterministic
+  results: for identical scenario definitions and the fixed seed it is
+  byte-for-byte reproducible (repository AGENTS.md determinism requirement).
+  All wall-clock timings and measured memory (runtime_ms / verify_ms /
+  peak_mem_kib) were moved to the separate, optional profiling artifact
+  `poc_phase3_profiling.json`, which is non-deterministic, is regenerated on
+  every run, and is NOT part of the reproducible report.
+- ORACLE MEASUREMENT (P2): `M1_ExactOracle`'s reported runtime and memory now
+  INCLUDE the exact-oracle computation itself (measured per scenario). The
+  earlier report charged M1 only the lookup/copy cost (0.2589 ms summed over
+  the 11 scenarios) while the oracle computation ran outside every measurement
+  window (the reviewer measured ~11.7 ms for S04 alone in their environment);
+  that understatement is corrected here. Measurement intervals for every mode
+  are documented in `metric_definitions.measurement_methodology` of the output
+  JSON and in the profiling artifact.
+- SAFETY-DISCOUNT SCOPE: the safety-discounted
+  `additional_reduction_over_baseline` counts scenarios in which the mode did
+  not falsely exclude that scenario's specific ground-truth unit. It is an
+  empirical benchmark count, NOT the soundness property
+  C_k^cause ⊆ C_alg (inclusion of the whole ideal candidate set); see
+  `metric_definitions.safety_discount_scope`.
 """
 
 from __future__ import annotations
@@ -86,6 +112,15 @@ def verify_compound_ft_cert(
     Independent Phase 3 Compound Fault-Tolerant Verifier (`verifyCompoundFTCert`).
     Runs in O(|cores| * |causes| + sum |K|) without enumerating full history space
     or solving Set Cover.
+
+    Cost qualification: the bound above covers only this verifier's STRUCTURAL
+    checks (budget compatibility, core count, pairwise cause-disjointness,
+    admissibility lookups). It does NOT include the computation cost of the
+    concrete semantic checker `core_refutes_unit` supplied by the caller. In
+    this PoC that checker scans every history of the unit, so the end-to-end
+    cost is dominated by the concrete checker, not by this function's
+    structural verification cost. "No full-history search" therefore holds
+    only for concrete checkers that do not enumerate histories.
     """
     t0 = time.perf_counter()
     if cert.budget_k < required_k:
@@ -230,7 +265,15 @@ def run_mode(
     sc: Scenario,
     c_oracle_k: Set[int],
     c_oracle_k0: Set[int],
-) -> Dict[str, object]:
+) -> Tuple[Dict[str, object], Dict[str, object]]:
+    """Runs one inference mode on one scenario.
+
+    Returns `(result, profiling)`: `result` contains only deterministic values
+    (candidate sets, counts, certificate sizes) and goes into the reproducible
+    report `poc_phase3_results.json`; `profiling` contains the non-deterministic
+    wall-clock / memory measurements (runtime_ms, verify_ms, peak_mem_kib) and
+    goes into the separate profiling artifact `poc_phase3_profiling.json`.
+    """
     tracemalloc.start()
     t0 = time.perf_counter()
 
@@ -400,7 +443,7 @@ def run_mode(
     adm_count = len(adm)
     reduction_per_ev = excluded_count / adm_count if adm_count else 0.0
 
-    return {
+    result = {
         "mode": mode,
         "remaining_units": sorted(candidates),
         "remaining_count": len(candidates),
@@ -411,10 +454,13 @@ def run_mode(
         "reduction_per_evidence": round(reduction_per_ev, 4),
         "certs_accepted": certs_accepted,
         "cert_total_bytes": sum(c.serialized_bytes() for c in certs),
+    }
+    profiling = {
         "verify_ms": round(verify_ms_total, 4),
         "runtime_ms": round(runtime_ms, 4),
         "peak_mem_kib": round(peak_bytes / 1024.0, 2),
     }
+    return result, profiling
 
 
 # ============================================================================
@@ -1022,6 +1068,38 @@ MODES = [
 
 def main() -> None:
     scenarios = build_scenarios()
+
+    # Measurement methodology for the (non-deterministic) profiling artifact.
+    # This text is deterministic and is embedded in both output files.
+    measurement_methodology = {
+        "window_definition":
+            "For every mode, the measured window is the full body of `run_mode`: "
+            "admissibility filtering, per-unit history bucketing (preprocessing "
+            "shared by all modes, charged to every mode equally), the mode's own "
+            "search/packing, certificate verification (for modes that verify), "
+            "and the deterministic metric computation. Scenario construction is "
+            "outside every window.",
+        "oracle_attribution":
+            "The exact-oracle computation (`compute_exact_oracle`) is measured "
+            "separately per scenario (wall clock + tracemalloc peak) and its "
+            "cost is attributed IN FULL to M1_ExactOracle: M1's reported runtime "
+            "is oracle_ms + its in-window lookup/copy time, and its reported "
+            "peak memory is the maximum of the two sequential phases' traced "
+            "peaks. No other mode is charged for the oracle computation: the "
+            "other modes do not use the oracle sets for their search (the sets "
+            "are used only for scoring, inside their windows like every other "
+            "metric computation).",
+        "memory":
+            "Peak memory is the tracemalloc traced peak of the measured window "
+            "(Python-level allocations only; the interpreter and pre-loaded "
+            "scenario data are excluded).",
+        "status":
+            "All timing/memory values are single-run wall-clock samples kept in "
+            "the separate profiling artifact `poc_phase3_profiling.json`; they "
+            "are non-deterministic and are NOT part of the reproducible results "
+            "in `poc_phase3_results.json`.",
+    }
+
     report = {
         "seed": 20261217,
         "scenario_count": len(scenarios),
@@ -1047,6 +1125,24 @@ def main() -> None:
                 "packing). It is NOT a reimplementation of the current Footprint .NET "
                 "implementation and NOT a local filter; no direct comparison with the "
                 "production implementation exists in this PoC.",
+            "safety_discount_scope":
+                "The safety discount in `additional_reduction_over_baseline` (and "
+                "hence in `approx_loss_recovery_rate`) certifies only an empirical, "
+                "per-scenario fact: in each counted scenario the mode did not "
+                "falsely exclude THAT scenario's specific ground-truth unit. It is "
+                "NOT the soundness property C_k^cause ⊆ C_alg (inclusion of the "
+                "ENTIRE ideal candidate set) that is machine-proven in Lean for "
+                "the verified modes. In particular M3_GlobalSheafCSP has no such "
+                "inclusion guarantee: it falsely excludes the true unit in S09, "
+                "and its +3 must not be read as a soundness-backed reduction.",
+            "measurement_methodology": measurement_methodology,
+            "determinism":
+                "This file (`poc_phase3_results.json`) contains only deterministic "
+                "results: identical scenario definitions and the fixed seed "
+                "reproduce it byte-for-byte (repository AGENTS.md determinism "
+                "requirement). All wall-clock timings and measured memory are "
+                "confined to the separate optional profiling artifact "
+                "`poc_phase3_profiling.json`.",
         },
         "scenarios": [],
         "aggregate_by_mode": {},
@@ -1061,18 +1157,54 @@ def main() -> None:
             "total_additional_over_baseline": 0,
             "total_approx_loss_available": 0,
             "total_approx_loss_recovered": 0,
-            "sum_runtime_ms": 0.0,
-            "sum_verify_ms": 0.0,
             "sum_cert_bytes": 0,
         }
         for m in MODES
     }
+    # Non-deterministic profiling aggregates (separate artifact, see below).
+    pagg: Dict[str, Dict[str, float]] = {
+        m: {"sum_runtime_ms": 0.0, "sum_verify_ms": 0.0} for m in MODES
+    }
+    profiling = {
+        "artifact": "poc_phase3_profiling",
+        "note":
+            "Non-deterministic profiling measurements (wall-clock timings and "
+            "tracemalloc memory peaks). This artifact is regenerated on every "
+            "run, is NOT byte-reproducible, and is NOT part of the reproducible "
+            "report `poc_phase3_results.json`.",
+        "seed": 20261217,
+        "measurement_methodology": measurement_methodology,
+        "scenarios": [],
+        "aggregate_by_mode": {},
+    }
 
     for sc in scenarios:
+        # Measure the exact-oracle computation itself (P2 correction): its cost
+        # is attributed in full to M1_ExactOracle below.
+        tracemalloc.start()
+        _oracle_t0 = time.perf_counter()
         c_k0, c_k, min_cover = compute_exact_oracle(sc)
+        oracle_ms = (time.perf_counter() - _oracle_t0) * 1000.0
+        _, oracle_peak_bytes = tracemalloc.get_traced_memory()
+        tracemalloc.stop()
+
         mode_results = {}
+        mode_profiling = {}
         for m in MODES:
-            mode_results[m] = run_mode(m, sc, c_k, c_k0)
+            res, prof = run_mode(m, sc, c_k, c_k0)
+            if m == "M1_ExactOracle":
+                # M1 IS the oracle: charge it the oracle computation itself
+                # plus its in-window lookup/copy time. Peak memory is the max
+                # of the two sequential phases' traced peaks.
+                prof = {
+                    "runtime_ms": round(oracle_ms + prof["runtime_ms"], 4),
+                    "verify_ms": prof["verify_ms"],
+                    "peak_mem_kib": round(
+                        max(oracle_peak_bytes / 1024.0, prof["peak_mem_kib"]), 2
+                    ),
+                }
+            mode_results[m] = res
+            mode_profiling[m] = prof
 
         base_rem = mode_results["M0_Baseline"]["remaining_count"]
         oracle_rem = len(c_k)
@@ -1095,9 +1227,12 @@ def main() -> None:
             a["total_additional_over_baseline"] += add_red
             a["total_approx_loss_available"] += approx_loss
             a["total_approx_loss_recovered"] += add_red
-            a["sum_runtime_ms"] = round(a["sum_runtime_ms"] + r["runtime_ms"], 4)
-            a["sum_verify_ms"] = round(a["sum_verify_ms"] + r["verify_ms"], 4)
             a["sum_cert_bytes"] += r["cert_total_bytes"]
+
+            pa = pagg[m]
+            mp = mode_profiling[m]
+            pa["sum_runtime_ms"] = round(pa["sum_runtime_ms"] + mp["runtime_ms"], 4)
+            pa["sum_verify_ms"] = round(pa["sum_verify_ms"] + mp["verify_ms"], 4)
 
         sc_entry = {
             "sid": sc.sid,
@@ -1124,6 +1259,15 @@ def main() -> None:
             ),
         }
         report["scenarios"].append(sc_entry)
+        profiling["scenarios"].append({
+            "sid": sc.sid,
+            "oracle_computation": {
+                "runtime_ms": round(oracle_ms, 4),
+                "peak_mem_kib": round(oracle_peak_bytes / 1024.0, 2),
+                "attributed_to": "M1_ExactOracle",
+            },
+            "modes": mode_profiling,
+        })
 
     for m, a in agg.items():
         avail = a["total_approx_loss_available"]
@@ -1131,6 +1275,7 @@ def main() -> None:
             a["total_approx_loss_recovered"] / avail if avail > 0 else 1.0, 4
         )
         report["aggregate_by_mode"][m] = a
+    profiling["aggregate_by_mode"] = pagg
 
     # Extra diagnostic scenarios (separate frame; NOT part of the 11-scenario
     # benchmark aggregates above). Purpose: exercise the Research D diagnosis —
@@ -1138,8 +1283,8 @@ def main() -> None:
     # (S13) — and contrast single-label vs multi-label diagnosis.
     for sc in build_extra_scenarios():
         c_k0, c_k, _mc = compute_exact_oracle(sc)
-        m0 = run_mode("M0_Baseline", sc, c_k, c_k0)
-        m6 = run_mode("M6_Phase3_Integrated", sc, c_k, c_k0)
+        m0, _prof0 = run_mode("M0_Baseline", sc, c_k, c_k0)
+        m6, _prof6 = run_mode("M6_Phase3_Integrated", sc, c_k, c_k0)
         report["extra_diagnostic_scenarios"].append({
             "sid": sc.sid,
             "name": sc.name,
@@ -1165,17 +1310,23 @@ def main() -> None:
     out_path = Path(__file__).parent / "poc_phase3_results.json"
     out_path.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
+    # Separate optional profiling artifact (non-deterministic; NOT part of the
+    # reproducible report above and not tracked as a result).
+    prof_path = Path(__file__).parent / "poc_phase3_profiling.json"
+    prof_path.write_text(json.dumps(profiling, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
     # Print compact summary table
     print("=== Phase 3 PoC Summary (11 Scenarios x 7 Modes) ===")
     print(f"{'Mode':<22} | {'FalseExcl':>9} | {'C*Preserv':>9} | {'TotalExcl':>9} | {'AddVsBase':>9} | {'LossRecov':>9} | {'Time(ms)':>8} | {'Verif(ms)':>9}")
     print("-" * 105)
     for m in MODES:
         a = report["aggregate_by_mode"][m]
+        pa = profiling["aggregate_by_mode"][m]
         print(
             f"{m:<22} | {a['total_false_exclusions']:>9} | "
             f"{a['c_star_preserved_scenarios']:>6}/11 | {a['total_excluded']:>9} | "
             f"{a['total_additional_over_baseline']:>9} | {a['overall_approx_loss_recovery_rate']*100:>8.1f}% | "
-            f"{a['sum_runtime_ms']:>8.2f} | {a['sum_verify_ms']:>9.3f}"
+            f"{pa['sum_runtime_ms']:>8.2f} | {pa['sum_verify_ms']:>9.3f}"
         )
     print("\n=== Per-Scenario Remaining Candidate Count (Baseline vs Phase2 vs Phase3 vs Oracle) ===")
     for s in report["scenarios"]:
