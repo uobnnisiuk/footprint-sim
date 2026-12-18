@@ -1,0 +1,91 @@
+'FootprintWeftMath.Advanced.ThemeA.best_abstract_transformer_sound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Advanced.ThemeA.sound_transformer_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FootprintWeftMath.Advanced.ThemeA.sound_transformer_iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FootprintWeftMath.Advanced.ThemeA.postfixpoint_sound_invariance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Advanced.ThemeA.abstractOuterUnits_contains_ideal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Advanced.ThemeA.abstractOuterUnits_preserves_truth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Advanced.ThemeA.safe_pruning_sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FootprintWeftMath.Advanced.ThemeA.abstract_meet_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FootprintWeftMath.Advanced.ThemeA.concrete_inter_subset_gamma_meet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Advanced.ThemeA.cegar_refinement_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FootprintWeftMath.Advanced.ThemeA.cegar_information_limit_barrier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Advanced.ThemeA.counterexample_abstract_meet_strict_coarsening' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Advanced.ThemeB.robustOuterUnits_truth_inclusion' depends on axioms: [propext, Quot.sound]
+'FootprintWeftMath.Advanced.ThemeB.robustOuterUnits_mono_models' depends on axioms: [propext, Quot.sound]
+'FootprintWeftMath.Advanced.ThemeB.robustOuterUnits_anti_evidence' depends on axioms: [propext, Quot.sound]
+'FootprintWeftMath.Advanced.ThemeB.robustOuterUnits_eq_consistent_union' depends on axioms: [propext, Quot.sound]
+'FootprintWeftMath.Advanced.ThemeB.counterexample_single_model_selection_excludes_truth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Advanced.ThemeB.counterexample_false_evidence_falsifies_true_model' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Advanced.ThemeB.counterexample_open_world_outside_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Advanced.ThemeC.global_implies_all_local' does not depend on any axioms
+'FootprintWeftMath.Advanced.ThemeC.witness_local_consistent_global_obstruction' depends on axioms: [propext, Quot.sound]
+'FootprintWeftMath.Advanced.ThemeC.Belnap.kJoin_comm' depends on axioms: [propext, Classical.choice]
+'FootprintWeftMath.Advanced.ThemeC.Belnap.kJoin_assoc' depends on axioms: [propext, Classical.choice]
+'FootprintWeftMath.Advanced.ThemeC.Belnap.kJoin_idem' depends on axioms: [propext, Classical.choice]
+'FootprintWeftMath.Advanced.ThemeC.Belnap.kJoin_neither_left' depends on axioms: [propext, Classical.choice]
+'FootprintWeftMath.Advanced.ThemeC.Belnap.kJoin_both_left' depends on axioms: [propext, Classical.choice]
+'FootprintWeftMath.Advanced.ThemeC.Belnap.unknown_ne_contradiction' does not depend on any axioms
+'FootprintWeftMath.Advanced.ThemeC.Belnap.belnap_paraconsistent_non_explosion' depends on axioms: [propext]
+'FootprintWeftMath.Advanced.ThemeC.witness_unreceived_differs_from_unobserved' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Advanced.ThemeD.strict_complementarity_necessary_fiber_multiplicity' depends on axioms: [propext,
+ Quot.sound]
+'FootprintWeftMath.Advanced.ThemeD.injective_single_proj_inter_eq' depends on axioms: [propext, Quot.sound]
+'FootprintWeftMath.Advanced.ThemeD.injective_single_no_strict_complementarity' depends on axioms: [propext, Quot.sound]
+'FootprintWeftMath.Advanced.ThemeD.injective_single_eliminated_eq_biUnion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Advanced.ThemeD.injective_single_value_monotone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Advanced.ThemeD.injective_single_value_submodular' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Advanced.ThemeD.counterexample_greedy_zero_optimal_full' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Advanced.ThemeE.kFaultHistories_iff_violation_count_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Advanced.ThemeE.kFaultHistories_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FootprintWeftMath.Advanced.ThemeE.kFault_truth_inclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FootprintWeftMath.Advanced.ThemeE.kFault_mono_k' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FootprintWeftMath.Advanced.ThemeE.kFault_refutation_iff_k_plus_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Advanced.ThemeE.counterexample_k_plus_one_faults_excludes_truth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Advanced.ThemeE.counterexample_common_cause_correlated_failure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Advanced.ThemeF.nex6_semiring_zero_absorption_erases_exclusion_provenance' depends on axioms: [propext]
+'FootprintWeftMath.Advanced.ThemeF.witness_dual_provenance_preserves_distinct_exclusions' does not depend on any axioms
+'FootprintWeftMath.Advanced.ThemeF.verifyExclusion_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FootprintWeftMath.Advanced.ThemeF.proofCarrying_failsafe_retention' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Advanced.ThemeF.witness_forged_cert_rejected_and_truth_retained' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

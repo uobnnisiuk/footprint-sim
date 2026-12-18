@@ -1,3 +1,4 @@
+import FootprintWeftMath.Basic
 import FootprintWeftMath.PropositionI
 import FootprintWeftMath.PropositionII
 import FootprintWeftMath.PropositionIII
@@ -6,12 +7,21 @@ import FootprintWeftMath.PropositionIII
 # Axiom Audit for All Formalized Propositions & Counterexamples
 
 This module runs `#print axioms` on every theorem and counterexample across
-Propositions I, II, and III to mechanically verify:
+Basic (6 helper theorems) and Propositions I, II, and III (37 theorems/counterexamples),
+totalling 43 core declarations (aligned with merged PR #192), to mechanically verify:
 - Zero `sorryAx`
 - Zero custom axioms
 - Only Lean's standard foundational axioms (`propext`, `Classical.choice`, `Quot.sound`)
   or zero axioms (purely constructive/decidable proofs).
 -/
+
+-- Core Basic Helper Theorems (6 declarations, aligned with merged PR #192)
+#print axioms FootprintWeftMath.proj_mono
+#print axioms FootprintWeftMath.mem_proj
+#print axioms FootprintWeftMath.proj_empty
+#print axioms FootprintWeftMath.PublicModel.mem_personUnits_of_twoStageCoversTruth
+#print axioms FootprintWeftMath.consistentHistoriesJoint_nil
+#print axioms FootprintWeftMath.consistentHistoriesJoint_cons
 
 -- Priority 1: Proposition II-1 (General Theorems)
 #print axioms FootprintWeftMath.PropositionII.propII_1_history_eq
@@ -61,11 +71,3 @@ Propositions I, II, and III to mechanically verify:
 #print axioms FootprintWeftMath.PropositionIII.counterexample_alternative_role_no_reduction
 #print axioms FootprintWeftMath.PropositionIII.counterexample_alternative_unknown_branch_unsafe_drop
 #print axioms FootprintWeftMath.PropositionIII.witness_same_source_distinct_joint_valid
-
--- Basic lemmas (core definitions layer)
-#print axioms FootprintWeftMath.proj_mono
-#print axioms FootprintWeftMath.mem_proj
-#print axioms FootprintWeftMath.proj_empty
-#print axioms FootprintWeftMath.PublicModel.mem_personUnits_of_twoStageCoversTruth
-#print axioms FootprintWeftMath.consistentHistoriesJoint_nil
-#print axioms FootprintWeftMath.consistentHistoriesJoint_cons

@@ -1,0 +1,95 @@
+{
+  "seed": 20261217,
+  "base_grid": {
+    "width": 4,
+    "height": 4,
+    "T": 3,
+    "max_speed": 1,
+    "n_units": 16,
+    "n_histories": 1104,
+    "history_enum_ms": 0.712
+  },
+  "scenarios": {
+    "S1_clean_nominal": {
+      "k0_oracle_size": 5,
+      "k0_pce_size": 5,
+      "k0_pce_superset_of_oracle": true,
+      "k0_truth_retained": true,
+      "k1_oracle_size": 8,
+      "k1_pce_size": 8,
+      "k1_abs_size": 8,
+      "k1_pce_superset_of_oracle": true,
+      "k1_abs_superset_of_oracle": true,
+      "k1_truth_retained": true,
+      "k1_reduction_rate_pce": 0.5
+    },
+    "S2_person_device_common_cause": {
+      "zero_fault_truth_retained": false,
+      "zero_fault_outer_size": 0,
+      "naive_root_group_k1_truth_retained": false,
+      "naive_root_group_k1_outer_size": 0,
+      "cause_ft_k1_oracle_truth_retained": true,
+      "cause_ft_k1_oracle_size": 5,
+      "compact_pce_k1_truth_retained": true,
+      "compact_pce_k1_size": 5,
+      "compact_pce_k1_superset_of_oracle": true,
+      "abstract_pce_k1_truth_retained": true,
+      "abstract_pce_k1_size": 5,
+      "abstract_pce_k1_superset_of_oracle": true,
+      "key_finding": "ZeroFault and disjoint RootGroup(k=1) BOTH falsely exclude u*=(1,1); CauseFT & CompactPCE(k=1) retain u* safely."
+    },
+    "S3_delayed_private_unknown": {
+      "outer_size": 16,
+      "all_16_units_retained": true,
+      "certs_accepted": 0
+    },
+    "S4_reuse_and_retraction": {
+      "initial_k1_certs": 8,
+      "reused_valid_after_addition": 8,
+      "reuse_rate_after_addition": 1.0,
+      "valid_after_retracting_e_wit2": 0,
+      "all_affected_invalidated_on_retraction": true
+    },
+    "S5_adversarial_forged_certs": {
+      "forged_certs_injected": 4,
+      "forged_certs_rejected": 4,
+      "rejection_rate": 1.0,
+      "truth_retained": true,
+      "superset_of_oracle": true
+    },
+    "S6_solver_timeout_failsafe": {
+      "truth_retained": true,
+      "superset_of_oracle": true,
+      "outer_size_with_50pct_timeouts": 12
+    },
+    "S7_assumption_violation_exceeds_budget": {
+      "actual_independent_faults": 2,
+      "at_budget_k1_truth_retained": false,
+      "at_budget_k2_truth_retained": true,
+      "note": "Honest boundary: when 2 independent causes fail at budget k=1, u* IS excluded; raising budget to k=2 restores u*."
+    },
+    "S8_scaling_6x6_T5": {
+      "n_units": 36,
+      "n_histories_enumerated_by_oracle": 64004,
+      "oracle_total_ms": 680.937,
+      "oracle_peak_kb": 13108.8,
+      "oracle_outer_size": 4,
+      "compact_pce_gen_ms": 1.0164,
+      "compact_pce_ver_ms": 0.2446,
+      "compact_pce_peak_kb": 20.8,
+      "compact_pce_outer_size": 4,
+      "compact_pce_certs": 32,
+      "compact_pce_bytes": 2720,
+      "compact_pce_superset_of_oracle": true,
+      "abstract_pce_gen_ms": 0.1435,
+      "abstract_pce_ver_ms": 0.3068,
+      "abstract_pce_peak_kb": 12.0,
+      "abstract_pce_outer_size": 4,
+      "abstract_pce_boxes_visited": 19,
+      "abstract_pce_box_certs": 6,
+      "abstract_pce_bytes": 546,
+      "abstract_pce_superset_of_oracle": true,
+      "speedup_abstract_vs_oracle": 1512.2
+    }
+  }
+}
