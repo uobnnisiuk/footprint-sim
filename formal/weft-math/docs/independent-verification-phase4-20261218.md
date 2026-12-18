@@ -204,3 +204,30 @@ PR #195 の自動レビュー P2-1（伝播の支配関係にホップ数が含�
 
 - main へのマージはオーナーの別途承認が必要（本記録の範囲外）。
 - 将来課題（本ラウンドの解消条件ではない）：上限超過の計数を出荷コードへ組み込むこと、辺素方式と上限あり条件を参照比較へ加えること、Phase4_F の docstring の文言統一、`WeftChain` から証拠集合への抽出手続きの形式化、具体チェッカーの健全性証明。
+
+## 追記：最終補完（感度測定の成果物化・厳密解との区別・m8 解消、2026-12-18）
+
+オーナーの最終確認（2026-12-18 14:28 JST）で求められた補完を実施した。本節の変更後に、クリーンビルド・全宣言の公理監査・決定性・バイト照合・必須 CI を再確認する（結果は本節末尾に記録する）。
+
+### 1. 保持上限なし感度測定の再現可能な成果物化
+
+- 専用スクリプト `poc_phase4/run_phase4_cap_sensitivity.py` を追加した。実験ソース（`run_phase4_experiments.py` / `run_phase4_additional_experiments.py`）は変更せず、両スイート共有の `propagate_multipath_balls` をラッパーで包み、`max_balls_per_node` を標準の 10 から 1,000,000（事実上無制限）に強制して Exp 6 / Exp 7 だけを再実行する。
+- 決定的な結果を `poc_phase4/poc_phase4_cap_sensitivity_deterministic.json` に収録した（SHA-256 は本節末尾）。再実行（2 回）でバイト一致を確認した。
+- 収録値は、ゲート審査時に検証側の計装実行で得た感度値と一致する：Exp 6 は次数 8 で無防備 100.0%・辺素 100.0%・原因素 FT 削減率 91.2%（全次数の行が一致）、Exp 7 は (a) 67.9%・(b) 76.2%・(c) 63.9%・(d) 67.9%・(e) 誤除外 0.56%／削減 69.6%・(f) 誤除外 91.1%（k=2 で 0.0%／削減 70.3% に回復）・保証内ケースの誤除外 0.0% 不変。
+
+### 2. 保持上限なし測定と厳密解の区別
+
+- 辺素方式については原因集合に基づく出力枝刈り（候補評価 `evaluate_candidates_from_balls` の原因素パッキング等）の影響が残り得るため、保持上限なしの測定も「全経路を完全に保持した厳密解」とは区別する。この区別を、結果 JSON の `metric_definitions.not_an_exact_solution`、スクリプトの docstring、`research/phase4/README.md`、`research-D-E-F.md` の F.2 / F.3、および本節に明記した。探索深さ `max_hops = 4` の上限も上限なし測定では残る。
+
+### 3. m8（Phase4_F の docstring の条件付き保証表現）の解消
+
+- `network_cause_disjoint_paths_sound` の docstring と分類欄（`FootprintWeftMath/Phase4/Phase4_F_FaultPropagationAndResilience.lean`）を、Phase 3 で統一した文言に揃えた：ソルバの正しさには依存しない（量化は無制限）が、前提なし（"unconditional"）ではなく、固定した `CompoundCheckerContract` の健全性フィールド `coreRefutesUnit_sound` を前提とし（証明は `verifyCompoundFTCert_sound` 経由）、原因モデルへの全原因の登録・依存タグの完全性・活動原因数 `k` 以下も前提とする。「誤除外ゼロ」は形式モデル内の言明であり、具体実装や現実世界への無条件の安全主張ではない。変更はコメント・docstring のみで、宣言・証明には触れていない。これにより前節「残る事項」の将来課題に挙げていた「Phase4_F の docstring の文言統一」は解消した。
+
+### 4. 補完後の確認結果
+
+対象は本補完を反映したツリー（`3aece02` ＋本補完の変更）である。K8 の隔離 clone（`lean-verify-phase4-remote`、リモートブランチの実物を取得）で実施した：
+
+- クリーンビルド：`.lake` 無しから成功（1764 jobs）。docstring のみの変更でも再実行した。
+- 公理監査：全 168 宣言を再実行し、全件が標準公理（propext / Classical.choice / Quot.sound）のみ、または公理なし。sorryAx 0 件。宣言総数 168 は不変（m8 はコメント・docstring のみの変更）。
+- 決定性：感度測定スクリプトを 2 回実行し、収録 JSON とバイト一致（SHA-256 `8ffe9996…`）。既存の決定的 JSON 2 件も最終ツリーで再実行し、収録値とバイト一致（メイン `275c7dde…`、追加 `4101f111…`）。SVG の再生成差分なし。回帰試験 `test_propagation_dominance.py` は全テスト合格。
+- 転送後のバイト照合と必須 CI の結果は、本補完のコミット後に別途記入する。

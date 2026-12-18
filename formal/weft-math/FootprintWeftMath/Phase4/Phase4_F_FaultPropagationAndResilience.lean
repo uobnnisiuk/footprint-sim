@@ -46,7 +46,8 @@ Formalizes the safety hazards and resilience conditions of network-wide weft pro
   so network-level inference inherits machine-verified common-cause fault tolerance.
 - **New Proposition / Theorem**:
   1. `network_cause_disjoint_paths_sound`: `k + 1` cause-disjoint propagation paths soundly
-     exclude `u` from `C_k^{cause}`.
+     exclude `u` from `C_k^{cause}` (solver-independent but NOT premise-free: conditional on
+     the soundness of `CompoundCheckerContract`; see item 3 above and the theorem docstring).
 - **New Counterexample / Witness**:
   1. `counterexample_single_fault_propagates_to_distant_target`
   2. `counterexample_edge_disjoint_paths_share_cause`
@@ -124,8 +125,16 @@ theorem counterexample_edge_disjoint_paths_share_cause :
 /-- [Footprint Extension / New Proposition] **Network Cause-Disjoint Path Packing Soundness**:
     Given a network propagation checker `CC` and common-cause model `CM`, if a solver provides
     a `CompoundFTCert` whose cores are `k + 1` pairwise cause-disjoint propagation paths
-    accepted by `verifyCompoundFTCert`, then `expectedCtx.unit ∉ C_k^{cause}` is guaranteed
-    with zero false exclusions under up to `k` common-cause faults. -/
+    accepted by `verifyCompoundFTCert`, then `expectedCtx.unit ∉ C_k^{cause}`.
+    Precision (wording unified with Phase 3, 2026-12-18): the quantification over solvers is
+    unrestricted -- the guarantee does not depend on the solver's correctness -- but it is NOT
+    premise-free ("unconditional" would overstate it): the statement is about a FIXED
+    `CompoundCheckerContract CC` and the proof routes through `verifyCompoundFTCert_sound`,
+    hence through the soundness hypothesis `CC.coreRefutesUnit_sound`. It also presupposes
+    that the cause model `CM` registers every actual fault cause, that dependency tags are
+    complete (no under-estimation), and that at most `k` fault causes are active. "Zero false
+    exclusions under up to `k` common-cause faults" is a statement inside this formal model,
+    not an unconditional safety claim about any concrete implementation or the real world. -/
 theorem network_cause_disjoint_paths_sound
     {Ω U C ι : Type*} [DecidableEq U] [DecidableEq C] [DecidableEq ι]
     (CC : CompoundCheckerContract Ω U ι) (CM : CauseModel C ι)
