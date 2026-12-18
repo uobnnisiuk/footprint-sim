@@ -40,7 +40,7 @@
 <text x="550.0" y="382" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#374151">100%</text>
 <text x="310.0" y="406" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#111827">Smartphone Adoption Rate (p)</text>
 <text x="18" y="212.0" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#111827" transform="rotate(-90 18 212.0)">Mean Candidate Reduction Rate</text>
-<polyline fill="none" stroke="#2563eb" stroke-width="2.4" points="70.0,318.5 118.0,317.7 166.0,314.8 214.0,310.4 262.0,284.8 310.0,272.3 358.0,239.7 406.0,222.7 454.0,194.4 502.0,157.8 550.0,137.0"/>
+<polyline fill="none" stroke="#2563eb" stroke-width="2.4" points="70.0,318.5 118.0,317.7 166.0,314.8 214.0,310.4 262.0,284.8 310.0,272.3 358.0,239.7 406.0,223.0 454.0,194.4 502.0,157.9 550.0,137.1"/>
 <circle cx="70.0" cy="318.5" r="3.2" fill="#2563eb"/>
 <circle cx="118.0" cy="317.7" r="3.2" fill="#2563eb"/>
 <circle cx="166.0" cy="314.8" r="3.2" fill="#2563eb"/>
@@ -48,13 +48,13 @@
 <circle cx="262.0" cy="284.8" r="3.2" fill="#2563eb"/>
 <circle cx="310.0" cy="272.3" r="3.2" fill="#2563eb"/>
 <circle cx="358.0" cy="239.7" r="3.2" fill="#2563eb"/>
-<circle cx="406.0" cy="222.7" r="3.2" fill="#2563eb"/>
+<circle cx="406.0" cy="223.0" r="3.2" fill="#2563eb"/>
 <circle cx="454.0" cy="194.4" r="3.2" fill="#2563eb"/>
-<circle cx="502.0" cy="157.8" r="3.2" fill="#2563eb"/>
-<circle cx="550.0" cy="137.0" r="3.2" fill="#2563eb"/>
+<circle cx="502.0" cy="157.9" r="3.2" fill="#2563eb"/>
+<circle cx="550.0" cy="137.1" r="3.2" fill="#2563eb"/>
 <line x1="566" y1="76" x2="588" y2="76" stroke="#2563eb" stroke-width="2.5"/>
 <text x="594" y="80" font-family="sans-serif" font-size="11" fill="#111827">Uniform (All Pop)</text>
-<polyline fill="none" stroke="#059669" stroke-width="2.4" points="70.0,318.4 118.0,313.9 166.0,284.2 214.0,283.7 262.0,251.3 310.0,225.5 358.0,219.1 406.0,199.8 454.0,179.6 502.0,154.9 550.0,128.4"/>
+<polyline fill="none" stroke="#059669" stroke-width="2.4" points="70.0,318.4 118.0,313.9 166.0,284.2 214.0,283.7 262.0,251.3 310.0,225.5 358.0,219.1 406.0,199.8 454.0,179.7 502.0,155.1 550.0,128.9"/>
 <circle cx="70.0" cy="318.4" r="3.2" fill="#059669"/>
 <circle cx="118.0" cy="313.9" r="3.2" fill="#059669"/>
 <circle cx="166.0" cy="284.2" r="3.2" fill="#059669"/>
@@ -63,12 +63,12 @@
 <circle cx="310.0" cy="225.5" r="3.2" fill="#059669"/>
 <circle cx="358.0" cy="219.1" r="3.2" fill="#059669"/>
 <circle cx="406.0" cy="199.8" r="3.2" fill="#059669"/>
-<circle cx="454.0" cy="179.6" r="3.2" fill="#059669"/>
-<circle cx="502.0" cy="154.9" r="3.2" fill="#059669"/>
-<circle cx="550.0" cy="128.4" r="3.2" fill="#059669"/>
+<circle cx="454.0" cy="179.7" r="3.2" fill="#059669"/>
+<circle cx="502.0" cy="155.1" r="3.2" fill="#059669"/>
+<circle cx="550.0" cy="128.9" r="3.2" fill="#059669"/>
 <line x1="566" y1="100" x2="588" y2="100" stroke="#059669" stroke-width="2.5"/>
 <text x="594" y="104" font-family="sans-serif" font-size="11" fill="#111827">Clustered (All Pop)</text>
-<polyline fill="none" stroke="#047857" stroke-width="2.4" stroke-dasharray="5,3" points="70.0,362.0 118.0,268.2 166.0,137.1 214.0,213.1 262.0,155.7 310.0,127.7 358.0,151.1 406.0,159.2 454.0,143.6 502.0,135.2 550.0,128.4"/>
+<polyline fill="none" stroke="#047857" stroke-width="2.4" stroke-dasharray="5,3" points="70.0,362.0 118.0,268.2 166.0,137.1 214.0,213.1 262.0,155.7 310.0,127.7 358.0,151.1 406.0,159.2 454.0,143.8 502.0,135.3 550.0,128.9"/>
 <circle cx="70.0" cy="362.0" r="3.2" fill="#047857"/>
 <circle cx="118.0" cy="268.2" r="3.2" fill="#047857"/>
 <circle cx="166.0" cy="137.1" r="3.2" fill="#047857"/>
@@ -77,9 +77,9 @@
 <circle cx="310.0" cy="127.7" r="3.2" fill="#047857"/>
 <circle cx="358.0" cy="151.1" r="3.2" fill="#047857"/>
 <circle cx="406.0" cy="159.2" r="3.2" fill="#047857"/>
-<circle cx="454.0" cy="143.6" r="3.2" fill="#047857"/>
-<circle cx="502.0" cy="135.2" r="3.2" fill="#047857"/>
-<circle cx="550.0" cy="128.4" r="3.2" fill="#047857"/>
+<circle cx="454.0" cy="143.8" r="3.2" fill="#047857"/>
+<circle cx="502.0" cy="135.3" r="3.2" fill="#047857"/>
+<circle cx="550.0" cy="128.9" r="3.2" fill="#047857"/>
 <line x1="566" y1="124" x2="588" y2="124" stroke="#047857" stroke-width="2.5" stroke-dasharray="5,3"/>
 <text x="594" y="128" font-family="sans-serif" font-size="11" fill="#111827">Clustered (Adopters)</text>
 <polyline fill="none" stroke="#9ca3af" stroke-width="2.4" stroke-dasharray="3,3" points="70.0,318.5 118.0,315.9 166.0,322.2 214.0,321.1 262.0,321.7 310.0,317.7 358.0,321.1 406.0,317.1 454.0,333.3 502.0,323.8 550.0,362.0"/>

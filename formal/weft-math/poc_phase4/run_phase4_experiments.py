@@ -167,6 +167,31 @@ def propagate_multipath_balls(
     distinct-observation / distinct-cause balls per entity for:
     - Multi-path intersection (Research B)
     - Common-cause fault-tolerant (k+1 cause-disjoint) verification (Research F)
+
+    Dominance / retention (revised 2026-12-18, PR #195 P2):
+    - Search states are pruned ONLY by a sound dominance: within the same state
+      key (entity, t_lo, t_hi), a state is discarded when a previously kept state
+      has radius <=, hops <=, AND evidence set subset. The subset clause is
+      essential: a state that already consumed a weft cannot traverse it again,
+      so radius/hop Pareto dominance alone could discard the only state still
+      able to use that weft downstream (the original radius-only dominance did
+      exactly this and could lose reachable balls). Under this dominance, every
+      continuation of a pruned state is a legal continuation of the dominating
+      state and yields a ball dominating the pruned state's ball, so the
+      per-entity output below is exactly the Pareto frontier (radius, hops,
+      causes) of the balls of ALL simple paths up to max_hops -- up to the
+      explicit limits listed next.
+    - Output balls are retained per (observation, entity) as a Pareto frontier
+      under (radius <=, hops <=, causes subset), not just the single
+      minimum-radius ball, so cause-distinct alternative balls survive.
+    - Explicit limits (completeness is claimed only within these):
+      * max_hops bounds the path length explored;
+      * max_balls_per_node caps the balls retained per entity AFTER merging
+        all observations (smallest radius first); balls beyond the cap are
+        dropped even when mutually non-dominated;
+      * states whose accumulated radius reaches the space diameter are
+        dropped: such a ball covers the whole grid and excludes nothing, and
+        every continuation is wider still, so this loses no exclusion.
     """
     diam = 2 * (side - 1)
     adm_wefts = [w for w in wefts if w.is_admissible(cutoff, target_kind)]
@@ -182,35 +207,70 @@ def propagate_multipath_balls(
     balls_by_ent: Dict[int, List[PropagatedBall]] = {i: [] for i in range(n)}
 
     for obs in adm_obs:
-        # State: (accumulated_rad_at_node_time, hops, ent, t_lo, t_hi, ev_ids, causes)
+        # State: (accumulated_rad_at_node_time, hops, ent, t_lo, t_hi, seq, ev_ids, causes)
         # Note: final radius at t_query adds vmax[ent] * max_window_gap(t_query, t_query, t_lo, t_hi)
-        best_seen_rad: Dict[Tuple[int, int, int], int] = {}
-        pq: List[Tuple[int, int, int, int, int, FrozenSet[str], FrozenSet[str]]] = []
+        # `seq` is a monotone insertion counter so heap ordering never has to
+        # compare frozensets (keeps the expansion order fully deterministic).
+        seen_frontier: Dict[
+            Tuple[int, int, int], List[Tuple[int, int, FrozenSet[str]]]
+        ] = {}
+        pq: List[
+            Tuple[int, int, int, int, int, int, FrozenSet[str], FrozenSet[str]]
+        ] = []
         start_ev = frozenset([obs.oid])
-        heapq.heappush(pq, (obs.radius, 0, obs.ent, obs.t_lo, obs.t_hi, start_ev, obs.causes))
+        push_seq = 0
+        heapq.heappush(
+            pq, (obs.radius, 0, obs.ent, obs.t_lo, obs.t_hi, push_seq, start_ev, obs.causes)
+        )
+        push_seq += 1
 
-        best_at_query: Dict[int, PropagatedBall] = {}
+        balls_at_query: Dict[int, List[PropagatedBall]] = {}
         while pq:
-            rad, hops, u, tlo, thi, evs, causes = heapq.heappop(pq)
+            rad, hops, u, tlo, thi, _seq, evs, causes = heapq.heappop(pq)
             if rad >= diam:
                 continue
             state_key = (u, tlo, thi)
-            if state_key in best_seen_rad and best_seen_rad[state_key] <= rad:
+            frontier = seen_frontier.setdefault(state_key, [])
+            if any(
+                fr <= rad and fh <= hops and fe <= evs for (fr, fh, fe) in frontier
+            ):
                 continue
-            best_seen_rad[state_key] = rad
+            frontier[:] = [
+                (fr, fh, fe)
+                for (fr, fh, fe) in frontier
+                if not (rad <= fr and hops <= fh and evs <= fe)
+            ]
+            frontier.append((rad, hops, evs))
 
-            # Evaluate at query time t_query
+            # Evaluate at query time t_query; retain the Pareto frontier of
+            # balls (radius, hops, causes) instead of only the minimum-radius
+            # ball, so cause-distinct alternatives are not discarded.
             q_rad = rad + vmax[u] * max_window_gap(t_query, t_query, tlo, thi)
             if q_rad < diam:
-                prev = best_at_query.get(u)
-                if prev is None or q_rad < prev.radius:
-                    best_at_query[u] = PropagatedBall(
-                        center=obs.center,
-                        radius=q_rad,
-                        hops=hops,
-                        evidence_ids=evs,
-                        causes=causes,
-                    )
+                cand = PropagatedBall(
+                    center=obs.center,
+                    radius=q_rad,
+                    hops=hops,
+                    evidence_ids=evs,
+                    causes=causes,
+                )
+                kept = balls_at_query.setdefault(u, [])
+                if not any(
+                    b.radius <= cand.radius
+                    and b.hops <= cand.hops
+                    and b.causes <= cand.causes
+                    for b in kept
+                ):
+                    kept[:] = [
+                        b
+                        for b in kept
+                        if not (
+                            cand.radius <= b.radius
+                            and cand.hops <= b.hops
+                            and cand.causes <= b.causes
+                        )
+                    ]
+                    kept.append(cand)
 
             if hops >= max_hops:
                 continue
@@ -230,17 +290,30 @@ def propagate_multipath_balls(
                             v,
                             w.t_lo,
                             w.t_hi,
+                            push_seq,
                             evs | {w.eid},
                             causes | w.causes,
                         ),
                     )
+                    push_seq += 1
 
-        for ent, b in best_at_query.items():
-            balls_by_ent[ent].append(b)
+        for ent, bl in balls_at_query.items():
+            balls_by_ent[ent].extend(bl)
 
-    # Sort balls per entity by radius and cap to max_balls_per_node while preserving diverse causes
+    # Sort balls per entity deterministically and cap to max_balls_per_node.
+    # NOTE: the cap is a retention limit -- balls beyond it are dropped even
+    # when mutually non-dominated, so downstream completeness holds only
+    # within this cap (see the function docstring).
     for ent in range(n):
-        balls_by_ent[ent].sort(key=lambda b: (b.radius, b.hops, b.center))
+        balls_by_ent[ent].sort(
+            key=lambda b: (
+                b.radius,
+                b.hops,
+                b.center,
+                tuple(sorted(b.causes)),
+                tuple(sorted(b.evidence_ids)),
+            )
+        )
         if len(balls_by_ent[ent]) > max_balls_per_node:
             balls_by_ent[ent] = balls_by_ent[ent][:max_balls_per_node]
     return balls_by_ent
