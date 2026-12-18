@@ -1,0 +1,70 @@
+'FootprintWeftMath.Phase3.GlobalSheaf.globalUnitOuter_subset_localUnitOuter' does not depend on any axioms
+'FootprintWeftMath.Phase3.GlobalSheaf.unsatCore_excludes_unit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Phase3.GlobalSheaf.witness_global_cycle_excludes_locally_valid_unit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Phase3.GlobalSheaf.counterexample_single_global_muc_unsafe_under_1fault' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Phase3.HigherOrderComp.strict_order_m_requires_fiber_size_ge_m' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Phase3.HigherOrderComp.strict_order_m_fiber_card_ge_m' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Phase3.HigherOrderComp.witness_order3_strict_complementarity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Phase3.SpatiotemporalPrism.validTrajectory_dist_add' depends on axioms: [propext]
+'FootprintWeftMath.Phase3.SpatiotemporalPrism.validTrajectory_dist_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Phase3.SpatiotemporalPrism.bidirectional_prism_sound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Phase3.SpatiotemporalPrism.transitive_encounter_chain_sound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Phase3.SpatiotemporalPrism.witness_multi_warp_excludes_without_direct_target_obs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Phase3.SpatiotemporalPrism.counterexample_speed_bound_violation_excludes_truth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Phase3.GapDiagnostics.gap_inclusion_diamond' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Phase3.GapDiagnostics.no_sound_algo_reduces_information_limit' does not depend on any axioms
+'FootprintWeftMath.Phase3.GapDiagnostics.witness_robust_and_ft_incomparable' depends on axioms: [propext]
+'FootprintWeftMath.Phase3.GapDiagnostics.worstCaseUnitReduction_guaranteed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Phase3.GapDiagnostics.causeFaultOuterUnits_zero_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Phase3.GapDiagnostics.causeFaultOuterUnits_zero_subset_robust' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Phase3.GapDiagnostics.witnessModel₁_personUnits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Phase3.GapDiagnostics.witnessModel₂_personUnits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Phase3.GapDiagnostics.witness_robust_and_ft_incomparable_concrete' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Phase3.CompoundPCE.compound_pigeonhole_cores_sound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Phase3.CompoundPCE.verifyCompoundFTCert_sound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Phase3.CompoundPCE.compound_ft_failsafe_retention' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Phase3.CompoundPCE.witness_phase2_incomplete_and_phase3_compound_succeeds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
