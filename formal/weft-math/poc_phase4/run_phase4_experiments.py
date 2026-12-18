@@ -27,6 +27,8 @@ from pathlib import Path
 from typing import Dict, FrozenSet, List, Optional, Sequence, Set, Tuple
 
 
+from xml.sax.saxutils import escape as _xml_escape
+
 SEEDS = [20261218, 20261219, 20261220, 20261221, 20261222]
 
 
@@ -1106,8 +1108,8 @@ def write_svg_line_chart(
     lines = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">',
         '<rect width="100%" height="100%" fill="#ffffff"/>',
-        f'<text x="{ml}" y="26" font-family="sans-serif" font-size="16" font-weight="bold" fill="#111827">{title}</text>',
-        f'<text x="{ml}" y="44" font-family="sans-serif" font-size="11" fill="#4b5563">{subtitle}</text>',
+        f'<text x="{ml}" y="26" font-family="sans-serif" font-size="16" font-weight="bold" fill="#111827">{_xml_escape(title)}</text>',
+        f'<text x="{ml}" y="44" font-family="sans-serif" font-size="11" fill="#4b5563">{_xml_escape(subtitle)}</text>',
     ]
     # Grid lines
     for i in range(6):
@@ -1126,8 +1128,8 @@ def write_svg_line_chart(
         lines.append(f'<text x="{xx:.1f}" y="{mt+ph+20}" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#374151">{lbl}</text>')
 
     # Axis titles
-    lines.append(f'<text x="{ml+pw/2:.1f}" y="{h-14}" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#111827">{x_label}</text>')
-    lines.append(f'<text x="18" y="{mt+ph/2:.1f}" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#111827" transform="rotate(-90 18 {mt+ph/2:.1f})">{y_label}</text>')
+    lines.append(f'<text x="{ml+pw/2:.1f}" y="{h-14}" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#111827">{_xml_escape(x_label)}</text>')
+    lines.append(f'<text x="18" y="{mt+ph/2:.1f}" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#111827" transform="rotate(-90 18 {mt+ph/2:.1f})">{_xml_escape(y_label)}</text>')
 
     # Series
     for idx, (label, color, dash, yv) in enumerate(series):
@@ -1140,7 +1142,7 @@ def write_svg_line_chart(
         ly = mt + 14 + idx * 24
         lx = ml + pw + 16
         lines.append(f'<line x1="{lx}" y1="{ly}" x2="{lx+22}" y2="{ly}" stroke="{color}" stroke-width="2.5"{dash_attr}/>')
-        lines.append(f'<text x="{lx+28}" y="{ly+4}" font-family="sans-serif" font-size="11" fill="#111827">{label}</text>')
+        lines.append(f'<text x="{lx+28}" y="{ly+4}" font-family="sans-serif" font-size="11" fill="#111827">{_xml_escape(label)}</text>')
 
     lines.append("</svg>\n")
     path.write_text("\n".join(lines), encoding="utf-8")
@@ -1167,14 +1169,14 @@ def write_svg_bar_chart(
     lines = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">',
         '<rect width="100%" height="100%" fill="#ffffff"/>',
-        f'<text x="{ml}" y="24" font-family="sans-serif" font-size="16" font-weight="bold" fill="#111827">{title}</text>',
-        f'<text x="{ml}" y="42" font-family="sans-serif" font-size="11" fill="#4b5563">{subtitle}</text>',
+        f'<text x="{ml}" y="24" font-family="sans-serif" font-size="16" font-weight="bold" fill="#111827">{_xml_escape(title)}</text>',
+        f'<text x="{ml}" y="42" font-family="sans-serif" font-size="11" fill="#4b5563">{_xml_escape(subtitle)}</text>',
     ]
     # Legend top
     for idx, (lbl, color, _) in enumerate(series):
         lx = ml + idx * 235
         lines.append(f'<rect x="{lx}" y="50" width="12" height="10" fill="{color}"/>')
-        lines.append(f'<text x="{lx+17}" y="59" font-family="sans-serif" font-size="11" fill="#111827">{lbl}</text>')
+        lines.append(f'<text x="{lx+17}" y="59" font-family="sans-serif" font-size="11" fill="#111827">{_xml_escape(lbl)}</text>')
 
     for i in range(6):
         yv = i / 5.0
@@ -1194,7 +1196,7 @@ def write_svg_bar_chart(
             bh = mt + ph - by
             lines.append(f'<rect x="{bx:.1f}" y="{by:.1f}" width="{bar_w-2:.1f}" height="{bh:.1f}" fill="{color}"/>')
         cx = ml + (ci + 0.5) * group_w
-        lines.append(f'<text x="{cx:.1f}" y="{mt+ph+14}" text-anchor="end" font-family="sans-serif" font-size="10.5" fill="#111827" transform="rotate(-28 {cx:.1f} {mt+ph+14})">{cat}</text>')
+        lines.append(f'<text x="{cx:.1f}" y="{mt+ph+14}" text-anchor="end" font-family="sans-serif" font-size="10.5" fill="#111827" transform="rotate(-28 {cx:.1f} {mt+ph+14})">{_xml_escape(cat)}</text>')
 
     lines.append("</svg>\n")
     path.write_text("\n".join(lines), encoding="utf-8")
