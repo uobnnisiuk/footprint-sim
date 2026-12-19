@@ -169,36 +169,49 @@ public sealed class BatchEvaluationRunner
             {
                 var simulation = simulationEngine.Run(scenario, seed);
                 telemetry?.AddSimulation(scenario, simulation);
-                var deviceFinalRegions = new SortedDictionary<string, string>(StringComparer.Ordinal);
+                // FP-13 (rules 1 and 3): the query time is the declared
+                // evaluation end tick only. An evaluation block's value
+                // wins over the top-level declaration; ScenarioValidator
+                // guarantees one exists and that both agree when both are
+                // present. Nothing is inferred from ground truth or from
+                // observation availability. Scoring truth is the
+                // state-transition replay at that tick (StateTransitionReplay),
+                // not the simulation's final state.
+                var finalTick = scenario.PastStateReconstruction?.EvaluationEndTick ??
+                    scenario.CausalTracingEvaluation?.EvaluationEndTick ??
+                    scenario.WeftEvaluation?.EvaluationEndTick ??
+                    scenario.EvaluationEndTick ??
+                    throw new InvalidOperationException(
+                        $"Scenario '{scenario.Id}' does not declare an evaluation end tick.");
+                var deviceRegionsAtFinalTick = new SortedDictionary<string, string>(StringComparer.Ordinal);
                 foreach (var deviceId in scenario.Entities.Devices
                     .Select(device => device.Id)
                     .OrderBy(deviceId => deviceId, StringComparer.Ordinal))
                 {
-                    var deviceRegion = simulation.GroundTruthFinalEntityStates
-                        .GetValueOrDefault(deviceId)?.Position.RegionId;
+                    var deviceRegion = StateTransitionReplay.RegionAt(
+                        scenario,
+                        simulation.GroundTruthEvents,
+                        deviceId,
+                        finalTick);
                     if (deviceRegion is not null)
                     {
-                        deviceFinalRegions.Add(deviceId, deviceRegion);
+                        deviceRegionsAtFinalTick.Add(deviceId, deviceRegion);
                     }
                 }
 
-                var truePersonRegion = simulation.GroundTruthFinalEntityStates
-                    .GetValueOrDefault(scenario.TargetPersonId)?.Position.RegionId;
+                var truePersonRegion = StateTransitionReplay.RegionAt(
+                    scenario,
+                    simulation.GroundTruthEvents,
+                    scenario.TargetPersonId,
+                    finalTick);
+                // FP-13 (rule 4): the full-period count remains the
+                // SecondaryTransportEventCount statistic; the truth
+                // outcome identifier counts only secondary transports at
+                // or before the declared query tick.
                 var secondaryTransportCount = simulation.GroundTruthEvents.Count(item =>
                     item.Kind == EventKind.SecondaryTransported);
-                var inferredFinalTick = Math.Max(
-                    simulation.GroundTruthEvents
-                        .Select(simulationEvent => simulationEvent.Tick)
-                        .DefaultIfEmpty(0)
-                        .Max(),
-                    simulation.ObservationSet.Observations
-                        .Select(observation => observation.AvailableTick)
-                        .DefaultIfEmpty(0)
-                        .Max());
-                var finalTick = scenario.PastStateReconstruction?.EvaluationEndTick ??
-                    scenario.CausalTracingEvaluation?.EvaluationEndTick ??
-                    scenario.WeftEvaluation?.EvaluationEndTick ??
-                    inferredFinalTick;
+                var secondaryTransportCountAtFinalTick = simulation.GroundTruthEvents.Count(item =>
+                    item.Kind == EventKind.SecondaryTransported && item.Tick <= finalTick);
 
                 if (scenario.PastStateReconstruction is not null)
                 {
@@ -256,7 +269,7 @@ public sealed class BatchEvaluationRunner
                         simulation.ObservationSet,
                         constraintSet);
                     telemetry?.AddPastState(comparison);
-                    var truePastPersonRegion = HistoricalRegion(
+                    var truePastPersonRegion = StateTransitionReplay.RegionAt(
                         scenario,
                         simulation.GroundTruthEvents,
                         scenario.TargetPersonId,
@@ -267,7 +280,7 @@ public sealed class BatchEvaluationRunner
                         .FirstOrDefault();
                     var truePastDeviceRegion = targetDeviceId is null
                         ? null
-                        : HistoricalRegion(
+                        : StateTransitionReplay.RegionAt(
                             scenario,
                             simulation.GroundTruthEvents,
                             targetDeviceId,
@@ -301,13 +314,13 @@ public sealed class BatchEvaluationRunner
                         .Select(device => device.Id)
                         .OrderBy(deviceId => deviceId, StringComparer.Ordinal)
                         .ToArray(),
-                    TrueDeviceRegionIds = deviceFinalRegions,
+                    TrueDeviceRegionIds = deviceRegionsAtFinalTick,
                     SecondaryTransportEventCount = secondaryTransportCount,
                     WeftEvidenceCondition = simulation.WeftEvidenceCondition,
                     TruthOutcomeIdentifier = CreateTruthOutcomeIdentifier(
                         truePersonRegion,
-                        deviceFinalRegions,
-                        secondaryTransportCount)
+                        deviceRegionsAtFinalTick,
+                        secondaryTransportCountAtFinalTick)
                 };
 
                 foreach (var strategy in strategies)
@@ -372,36 +385,6 @@ public sealed class BatchEvaluationRunner
                 request.SourceCommitSha,
                 request.DirtyWorkingTree)
         };
-    }
-
-    private static string? HistoricalRegion(
-        ScenarioDefinition scenario,
-        IReadOnlyList<SimulationEvent> events,
-        string entityId,
-        long targetEndTick)
-    {
-        var eventRegion = events
-            .Where(item => item.Tick <= targetEndTick)
-            .Where(item => item.SubjectIds.Contains(entityId, StringComparer.Ordinal))
-            .Where(item => item.Position is not null)
-            .OrderBy(item => item.Tick)
-            .ThenBy(item => item.Sequence)
-            .ThenBy(item => item.Id, StringComparer.Ordinal)
-            .LastOrDefault()?
-            .Position?
-            .RegionId;
-        if (eventRegion is not null)
-        {
-            return eventRegion;
-        }
-
-        return scenario.Entities.Persons
-            .Where(item => string.Equals(item.Id, entityId, StringComparison.Ordinal))
-            .Select(item => item.InitialPosition.RegionId)
-            .Concat(scenario.Entities.Devices
-                .Where(item => string.Equals(item.Id, entityId, StringComparison.Ordinal))
-                .Select(item => item.InitialPosition.RegionId))
-            .FirstOrDefault();
     }
 
     private static string CreateTruthOutcomeIdentifier(

@@ -152,39 +152,59 @@ public sealed class CrossThreadConstraintApplicator
             var orderedSourceConstraints = sourceGroup
                 .OrderBy(constraint => constraint.ConstraintId, StringComparer.Ordinal)
                 .ToArray();
-            var primary = orderedSourceConstraints[0];
-            var applied = ApplySingle(
-                currentSet,
-                primary,
-                accessContext,
-                publicHazardEnvelope);
-            currentSet = applied.CandidateWarps;
-            audits.AddRange(applied.Audits);
-
-            if (orderedSourceConstraints.Length > 1)
+            // FP-12 proposal v2 section 4 / v3 section 3 (E): only an exact
+            // duplicate (same canonical content) of an already applied
+            // constraint in this source group is a NoOp. Distinct-content
+            // constraints from the same source observation are all applied
+            // sequentially in the canonical order above; none is dropped
+            // without an audit record.
+            var appliedConstraints = new List<CrossThreadConstraint>();
+            foreach (var constraint in orderedSourceConstraints)
             {
-                foreach (var warp in currentSet.Warps)
+                var isDuplicate = appliedConstraints.Any(applied =>
+                    string.Equals(
+                        CandidateWarpInvariant.ConstraintCanonical(applied),
+                        CandidateWarpInvariant.ConstraintCanonical(constraint),
+                        StringComparison.Ordinal));
+                if (isDuplicate)
                 {
-                    var count = warp.CandidateRegionIdsAt(accessContext.CurrentTick).Count;
-                    audits.Add(CreateAudit(
-                        warp.WarpId,
-                        orderedSourceConstraints[1],
-                        accessContext,
-                        ConstraintApplicationDisposition.NoOp,
-                        ConstraintApplicationReason.DuplicateSourceObservation,
-                        count,
-                        count,
-                        alternativesRetained: true,
-                        conflictDetected: false));
+                    foreach (var warp in currentSet.Warps)
+                    {
+                        var count = warp.CandidateRegionIdsAt(accessContext.CurrentTick).Count;
+                        audits.Add(CreateAudit(
+                            warp.WarpId,
+                            constraint,
+                            accessContext,
+                            ConstraintApplicationDisposition.NoOp,
+                            ConstraintApplicationReason.DuplicateSourceObservation,
+                            count,
+                            count,
+                            alternativesRetained: true,
+                            conflictDetected: false));
+                    }
+
+                    continue;
                 }
+
+                appliedConstraints.Add(constraint);
+                var applied = ApplySingle(
+                    currentSet,
+                    constraint,
+                    accessContext,
+                    publicHazardEnvelope);
+                currentSet = applied.CandidateWarps;
+                audits.AddRange(applied.Audits);
             }
         }
 
         return new CandidateWarpApplicationResult
         {
             CandidateWarps = currentSet,
-            Audits = audits
-                .DistinctBy(audit => audit.AuditId, StringComparer.Ordinal)
+            Audits = CandidateWarpInvariant.DeduplicateByKey(
+                    audits,
+                    audit => audit.AuditId,
+                    CandidateWarpInvariant.AuditCanonical,
+                    "constraint application audit")
                 .OrderBy(audit => audit.ApplicationTick)
                 .ThenBy(audit => audit.ConstrainedTimeWindow.StartTick)
                 .ThenBy(audit => audit.ConstrainedTimeWindow.EndTick)
@@ -291,10 +311,11 @@ public sealed class CrossThreadConstraintApplicator
         IReadOnlyList<CandidateWarp> alternatives)
     {
         var first = alternatives[0];
-        var history = alternatives.SelectMany(warp => warp.States)
-            .GroupBy(state => state.StateId, StringComparer.Ordinal)
-            .Select(group => group.First())
-            .ToArray();
+        var history = CandidateWarpInvariant.DeduplicateByKey(
+            alternatives.SelectMany(warp => warp.States),
+            state => state.StateId,
+            CandidateWarpInvariant.StateCanonical,
+            "candidate warp state").ToArray();
         return CandidateWarpNormalization.CreateWarp(
             first.ScenarioId, first.Seed, first.TargetEntityId,
             CandidateWarpStanding.OuterPlausible,
@@ -886,8 +907,8 @@ public sealed class CrossThreadConstraintApplicator
                         source.SourceTimeWindow is { } window &&
                         window.StartTick == weakTick &&
                         window.EndTick == weakTick)
-                    .DistinctBy(source => source.SourceObservationId ??
-                        source.SourceIdentifier, StringComparer.Ordinal)
+                    .DistinctBy(source => source.StableIdentity(),
+                        StringComparer.Ordinal)
                     .ToArray();
                 if (directExactFacts.Length > 0)
                 {
@@ -983,18 +1004,51 @@ public sealed class CrossThreadConstraintApplicator
                 };
             })
             .ToArray();
-        var latestEncounter = precedingObservations
-            .OrderByDescending(item => item.SourceEndTick)
-            .ThenByDescending(item => item.State.TimeWindow.EndTick)
-            .ThenBy(item => item.SourceId, StringComparer.Ordinal)
-            .FirstOrDefault();
-        var previousStates = latestEncounter is null
+        // FP-12 proposal v1 section 3 / v2 section 3 (D): every source tied
+        // at the latest (SourceEndTick, state EndTick) pair contributes its
+        // states. Selecting a single source by identifier order would make
+        // the result depend on source naming, so the tie is kept as a set.
+        // The pair is ranked per source: a source is tied when its own
+        // (SourceEndTick, maximum state EndTick) pair equals the maximum
+        // pair, and a tied source contributes ALL of its states, not only
+        // the state that attained the maximum EndTick. The states of one
+        // encounter are alternatives (see the precedingObservations
+        // comment above); narrowing within a source to its latest state
+        // would mistake one alternative for a mandatory waypoint
+        // (regression found by the 2026-12-15 K8 run:
+        // InclusivePreviousEncounterChecksAllTimeLocationAlternatives).
+        var sourceRanks = precedingObservations
+            .GroupBy(item => item.SourceId, StringComparer.Ordinal)
+            .Select(group => new
+            {
+                SourceId = group.Key,
+                SourceEndTick = group.Max(item => item.SourceEndTick),
+                MaxStateEndTick = group.Max(item => item.State.TimeWindow.EndTick)
+            })
+            .ToArray();
+        var latestSourceEndTick = sourceRanks.Length == 0
+            ? long.MinValue
+            : sourceRanks.Max(rank => rank.SourceEndTick);
+        var latestStateEndTick = sourceRanks.Length == 0
+            ? long.MinValue
+            : sourceRanks
+                .Where(rank => rank.SourceEndTick == latestSourceEndTick)
+                .Max(rank => rank.MaxStateEndTick);
+        var tiedSourceIds = sourceRanks
+            .Where(rank =>
+                rank.SourceEndTick == latestSourceEndTick &&
+                rank.MaxStateEndTick == latestStateEndTick)
+            .Select(rank => rank.SourceId)
+            .ToHashSet(StringComparer.Ordinal);
+        var previousStates = precedingObservations.Length == 0
             ? Array.Empty<CandidateWarpState>()
-            : precedingObservations
-                .Where(item => string.Equals(
-                    item.SourceId, latestEncounter.SourceId, StringComparison.Ordinal))
-                .Select(item => item.State)
-                .DistinctBy(state => state.StateId, StringComparer.Ordinal)
+            : CandidateWarpInvariant.DeduplicateByKey(
+                    precedingObservations
+                        .Where(item => tiedSourceIds.Contains(item.SourceId))
+                        .Select(item => item.State),
+                    state => state.StateId,
+                    CandidateWarpInvariant.StateCanonical,
+                    "candidate warp state")
                 .OrderBy(state => state.TimeWindow.StartTick)
                 .ThenBy(state => state.StateId, StringComparer.Ordinal)
                 .ToArray();
@@ -1845,8 +1899,8 @@ public sealed class CrossThreadConstraintApplicator
                     window.StartTick == tick && window.EndTick == tick &&
                     !string.Equals(source.SourceObservationId,
                         constraint.SourceObservationId, StringComparison.Ordinal))
-                .DistinctBy(source => source.SourceObservationId ??
-                    source.SourceIdentifier, StringComparer.Ordinal)
+                .DistinctBy(source => source.StableIdentity(),
+                    StringComparer.Ordinal)
                 .ToArray();
             foreach (var other in otherCurrentExactFacts)
             {
@@ -2003,8 +2057,8 @@ public sealed class CrossThreadConstraintApplicator
                     window.EndTick == accessContext.CurrentTick &&
                     !string.Equals(source.SourceObservationId,
                         constraint.SourceObservationId, StringComparison.Ordinal))
-                .DistinctBy(source => source.SourceObservationId ??
-                    source.SourceIdentifier, StringComparer.Ordinal)
+                .DistinctBy(source => source.StableIdentity(),
+                    StringComparer.Ordinal)
                 .ToArray();
             foreach (var other in otherCurrentExactFacts)
             {
@@ -2102,8 +2156,8 @@ public sealed class CrossThreadConstraintApplicator
                     window.EndTick == accessContext.CurrentTick &&
                     !string.Equals(source.SourceObservationId,
                         constraint.SourceObservationId, StringComparison.Ordinal))
-                .DistinctBy(source => source.SourceObservationId ??
-                    source.SourceIdentifier, StringComparer.Ordinal)
+                .DistinctBy(source => source.StableIdentity(),
+                    StringComparer.Ordinal)
                 .ToArray();
             foreach (var other in otherCurrentExactFacts)
             {
@@ -2492,6 +2546,12 @@ public sealed class CrossThreadConstraintApplicator
             constraint.ConstrainedTimeWindow.EndTick
             ? ConstraintTemporalKind.ExactTick
             : ConstraintTemporalKind.InclusiveInterval;
+        // FP-12 proposal v4 section 2: the AuditId derivation covers every
+        // field of the audit record (canonical serialization: set-valued
+        // fields are sorted first), so that "same AuditId" can only mean
+        // "same content" for the deduplication invariant. This changes
+        // existing audit identifiers; audit IDs are run-local identities,
+        // not persistent keys.
         var auditId = InteractionStableIdentifier.Create(
             "cta",
             candidateWarpId,
@@ -2503,7 +2563,23 @@ public sealed class CrossThreadConstraintApplicator
             candidateCountBefore.ToString(System.Globalization.CultureInfo.InvariantCulture),
             candidateCountAfter.ToString(System.Globalization.CultureInfo.InvariantCulture),
             alternativesRetained.ToString(),
-            conflictDetected.ToString());
+            conflictDetected.ToString(),
+            constraint.SourceObservationId,
+            constraint.SourceRelationKind.ToString(),
+            constraint.TargetEntityId,
+            InteractionStableIdentifier.Tick(constraint.ConstrainedTimeWindow.StartTick),
+            InteractionStableIdentifier.Tick(constraint.ConstrainedTimeWindow.EndTick),
+            InteractionStableIdentifier.Tick(constraint.SourceObservedTimeWindow.StartTick),
+            InteractionStableIdentifier.Tick(constraint.SourceObservedTimeWindow.EndTick),
+            temporalKind.ToString(),
+            constraint.EvidenceBoundaryState.ToString(),
+            string.Join("|", constraint.SourceParticipants
+                .Select(participant =>
+                    $"{participant.Role}:{participant.EntityKind}:{participant.EntityId}")
+                .OrderBy(item => item, StringComparer.Ordinal)),
+            string.Join("|", ancestry),
+            string.Join("|", provenance
+                .Select(item => $"{item.Kind}:{item.SourceIdentifier}")));
         return new ConstraintApplicationAudit(
             auditId,
             candidateWarpId,

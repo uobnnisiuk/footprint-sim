@@ -125,17 +125,108 @@ public sealed class HazardAwareStrategy : ISearchStrategy
 
         if ((!hazardEvidence && anchorConstraint is null) || hazardRegions.Count == 0)
         {
-            return StrategySupport.Result(
+            // Loop-1 item (4): the fallback outer is the loop-1 movement set
+            // (items (1)-(3), via OuterMovementRegionIds) union the declared
+            // envelope. "No observation inside the envelope" is absence of
+            // evidence, not evidence of absence, so the envelope is never
+            // dropped by the fallback. AR-105: when no envelope is declared,
+            // the rationale must not claim one.
+            var outer = summary.OuterMovementRegionIds
+                .Concat(hazardRegions)
+                .Distinct(StringComparer.Ordinal)
+                .OrderBy(regionId => regionId, StringComparer.Ordinal)
+                .ToArray();
+            // FP-14 v2: in this fallback branch only, merge the first-place
+            // priority zone (basis last-reported-person-observation, the
+            // FP-10 v5 region-anchor set) into both the preferred set and
+            // the candidate (outer) set, widening only. The warp paths
+            // (Weft / CausalTracing direct evaluation) and the envelope
+            // branch below are unchanged: there the preferred set is the
+            // propagated standing set, and a pre-transport region must not
+            // be merged back in directly. When the first-place set adds
+            // nothing to the preferred set, this branch behaves exactly
+            // as before (same sets, rationale and provenance).
+            var firstPlaceRegions = summary.SearchPriorityZones
+                .Where(zone => zone.Basis == "last-reported-person-observation")
+                .OrderBy(zone => zone.Priority)
+                .SelectMany(zone => zone.RegionIds)
+                .Distinct(StringComparer.Ordinal)
+                .ToArray();
+            var mergedPreferred = summary.NormalMovementRegionIds
+                .Concat(firstPlaceRegions)
+                .Distinct(StringComparer.Ordinal)
+                .OrderBy(regionId => regionId, StringComparer.Ordinal)
+                .ToArray();
+            var mergedOuter = outer
+                .Concat(firstPlaceRegions)
+                .Distinct(StringComparer.Ordinal)
+                .OrderBy(regionId => regionId, StringComparer.Ordinal)
+                .ToArray();
+            var mergeAddedRegion = mergedPreferred.Any(regionId =>
+                !summary.NormalMovementRegionIds.Contains(
+                    regionId,
+                    StringComparer.Ordinal));
+            var rationale = new List<string>
+            {
+                hazardRegions.Count == 0
+                    ? "no-declared-hazard-envelope"
+                    : "no-person-observation-in-declared-hazard-envelope",
+                "normal-movement-fallback"
+            };
+            if (mergeAddedRegion)
+            {
+                rationale.Add("last-reported-region-merged-into-fallback-preferred");
+            }
+
+            rationale.AddRange(StrategySupport.OuterAnchorRationale(summary));
+            // Provenance follows the candidate-provenance contract
+            // (docs/m1b-stochastic-hazard.md): regions that come from the
+            // declared hazard envelope carry hazard provenance, never
+            // voluntary reachability, mirroring how
+            // EvidenceAwareProvenance composes its records. All other
+            // regions keep VoluntaryProvenance entries. Merged first-place
+            // regions additionally carry provenance derived from the
+            // received observations that named them:
+            // EvidenceAwareProvenance emits a FromObservation entry
+            // (PersonObservation / ConflictingObservation) for every
+            // received observation whose reported region is in the merged
+            // set.
+            var envelopeRegions = mergedOuter
+                .Where(regionId => hazardRegions.Contains(
+                    regionId,
+                    StringComparer.Ordinal))
+                .ToArray();
+            var voluntaryRegions = mergedOuter
+                .Where(regionId => !hazardRegions.Contains(
+                    regionId,
+                    StringComparer.Ordinal))
+                .ToArray();
+            var fallbackProvenance = StrategySupport.HazardProvenance(input, envelopeRegions)
+                .Concat(StrategySupport.VoluntaryProvenance(input, voluntaryRegions))
+                .ToArray();
+            var provenance = mergeAddedRegion
+                ? fallbackProvenance
+                    .Concat(StrategySupport.EvidenceAwareProvenance(
+                        input,
+                        firstPlaceRegions,
+                        []))
+                    .ToArray()
+                : fallbackProvenance;
+            var result = StrategySupport.Result(
                 this,
                 input,
-                summary.NormalMovementRegionIds,
+                mergedOuter,
                 summary.EvidenceState,
-                [
-                    "no-person-observation-in-declared-hazard-envelope",
-                    "normal-movement-fallback"
-                ],
+                rationale,
                 confirmed is null ? [] : [confirmed],
-                StrategySupport.VoluntaryProvenance(input, summary.NormalMovementRegionIds));
+                provenance);
+            // Preferred is the radius baseline widened by the first-place
+            // region set above; the outer set is the candidate
+            // (outer-plausible) set.
+            return PublicSearchDomainProjection.Apply(input, result with
+            {
+                PreferredCandidateRegionIds = mergedPreferred
+            });
         }
 
         var candidates = hazardRegions
@@ -169,19 +260,27 @@ public sealed class EvidenceAwareCurrentStrategy : ISearchStrategy
     public SearchStrategyResult Evaluate(SearchStrategyInput input)
     {
         var summary = StrategySupport.Infer(input);
-        var candidates = summary.SearchPriorityZones
+        var preferred = summary.SearchPriorityZones
             .OrderBy(zone => zone.Priority)
             .SelectMany(zone => zone.RegionIds)
+            .Distinct(StringComparer.Ordinal)
+            .ToArray();
+        // Loop-1 items (1)-(3): the outer candidate set is the priority-zone
+        // union widened by the outer movement set; the priority-zone union
+        // itself remains the preferred set.
+        var candidates = preferred
+            .Concat(summary.OuterMovementRegionIds)
             .Distinct(StringComparer.Ordinal)
             .ToArray();
         var rationale = new[] { "m0-current-inference-adapter" }
             .Concat(summary.SearchPriorityZones
                 .OrderBy(zone => zone.Priority)
                 .Select(zone => $"priority-basis:{zone.Basis}"))
+            .Concat(StrategySupport.OuterAnchorRationale(summary))
             .ToArray();
         var confirmed = summary.LastConfirmedPosition?.RegionId;
 
-        return StrategySupport.Result(
+        var result = StrategySupport.Result(
             this,
             input,
             candidates,
@@ -192,6 +291,10 @@ public sealed class EvidenceAwareCurrentStrategy : ISearchStrategy
                 input,
                 candidates,
                 summary.NormalMovementRegionIds));
+        return PublicSearchDomainProjection.Apply(input, result with
+        {
+            PreferredCandidateRegionIds = preferred
+        });
     }
 }
 
@@ -266,6 +369,19 @@ internal static class StrategySupport
             }
             : input.PublicContext;
         return new BasicRescueInference().Infer(publicContext, input.AvailableEvidence);
+    }
+
+    // Loop-1 rationale codes recording which outer-widening anchor applied.
+    public static string[] OuterAnchorRationale(SearchZoneSummary summary)
+    {
+        if (summary.LastConfirmedPosition is null && summary.LastReportedPosition is null)
+        {
+            return summary.RegionAnchorRegionId is null
+                ? ["no-anchor-outer-all-public-regions"]
+                : ["region-anchor"];
+        }
+
+        return summary.RegionAnchorLacksPosition ? ["region-anchor"] : [];
     }
 
     public static SearchStrategyResult Result(
@@ -442,7 +558,7 @@ internal static class StrategySupport
         return result;
     }
 
-    private static IEnumerable<CandidateRegionProvenance> HazardProvenance(
+    public static IEnumerable<CandidateRegionProvenance> HazardProvenance(
         SearchStrategyInput input,
         IEnumerable<string> regions)
     {

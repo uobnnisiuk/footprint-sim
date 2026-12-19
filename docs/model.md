@@ -2,7 +2,7 @@
 
 ## Spatial model
 
-`Position` は `x`、`y`、`elevation`、`regionId` を持ちます。`RegionDefinition` は `RegionType`、0〜1 の `passability`、region 間 connection を持ちます。connection の `passable` は通常移動に対する属性で、災害輸送が通るかどうかとは別です。
+`Position` は `x`、`y`、`elevation`、`regionId` を持ちます。`RegionDefinition` は `RegionType`、0〜1 の `passability`、region 間 connection を持ちます。connection の `passable` は通常移動に対する属性で、災害輸送が通るかどうかとは別です。connection は徒歩到達性の完全な記述ではありません。未記載の接続は「到達できない」ではなく「不明」を意味します。そのため到達可能性の閉包は候補集合を広げるためだけに使い、閉包に含まれないことを候補の除外根拠にはしません（段階A A2 修正ループ1回目）。
 
 Person、Device、Carrier、Rescuer、Hazard は別 entity として定義します。Person/Device の association は同一物ではなく関係イベントです。`PersonDeviceSeparated` は person の `position` と device の `relatedPosition` を別々に更新し、その後はいずれも独立に輸送できます。
 
@@ -21,6 +21,8 @@ Person、Device、Carrier、Rescuer、Hazard は別 entity として定義しま
 Scenario step は一意な `id`、非負整数 `tick`、`kind`、subject/related entity、任意の cause step、position/region、payload を持ちます。実行後の truth event は安定した `sequence`、決定論的 event ID、cause event ID を持ちます。同 tick は scenario の step 順で処理され、lifecycle event に予約した sub-order を使います。
 
 観測方針は公開する evidence type、reported subject/position/region、発生確率、欠落確率、最小/最大遅延、conflict 確率と offset、evidence state、`publicPayload` です。公開項目は truth event から暗黙コピーされません。乱数選択は固定 seed に依存します。入力ファイルの step 順や seed を変える操作は意味のある simulation input 変更です。
+
+step の `regionId` は全 step で既知の region でなければならず、`position` と併記する場合はその `regionId` と一致しなければなりません（検証規則 R1）。`Encounter` step が region を宣言する場合、その step の処理時点（同 tick は step 順）で静的に確定できる各 subject は宣言 region にいなければならず、一致しない scenario は受理されません（検証規則 R2）。確率輸送の対象で hazard 開始 tick 以後の subject と、初期位置を持たない subject は静的に確定できないため R2 の対象外であり、その subject については宣言 region と実現 region が食い違う encounter が受理され得ます。`Encounter` 以外の移動系以外の step の region は記録・記述の region であり、主体の所在である保証はありません。真値イベント・真値テレメトリ・同一性ハッシュには入りますが、状態・`RegionAt`・occurrence・観測生成には使われません。同様に、移動 step の region と region 間 connection の整合（いわゆる瞬間移動）は検査されません。
 
 ## S0 and S1
 

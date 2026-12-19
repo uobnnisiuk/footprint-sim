@@ -27,6 +27,12 @@ public sealed class ScenarioDefinition
 
     public StochasticHazardDefinition? StochasticHazard { get; init; }
 
+    // FP-13: top-level declared evaluation end tick. Used only when no
+    // evaluation block declares its own EvaluationEndTick; when both are
+    // present they must agree (ScenarioValidator). Never inferred from
+    // ground truth or observations.
+    public long? EvaluationEndTick { get; init; }
+
     public WeftEvaluationDefinition? WeftEvaluation { get; init; }
 
     public CausalTracingEvaluationDefinition? CausalTracingEvaluation { get; init; }

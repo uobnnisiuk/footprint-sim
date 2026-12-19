@@ -187,7 +187,7 @@ public sealed class LocationResolutionEvaluationRunner
             },
             simulation.ObservationSet,
             constraintSet);
-        var truthPersonRegion = HistoricalRegion(
+        var truthPersonRegion = StateTransitionReplay.RegionAt(
             scenario,
             simulation.GroundTruthEvents,
             scenario.TargetPersonId,
@@ -196,7 +196,7 @@ public sealed class LocationResolutionEvaluationRunner
             .OrderBy(item => item, StringComparer.Ordinal).FirstOrDefault();
         var truthDeviceRegion = deviceId is null
             ? null
-            : HistoricalRegion(scenario, simulation.GroundTruthEvents, deviceId, definition.TargetEndTick);
+            : StateTransitionReplay.RegionAt(scenario, simulation.GroundTruthEvents, deviceId, definition.TargetEndTick);
         var activeDefinitions = definition.Constraints
             .Where(item => item.AppliesToPastStateConditions.Contains(condition))
             .Where(item => generationIds.Contains(item.Id) ||
@@ -544,20 +544,6 @@ public sealed class LocationResolutionEvaluationRunner
         IReadOnlySet<string> ids) => definition.Constraints
         .Where(item => ids.Contains(item.Id)).Select(item => item.DirectSourceId)
         .Distinct(StringComparer.Ordinal).OrderBy(item => item, StringComparer.Ordinal).ToArray();
-
-    private static string? HistoricalRegion(
-        ScenarioDefinition scenario,
-        IReadOnlyList<SimulationEvent> events,
-        string entityId,
-        long targetEndTick) => events
-        .Where(item => item.Tick <= targetEndTick)
-        .Where(item => item.SubjectIds.Contains(entityId, StringComparer.Ordinal))
-        .Where(item => item.Position is not null)
-        .OrderBy(item => item.Tick).ThenBy(item => item.Sequence).ThenBy(item => item.Id, StringComparer.Ordinal)
-        .LastOrDefault()?.Position?.RegionId ?? scenario.Entities.Persons
-            .Where(item => item.Id == entityId).Select(item => item.InitialPosition.RegionId)
-            .Concat(scenario.Entities.Devices.Where(item => item.Id == entityId)
-                .Select(item => item.InitialPosition.RegionId)).FirstOrDefault();
 
     private static string TruthWorldIdentifier(SimulationRun simulation) => Hash(JsonDefaults.Serialize(new
     {

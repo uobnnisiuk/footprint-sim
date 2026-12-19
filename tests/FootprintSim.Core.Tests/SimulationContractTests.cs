@@ -211,7 +211,19 @@ public sealed class SimulationContractTests
         Assert.Equal(confirmed.ReportedPosition, expected.LastConfirmedPosition);
         Assert.Equal(includeConflict ? conflict.ReportedPosition : confirmed.ReportedPosition, expected.LastReportedPosition);
         Assert.Equal(includeConflict ? EvidenceState.Conflicting : EvidenceState.Confirmed, expected.LastReportedPositionState);
-        Assert.Equal([includeConflict ? "slope-channel" : "mountain-road"], expected.SearchPriorityZones[0].RegionIds);
+        // FP-10 v5 (FP-7 residual 3): the top zone now keeps the full tied
+        // set instead of collapsing to a single selection, so the expected
+        // first zone is the tie set; its state is Conflicting in both cases
+        // because several regions tie at the same tick. Input-order
+        // invariance — the property this test is named for — is unchanged
+        // and is still asserted by the permutation loop below.
+        Assert.Equal(
+            includeConflict
+                ? new[] { "hillside-building", "mountain-road", "slope-channel" }
+                : new[] { "hillside-building", "mountain-road" },
+            expected.SearchPriorityZones[0].RegionIds);
+        Assert.Equal(EvidenceState.Conflicting, expected.SearchPriorityZones[0].EvidenceState);
+        Assert.Equal("last-reported-person-observation", expected.SearchPriorityZones[0].Basis);
         Assert.Contains("mountain-road", expected.NormalMovementRegionIds);
         Assert.DoesNotContain("downstream-bank", expected.NormalMovementRegionIds);
 
@@ -511,6 +523,7 @@ public sealed class SimulationContractTests
             TargetPersonId = baseline.TargetPersonId,
             NormalWalkingRadius = baseline.NormalWalkingRadius,
             HazardTransportEnvelopeRegionIds = baseline.HazardTransportEnvelopeRegionIds,
+            EvaluationEndTick = baseline.EvaluationEndTick,
             Regions = regions,
             Entities = entities,
             Steps = baseline.Steps
@@ -568,6 +581,7 @@ public sealed class SimulationContractTests
             TargetPersonId = baseline.TargetPersonId,
             NormalWalkingRadius = baseline.NormalWalkingRadius,
             HazardTransportEnvelopeRegionIds = baseline.HazardTransportEnvelopeRegionIds,
+            EvaluationEndTick = baseline.EvaluationEndTick,
             Regions = baseline.Regions,
             Entities = baseline.Entities,
             Steps = baseline.Steps.Select(item => ReferenceEquals(item, step) ? replacement : item).ToArray()
@@ -585,6 +599,7 @@ public sealed class SimulationContractTests
             Description = "Synthetic validator test",
             TargetPersonId = baseline.TargetPersonId,
             NormalWalkingRadius = radius,
+            EvaluationEndTick = baseline.EvaluationEndTick,
             Entities = baseline.Entities,
             Regions = baseline.Regions.Append(new FootprintSim.Model.RegionDefinition
             {
