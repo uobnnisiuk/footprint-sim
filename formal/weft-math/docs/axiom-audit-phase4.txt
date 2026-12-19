@@ -1,0 +1,68 @@
+'FootprintWeftMath.Phase4.TemporalWeftNetwork.cutoff_monotonicity_candidates' depends on axioms: [propext, Quot.sound]
+'FootprintWeftMath.Phase4.TemporalWeftNetwork.counterexample_connected_network_zero_reduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Phase4.GeneralPropagation.timeDiff_le_maxWindowGap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Phase4.GeneralPropagation.arbitrary_chain_propagation_sound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Phase4.GeneralPropagation.multipath_intersection_sound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Phase4.GeneralPropagation.witness_shortest_path_not_optimal_candidate_set' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Phase4.GeneralPropagation.counterexample_device_separation_breaks_chain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Phase4.PercolationLimits.propagation_horizon_trivial_ball' depends on axioms: [propext, Quot.sound]
+'FootprintWeftMath.Phase4.PercolationLimits.witness_connected_giant_component_zero_reduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Phase4.PercolationLimits.witness_bridge_weft_multi_entity_jump' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Phase4.WeftValue.witness_centrality_fails_to_explain_weft_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Phase4.WeftValue.witness_superadditive_weft_pair_intersection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Phase4.FaultResilience.counterexample_single_fault_propagates_to_distant_target' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Phase4.FaultResilience.counterexample_edge_disjoint_paths_share_cause' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Phase4.FaultResilience.network_cause_disjoint_paths_sound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Phase4.PathCoreConnection.mem_evidenceCauses' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Phase4.PathCoreConnection.cause_of_origin_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Phase4.PathCoreConnection.evidenceCauses_mono' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Phase4.PathCoreConnection.pairwiseCoreCauseDisjoint_iff_evidenceCauses' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Phase4.PathCoreConnection.counterexample_truncated_cores_fake_disjointness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Phase4.PathCoreConnection.path_cores_connection_accepted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Phase4.PathCoreConnection.path_cores_connection_sound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Phase4.PathCoreConnection.counterexample_device_separation_breaks_chain_strengthened' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Phase4.PathCoreConnection.witness_bridge_weft_multi_entity_jump_strengthened' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

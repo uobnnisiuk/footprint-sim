@@ -1,0 +1,153 @@
+{
+  "seed": 20261217,
+  "exp1_kfault_tolerance": {
+    "equivalence_trials": 100,
+    "exact_matches": 100,
+    "benchmark_G18_k3_Omega64": {
+      "subsets_enumerated_naive": 988,
+      "naive_ms": 19.67,
+      "fast_ms": 0.035,
+      "speedup_factor": 568.1,
+      "outputs_identical": true
+    },
+    "safety_vs_size_tradeoff": {
+      "k=0": {
+        "truth_retention_rate": {
+          "actual_faults=0": 1.0,
+          "actual_faults=1": 0.03,
+          "actual_faults=2": 0.045,
+          "actual_faults=3": 0.04
+        },
+        "avg_outer_unit_count_at_1_fault": 0.465
+      },
+      "k=1": {
+        "truth_retention_rate": {
+          "actual_faults=0": 1.0,
+          "actual_faults=1": 1.0,
+          "actual_faults=2": 0.25,
+          "actual_faults=3": 0.31
+        },
+        "avg_outer_unit_count_at_1_fault": 3.56
+      },
+      "k=2": {
+        "truth_retention_rate": {
+          "actual_faults=0": 1.0,
+          "actual_faults=1": 1.0,
+          "actual_faults=2": 1.0,
+          "actual_faults=3": 0.52
+        },
+        "avg_outer_unit_count_at_1_fault": 7.095
+      },
+      "k=3": {
+        "truth_retention_rate": {
+          "actual_faults=0": 1.0,
+          "actual_faults=1": 1.0,
+          "actual_faults=2": 1.0,
+          "actual_faults=3": 1.0
+        },
+        "avg_outer_unit_count_at_1_fault": 9.88
+      }
+    }
+  },
+  "exp2_sheaf_local_vs_global": {
+    "cycle_holonomy_checks": {
+      "C_3": {
+        "all_edges_locally_consistent": true,
+        "has_global_section": false
+      },
+      "C_4": {
+        "all_edges_locally_consistent": true,
+        "has_global_section": true
+      },
+      "C_5": {
+        "all_edges_locally_consistent": true,
+        "has_global_section": false
+      },
+      "C_6": {
+        "all_edges_locally_consistent": true,
+        "has_global_section": true
+      }
+    },
+    "random_graph_local_vs_global": {
+      "p=0.10": {
+        "n_graphs": 300,
+        "all_locally_consistent": 300,
+        "globally_inconsistent_rate": 0.2333
+      },
+      "p=0.20": {
+        "n_graphs": 300,
+        "all_locally_consistent": 300,
+        "globally_inconsistent_rate": 0.81
+      },
+      "p=0.30": {
+        "n_graphs": 300,
+        "all_locally_consistent": 300,
+        "globally_inconsistent_rate": 0.99
+      },
+      "p=0.40": {
+        "n_graphs": 300,
+        "all_locally_consistent": 300,
+        "globally_inconsistent_rate": 1.0
+      }
+    }
+  },
+  "exp3_pid_vs_complementarity": {
+    "case_3a_footprint_4hist_2unit_uniform": {
+      "set_theoretic_strict_complementarity_on_1_1": true,
+      "pid": {
+        "I(U;E1)": 0.0,
+        "I(U;E2)": 0.0,
+        "I(U;E1,E2)": 1.0,
+        "Redundancy": 0.0,
+        "Unique1": 0.0,
+        "Unique2": 0.0,
+        "Synergy": 1.0
+      }
+    },
+    "case_3b_noisy_xor_full_support": {
+      "set_theoretic_strict_complementarity": false,
+      "set_theoretic_elimination_count_for_all_outcomes": 0,
+      "pid": {
+        "I(U;E1)": 0.0,
+        "I(U;E2)": 0.0,
+        "I(U;E1,E2)": 0.278072,
+        "Redundancy": 0.0,
+        "Unique1": 0.0,
+        "Unique2": 0.0,
+        "Synergy": 0.278072
+      },
+      "conclusion": "PID Synergy > 0 does NOT imply set-theoretic candidate elimination."
+    },
+    "case_3c_skewed_4hist_2unit": {
+      "set_theoretic_strict_complementarity_on_1_1": true,
+      "pid": {
+        "I(U;E1)": 0.073104,
+        "I(U;E2)": 0.073104,
+        "I(U;E1,E2)": 1.0,
+        "Redundancy": 0.073104,
+        "Unique1": 0.0,
+        "Unique2": -0.0,
+        "Synergy": 0.926896
+      },
+      "conclusion": "Strict complementarity on a realized outcome can coexist with I(U;E1)>0 and I(U;E2)>0."
+    }
+  },
+  "exp4_greedy_vs_optimal": {
+    "case_4a_injective_submodular": {
+      "n_trials": 200,
+      "min_greedy_to_opt_ratio": 0.9,
+      "mean_greedy_to_opt_ratio": 0.9898,
+      "theoretical_lower_bound_1_minus_1_over_e": 0.6321,
+      "all_above_theoretical_bound": true
+    },
+    "case_4b_many_to_one_adversarial": {
+      "n_histories": 11,
+      "n_units": 6,
+      "budget": 2,
+      "greedy_eliminated_units": 0,
+      "optimal_eliminated_units": 5,
+      "greedy_to_opt_ratio": 0.0,
+      "conclusion": "Under fiber multiplicity >= 2, myopic 1-step greedy ratio collapses to 0.0."
+    }
+  }
+}

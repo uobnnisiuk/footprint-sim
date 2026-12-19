@@ -1,0 +1,2316 @@
+{
+  "seed": 20261217,
+  "scenario_count": 11,
+  "mode_count": 7,
+  "metric_definitions": {
+    "additional_reduction_over_baseline": "Per scenario: max(0, M0_Baseline remaining count - this mode's remaining count), counted ONLY in scenarios where this mode has zero false exclusions in that scenario; if the mode falsely excludes the true unit in a scenario, that scenario contributes 0. This is a SAFETY DISCOUNT: e.g. M3's raw total-exclusion difference vs M0 is 25 - 20 = 5, but its reported additional reduction is +3 because the S09 contribution (where M3 falsely excludes the true unit) is zeroed. Totals are sums over the 11 benchmark scenarios.",
+    "approx_loss_recovery_rate": "additional_reduction_over_baseline (as defined above, safety-discounted) divided by the total approximation loss available (sum over scenarios of max(0, M0 remaining - exact-oracle C_k remaining)). The numerator uses the safety-discounted value, so M3's rate is 30% (= 3/10), not 50%.",
+    "baseline_note": "M0_Baseline is a Phase 2-equivalent single-evidence method (exact single-evidence refutation over the full history space + cause-disjoint packing). It is NOT a reimplementation of the current Footprint .NET implementation and NOT a local filter; no direct comparison with the production implementation exists in this PoC.",
+    "safety_discount_scope": "The safety discount in `additional_reduction_over_baseline` (and hence in `approx_loss_recovery_rate`) certifies only an empirical, per-scenario fact: in each counted scenario the mode did not falsely exclude THAT scenario's specific ground-truth unit. It is NOT the soundness property C_k^cause ⊆ C_alg (inclusion of the ENTIRE ideal candidate set) that is machine-proven in Lean for the verified modes. In particular M3_GlobalSheafCSP has no such inclusion guarantee: it falsely excludes the true unit in S09, and its +3 must not be read as a soundness-backed reduction.",
+    "measurement_methodology": {
+      "window_definition": "For every mode, the measured window is the full body of `run_mode`: admissibility filtering, per-unit history bucketing (preprocessing shared by all modes, charged to every mode equally), the mode's own search/packing, certificate verification (for modes that verify), and the deterministic metric computation. Scenario construction is outside every window.",
+      "oracle_attribution": "The exact-oracle computation (`compute_exact_oracle`) is measured separately per scenario (wall clock + tracemalloc peak) and its cost is attributed IN FULL to M1_ExactOracle: M1's reported runtime is oracle_ms + its in-window lookup/copy time, and its reported peak memory is the maximum of the two sequential phases' traced peaks. No other mode is charged for the oracle computation: the other modes do not use the oracle sets for their search (the sets are used only for scoring, inside their windows like every other metric computation).",
+      "memory": "Peak memory is the tracemalloc traced peak of the measured window (Python-level allocations only; the interpreter and pre-loaded scenario data are excluded).",
+      "status": "All timing/memory values are single-run wall-clock samples kept in the separate profiling artifact `poc_phase3_profiling.json`; they are non-deterministic and are NOT part of the reproducible results in `poc_phase3_results.json`."
+    },
+    "determinism": "This file (`poc_phase3_results.json`) contains only deterministic results: identical scenario definitions and the fixed seed reproduce it byte-for-byte (repository AGENTS.md determinism requirement). All wall-clock timings and measured memory are confined to the separate optional profiling artifact `poc_phase3_profiling.json`."
+  },
+  "scenarios": [
+    {
+      "sid": "S01_SingleEvidence",
+      "name": "単一証拠による直接除外",
+      "description": "各証拠が単独で候補単位を直接除外できる基本シナリオ。",
+      "total_units": 5,
+      "true_unit": 0,
+      "fault_budget_k": 0,
+      "admissible_evidence_count": 2,
+      "c_ideal_k0": [
+        0
+      ],
+      "c_ideal_k": [
+        0
+      ],
+      "baseline_approx_loss": 0,
+      "min_cause_cover_per_unit": {
+        "0": 0,
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 1
+      },
+      "modes": {
+        "M0_Baseline": {
+          "mode": "M0_Baseline",
+          "remaining_units": [
+            0
+          ],
+          "remaining_count": 1,
+          "excluded_count": 4,
+          "false_exclusions": 0,
+          "contains_c_star": true,
+          "reduction_rate": 0.8,
+          "reduction_per_evidence": 2.0,
+          "certs_accepted": 0,
+          "cert_total_bytes": 0,
+          "additional_reduction_over_baseline": 0,
+          "approx_loss_recovery_rate": 1.0
+        },
+        "M1_ExactOracle": {
+          "mode": "M1_ExactOracle",
+          "remaining_units": [
+            0
+          ],
+          "remaining_count": 1,
+          "excluded_count": 4,
+          "false_exclusions": 0,
+          "contains_c_star": true,
+          "reduction_rate": 0.8,
+          "reduction_per_evidence": 2.0,
+          "certs_accepted": 0,
+          "cert_total_bytes": 0,
+          "additional_reduction_over_baseline": 0,
+          "approx_loss_recovery_rate": 1.0
+        },
+        "M2_Phase2_PCE": {
+          "mode": "M2_Phase2_PCE",
+          "remaining_units": [
+            0
+          ],
+          "remaining_count": 1,
+          "excluded_count": 4,
+          "false_exclusions": 0,
+          "contains_c_star": true,
+          "reduction_rate": 0.8,
+          "reduction_per_evidence": 2.0,
+          "certs_accepted": 4,
+          "cert_total_bytes": 184,
+          "additional_reduction_over_baseline": 0,
+          "approx_loss_recovery_rate": 1.0
+        },
+        "M3_GlobalSheafCSP": {
+          "mode": "M3_GlobalSheafCSP",
+          "remaining_units": [
+            0
+          ],
+          "remaining_count": 1,
+          "excluded_count": 4,
+          "false_exclusions": 0,
+          "contains_c_star": true,
+          "reduction_rate": 0.8,
+          "reduction_per_evidence": 2.0,
+          "certs_accepted": 0,
+          "cert_total_bytes": 0,
+          "additional_reduction_over_baseline": 0,
+          "approx_loss_recovery_rate": 1.0
+        },
+        "M4_HigherOrderComp": {
+          "mode": "M4_HigherOrderComp",
+          "remaining_units": [
+            0
+          ],
+          "remaining_count": 1,
+          "excluded_count": 4,
+          "false_exclusions": 0,
+          "contains_c_star": true,
+          "reduction_rate": 0.8,
+          "reduction_per_evidence": 2.0,
+          "certs_accepted": 0,
+          "cert_total_bytes": 0,
+          "additional_reduction_over_baseline": 0,
+          "approx_loss_recovery_rate": 1.0
+        },
+        "M5_MultiWarpPrism": {
+          "mode": "M5_MultiWarpPrism",
+          "remaining_units": [
+            0
+          ],
+          "remaining_count": 1,
+          "excluded_count": 4,
+          "false_exclusions": 0,
+          "contains_c_star": true,
+          "reduction_rate": 0.8,
+          "reduction_per_evidence": 2.0,
+          "certs_accepted": 0,
+          "cert_total_bytes": 0,
+          "additional_reduction_over_baseline": 0,
+          "approx_loss_recovery_rate": 1.0
+        },
+        "M6_Phase3_Integrated": {
+          "mode": "M6_Phase3_Integrated",
+          "remaining_units": [
+            0
+          ],
+          "remaining_count": 1,
+          "excluded_count": 4,
+          "false_exclusions": 0,
+          "contains_c_star": true,
+          "reduction_rate": 0.8,
+          "reduction_per_evidence": 2.0,
+          "certs_accepted": 4,
+          "cert_total_bytes": 184,
+          "additional_reduction_over_baseline": 0,
+          "approx_loss_recovery_rate": 1.0
+        }
+      },
+      "mobius_order3": null,
+      "gap_diagnostics_phase3": {
+        "c_ideal_k0_size": 1,
+        "c_ideal_k_size": 1,
+        "c_robust_size": 1,
+        "c_alg_size": 1,
+        "inference_deficit_units": [],
+        "fault_margin_units": [],
+        "information_floor_units": [
+          0
+        ],
+        "per_unit_diagnosis": {
+          "0": "information_deficit_ideal_floor"
+        }
+      },
+      "gap_diagnostics_baseline": {
+        "c_ideal_k0_size": 1,
+        "c_ideal_k_size": 1,
+        "c_robust_size": 1,
+        "c_alg_size": 1,
+        "inference_deficit_units": [],
+        "fault_margin_units": [],
+        "information_floor_units": [
+          0
+        ],
+        "per_unit_diagnosis": {
+          "0": "information_deficit_ideal_floor"
+        }
+      },
+      "voi_analysis": null
+    },
+    {
+      "sid": "S02_MultiEvidenceComplementary",
+      "name": "3次相補的横糸（単体・ペアで削減0、3件同時で3単位削減）",
+      "description": "各単位のファイバーサイズが3。単一証拠でもペアでも削減0だが、3件同時結合で3単位を安全に除外。",
+      "total_units": 4,
+      "true_unit": 0,
+      "fault_budget_k": 0,
+      "admissible_evidence_count": 3,
+      "c_ideal_k0": [
+        0
+      ],
+      "c_ideal_k": [
+        0
+      ],
+      "baseline_approx_loss": 3,
+      "min_cause_cover_per_unit": {
+        "0": 0,
+        "1": 1,
+        "2": 1,
+        "3": 1
+      },
+      "modes": {
+        "M0_Baseline": {
+          "mode": "M0_Baseline",
+          "remaining_units": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "remaining_count": 4,
+          "excluded_count": 0,
+          "false_exclusions": 0,
+          "contains_c_star": true,
+          "reduction_rate": 0.0,
+          "reduction_per_evidence": 0.0,
+          "certs_accepted": 0,
+          "cert_total_bytes": 0,
+          "additional_reduction_over_baseline": 0,
+          "approx_loss_recovery_rate": 0.0
+        },
+        "M1_ExactOracle": {
+          "mode": "M1_ExactOracle",
+          "remaining_units": [
+            0
+          ],
+          "remaining_count": 1,
+          "excluded_count": 3,
+          "false_exclusions": 0,
+          "contains_c_star": true,
+          "reduction_rate": 0.75,
+          "reduction_per_evidence": 1.0,
+          "certs_accepted": 0,
+          "cert_total_bytes": 0,
+          "additional_reduction_over_baseline": 3,
+          "approx_loss_recovery_rate": 1.0
+        },
+        "M2_Phase2_PCE": {
+          "mode": "M2_Phase2_PCE",
+          "remaining_units": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "remaining_count": 4,
+          "excluded_count": 0,
+          "false_exclusions": 0,
+          "contains_c_star": true,
+          "reduction_rate": 0.0,
+          "reduction_per_evidence": 0.0,
+          "certs_accepted": 0,
+          "cert_total_bytes": 0,
+          "additional_reduction_over_baseline": 0,
+          "approx_loss_recovery_rate": 0.0
+        },
+        "M3_GlobalSheafCSP": {
+          "mode": "M3_GlobalSheafCSP",
+          "remaining_units": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "remaining_count": 4,
+          "excluded_count": 0,
+          "false_exclusions": 0,
+          "contains_c_star": true,
+          "reduction_rate": 0.0,
+          "reduction_per_evidence": 0.0,
+          "certs_accepted": 0,
+          "cert_total_bytes": 0,
+          "additional_reduction_over_baseline": 0,
+          "approx_loss_recovery_rate": 0.0
+        },
+        "M4_HigherOrderComp": {
+          "mode": "M4_HigherOrderComp",
+          "remaining_units": [
+            0
+          ],
+          "remaining_count": 1,
+          "excluded_count": 3,
+          "false_exclusions": 0,
+          "contains_c_star": true,
+          "reduction_rate": 0.75,
+          "reduction_per_evidence": 1.0,
+          "certs_accepted": 0,
+          "cert_total_bytes": 0,
+          "additional_reduction_over_baseline": 3,
+          "approx_loss_recovery_rate": 1.0
+        },
+        "M5_MultiWarpPrism": {
+          "mode": "M5_MultiWarpPrism",
+          "remaining_units": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "remaining_count": 4,
+          "excluded_count": 0,
+          "false_exclusions": 0,
+          "contains_c_star": true,
+          "reduction_rate": 0.0,
+          "reduction_per_evidence": 0.0,
+          "certs_accepted": 0,
+          "cert_total_bytes": 0,
+          "additional_reduction_over_baseline": 0,
+          "approx_loss_recovery_rate": 0.0
+        },
+        "M6_Phase3_Integrated": {
+          "mode": "M6_Phase3_Integrated",
+          "remaining_units": [
+            0
+          ],
+          "remaining_count": 1,
+          "excluded_count": 3,
+          "false_exclusions": 0,
+          "contains_c_star": true,
+          "reduction_rate": 0.75,
+          "reduction_per_evidence": 1.0,
+          "certs_accepted": 3,
+          "cert_total_bytes": 189,
+          "additional_reduction_over_baseline": 3,
+          "approx_loss_recovery_rate": 1.0
+        }
+      },
+      "mobius_order3": {
+        "v_single_max": 0,
+        "v_pair_max": 0,
+        "v_triple": 3,
+        "mobius_order3": 3
+      },
+      "gap_diagnostics_phase3": {
+        "c_ideal_k0_size": 1,
+        "c_ideal_k_size": 1,
+        "c_robust_size": 1,
+        "c_alg_size": 1,
+        "inference_deficit_units": [],
+        "fault_margin_units": [],
+        "information_floor_units": [
+          0
+        ],
+        "per_unit_diagnosis": {
+          "0": "information_deficit_ideal_floor"
+        }
+      },
+      "gap_diagnostics_baseline": {
+        "c_ideal_k0_size": 1,
+        "c_ideal_k_size": 1,
+        "c_robust_size": 1,
+        "c_alg_size": 4,
+        "inference_deficit_units": [
+          1,
+          2,
+          3
+        ],
+        "fault_margin_units": [],
+        "information_floor_units": [
+          0
+        ],
+        "per_unit_diagnosis": {
+          "0": "information_deficit_ideal_floor",
+          "1": "inference_deficit_approximation_loss",
+          "2": "inference_deficit_approximation_loss",
+          "3": "inference_deficit_approximation_loss"
+        }
+      },
+      "voi_analysis": null
+    },
+    {
+      "sid": "S03_LocalConsistentGlobalInconsistent",
+      "name": "局所整合だが大域矛盾（3者遭遇サイクル）",
+      "description": "全単位{0,1,2,3}が局所整合を通過するが、大域切断（シェーフ/CSP）は単位0のみに存在。",
+      "total_units": 4,
+      "true_unit": 0,
+      "fault_budget_k": 0,
+      "admissible_evidence_count": 3,
+      "c_ideal_k0": [
+        0
+      ],
+      "c_ideal_k": [
+        0
+      ],
+      "baseline_approx_loss": 3,
+      "min_cause_cover_per_unit": {
+        "0": 0,
+        "1": 1,
+        "2": 1,
+        "3": 1
+      },
+      "modes": {
+        "M0_Baseline": {
+          "mode": "M0_Baseline",
+          "remaining_units": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "remaining_count": 4,
+          "excluded_count": 0,
+          "false_exclusions": 0,
+          "contains_c_star": true,
+          "reduction_rate": 0.0,
+          "reduction_per_evidence": 0.0,
+          "certs_accepted": 0,
+          "cert_total_bytes": 0,
+          "additional_reduction_over_baseline": 0,
+          "approx_loss_recovery_rate": 0.0
+        },
+        "M1_ExactOracle": {
+          "mode": "M1_ExactOracle",
+          "remaining_units": [
+            0
+          ],
+          "remaining_count": 1,
+          "excluded_count": 3,
+          "false_exclusions": 0,
+          "contains_c_star": true,
+          "reduction_rate": 0.75,
+          "reduction_per_evidence": 1.0,
+          "certs_accepted": 0,
+          "cert_total_bytes": 0,
+          "additional_reduction_over_baseline": 3,
+          "approx_loss_recovery_rate": 1.0
+        },
+        "M2_Phase2_PCE": {
+          "mode": "M2_Phase2_PCE",
+          "remaining_units": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "remaining_count": 4,
+          "excluded_count": 0,
+          "false_exclusions": 0,
+          "contains_c_star": true,
+          "reduction_rate": 0.0,
+          "reduction_per_evidence": 0.0,
+          "certs_accepted": 0,
+          "cert_total_bytes": 0,
+          "additional_reduction_over_baseline": 0,
+          "approx_loss_recovery_rate": 0.0
+        },
+        "M3_GlobalSheafCSP": {
+          "mode": "M3_GlobalSheafCSP",
+          "remaining_units": [
+            0
+          ],
+          "remaining_count": 1,
+          "excluded_count": 3,
+          "false_exclusions": 0,
+          "contains_c_star": true,
+          "reduction_rate": 0.75,
+          "reduction_per_evidence": 1.0,
+          "certs_accepted": 0,
+          "cert_total_bytes": 0,
+          "additional_reduction_over_baseline": 3,
+          "approx_loss_recovery_rate": 1.0
+        },
+        "M4_HigherOrderComp": {
+          "mode": "M4_HigherOrderComp",
+          "remaining_units": [
+            0
+          ],
+          "remaining_count": 1,
+          "excluded_count": 3,
+          "false_exclusions": 0,
+          "contains_c_star": true,
+          "reduction_rate": 0.75,
+          "reduction_per_evidence": 1.0,
+          "certs_accepted": 0,
+          "cert_total_bytes": 0,
+          "additional_reduction_over_baseline": 3,
+          "approx_loss_recovery_rate": 1.0
+        },
+        "M5_MultiWarpPrism": {
+          "mode": "M5_MultiWarpPrism",
+          "remaining_units": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "remaining_count": 4,
+          "excluded_count": 0,
+          "false_exclusions": 0,
+          "contains_c_star": true,
+          "reduction_rate": 0.0,
+          "reduction_per_evidence": 0.0,
+          "certs_accepted": 0,
+          "cert_total_bytes": 0,
+          "additional_reduction_over_baseline": 0,
+          "approx_loss_recovery_rate": 0.0
+        },
+        "M6_Phase3_Integrated": {
+          "mode": "M6_Phase3_Integrated",
+          "remaining_units": [
+            0
+          ],
+          "remaining_count": 1,
+          "excluded_count": 3,
+          "false_exclusions": 0,
+          "contains_c_star": true,
+          "reduction_rate": 0.75,
+          "reduction_per_evidence": 1.0,
+          "certs_accepted": 3,
+          "cert_total_bytes": 216,
+          "additional_reduction_over_baseline": 3,
+          "approx_loss_recovery_rate": 1.0
+        }
+      },
+      "mobius_order3": {
+        "v_single_max": 0,
+        "v_pair_max": 0,
+        "v_triple": 3,
+        "mobius_order3": 3
+      },
+      "gap_diagnostics_phase3": {
+        "c_ideal_k0_size": 1,
+        "c_ideal_k_size": 1,
+        "c_robust_size": 1,
+        "c_alg_size": 1,
+        "inference_deficit_units": [],
+        "fault_margin_units": [],
+        "information_floor_units": [
+          0
+        ],
+        "per_unit_diagnosis": {
+          "0": "information_deficit_ideal_floor"
+        }
+      },
+      "gap_diagnostics_baseline": {
+        "c_ideal_k0_size": 1,
+        "c_ideal_k_size": 1,
+        "c_robust_size": 1,
+        "c_alg_size": 4,
+        "inference_deficit_units": [
+          1,
+          2,
+          3
+        ],
+        "fault_margin_units": [],
+        "information_floor_units": [
+          0
+        ],
+        "per_unit_diagnosis": {
+          "0": "information_deficit_ideal_floor",
+          "1": "inference_deficit_approximation_loss",
+          "2": "inference_deficit_approximation_loss",
+          "3": "inference_deficit_approximation_loss"
+        }
+      },
+      "voi_analysis": null
+    },
+    {
+      "sid": "S04_MultiWarpEncounterChain",
+      "name": "多経糸・推移的遭遇伝播（対象人物Aの直接観測ゼロ）",
+      "description": "対象Aの直接観測は0件だが、A↔B↔Cの遭遇連鎖とCの公開目撃から到達不能単位{3,4,5}を安全に除外。",
+      "total_units": 6,
+      "true_unit": 1,
+      "fault_budget_k": 0,
+      "admissible_evidence_count": 3,
+      "c_ideal_k0": [
+        0,
+        1,
+        2
+      ],
+      "c_ideal_k": [
+        0,
+        1,
+        2
+      ],
+      "baseline_approx_loss": 3,
+      "min_cause_cover_per_unit": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 1,
+        "4": 1,
+        "5": 1
+      },
+      "modes": {
+        "M0_Baseline": {
+          "mode": "M0_Baseline",
+          "remaining_units": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "remaining_count": 6,
+          "excluded_count": 0,
+          "false_exclusions": 0,
+          "contains_c_star": true,
+          "reduction_rate": 0.0,
+          "reduction_per_evidence": 0.0,
+          "certs_accepted": 0,
+          "cert_total_bytes": 0,
+          "additional_reduction_over_baseline": 0,
+          "approx_loss_recovery_rate": 0.0
+        },
+        "M1_ExactOracle": {
+          "mode": "M1_ExactOracle",
+          "remaining_units": [
+            0,
+            1,
+            2
+          ],
+          "remaining_count": 3,
+          "excluded_count": 3,
+          "false_exclusions": 0,
+          "contains_c_star": true,
+          "reduction_rate": 0.5,
+          "reduction_per_evidence": 1.0,
+          "certs_accepted": 0,
+          "cert_total_bytes": 0,
+          "additional_reduction_over_baseline": 3,
+          "approx_loss_recovery_rate": 1.0
+        },
+        "M2_Phase2_PCE": {
+          "mode": "M2_Phase2_PCE",
+          "remaining_units": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "remaining_count": 6,
+          "excluded_count": 0,
+          "false_exclusions": 0,
+          "contains_c_star": true,
+          "reduction_rate": 0.0,
+          "reduction_per_evidence": 0.0,
+          "certs_accepted": 0,
+          "cert_total_bytes": 0,
+          "additional_reduction_over_baseline": 0,
+          "approx_loss_recovery_rate": 0.0
+        },
+        "M3_GlobalSheafCSP": {
+          "mode": "M3_GlobalSheafCSP",
+          "remaining_units": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "remaining_count": 6,
+          "excluded_count": 0,
+          "false_exclusions": 0,
+          "contains_c_star": true,
+          "reduction_rate": 0.0,
+          "reduction_per_evidence": 0.0,
+          "certs_accepted": 0,
+          "cert_total_bytes": 0,
+          "additional_reduction_over_baseline": 0,
+          "approx_loss_recovery_rate": 0.0
+        },
+        "M4_HigherOrderComp": {
+          "mode": "M4_HigherOrderComp",
+          "remaining_units": [
+            0,
+            1,
+            2
+          ],
+          "remaining_count": 3,
+          "excluded_count": 3,
+          "false_exclusions": 0,
+          "contains_c_star": true,
+          "reduction_rate": 0.5,
+          "reduction_per_evidence": 1.0,
+          "certs_accepted": 0,
+          "cert_total_bytes": 0,
+          "additional_reduction_over_baseline": 3,
+          "approx_loss_recovery_rate": 1.0
+        },
+        "M5_MultiWarpPrism": {
+          "mode": "M5_MultiWarpPrism",
+          "remaining_units": [
+            0,
+            1,
+            2
+          ],
+          "remaining_count": 3,
+          "excluded_count": 3,
+          "false_exclusions": 0,
+          "contains_c_star": true,
+          "reduction_rate": 0.5,
+          "reduction_per_evidence": 1.0,
+          "certs_accepted": 0,
+          "cert_total_bytes": 0,
+          "additional_reduction_over_baseline": 3,
+          "approx_loss_recovery_rate": 1.0
+        },
+        "M6_Phase3_Integrated": {
+          "mode": "M6_Phase3_Integrated",
+          "remaining_units": [
+            0,
+            1,
+            2
+          ],
+          "remaining_count": 3,
+          "excluded_count": 3,
+          "false_exclusions": 0,
+          "contains_c_star": true,
+          "reduction_rate": 0.5,
+          "reduction_per_evidence": 1.0,
+          "certs_accepted": 3,
+          "cert_total_bytes": 255,
+          "additional_reduction_over_baseline": 3,
+          "approx_loss_recovery_rate": 1.0
+        }
+      },
+      "mobius_order3": {
+        "v_single_max": 0,
+        "v_pair_max": 0,
+        "v_triple": 3,
+        "mobius_order3": 3
+      },
+      "gap_diagnostics_phase3": {
+        "c_ideal_k0_size": 3,
+        "c_ideal_k_size": 3,
+        "c_robust_size": 3,
+        "c_alg_size": 3,
+        "inference_deficit_units": [],
+        "fault_margin_units": [],
+        "information_floor_units": [
+          0,
+          1,
+          2
+        ],
+        "per_unit_diagnosis": {
+          "0": "information_deficit_ideal_floor",
+          "1": "information_deficit_ideal_floor",
+          "2": "information_deficit_ideal_floor"
+        }
+      },
+      "gap_diagnostics_baseline": {
+        "c_ideal_k0_size": 3,
+        "c_ideal_k_size": 3,
+        "c_robust_size": 3,
+        "c_alg_size": 6,
+        "inference_deficit_units": [
+          3,
+          4,
+          5
+        ],
+        "fault_margin_units": [],
+        "information_floor_units": [
+          0,
+          1,
+          2
+        ],
+        "per_unit_diagnosis": {
+          "0": "information_deficit_ideal_floor",
+          "1": "information_deficit_ideal_floor",
+          "2": "information_deficit_ideal_floor",
+          "3": "inference_deficit_approximation_loss",
+          "4": "inference_deficit_approximation_loss",
+          "5": "inference_deficit_approximation_loss"
+        }
+      },
+      "voi_analysis": null
+    },
+    {
+      "sid": "S05_RedundantEvidence",
+      "name": "冗長証拠群（6件が同一候補縮約を支持）",
+      "description": "6件の独立原因証拠が全て{2,3,4}を除外。1証拠あたり削減効率は低いが誤証拠耐性マージンが高い。",
+      "total_units": 5,
+      "true_unit": 0,
+      "fault_budget_k": 0,
+      "admissible_evidence_count": 6,
+      "c_ideal_k0": [
+        0,
+        1
+      ],
+      "c_ideal_k": [
+        0,
+        1
+      ],
+      "baseline_approx_loss": 0,
+      "min_cause_cover_per_unit": {
+        "0": 0,
+        "1": 0,
+        "2": 7,
+        "3": 7,
+        "4": 7
+      },
+      "modes": {
+        "M0_Baseline": {
+          "mode": "M0_Baseline",
+          "remaining_units": [
+            0,
+            1
+          ],
+          "remaining_count": 2,
+          "excluded_count": 3,
+          "false_exclusions": 0,
+          "contains_c_star": true,
+          "reduction_rate": 0.6,
+          "reduction_per_evidence": 0.5,
+          "certs_accepted": 0,
+          "cert_total_bytes": 0,
+          "additional_reduction_over_baseline": 0,
+          "approx_loss_recovery_rate": 1.0
+        },
+        "M1_ExactOracle": {
+          "mode": "M1_ExactOracle",
+          "remaining_units": [
+            0,
+            1
+          ],
+          "remaining_count": 2,
+          "excluded_count": 3,
+          "false_exclusions": 0,
+          "contains_c_star": true,
+          "reduction_rate": 0.6,
+          "reduction_per_evidence": 0.5,
+          "certs_accepted": 0,
+          "cert_total_bytes": 0,
+          "additional_reduction_over_baseline": 0,
+          "approx_loss_recovery_rate": 1.0
+        },
+        "M2_Phase2_PCE": {
+          "mode": "M2_Phase2_PCE",
+          "remaining_units": [
+            0,
+            1
+          ],
+          "remaining_count": 2,
+          "excluded_count": 3,
+          "false_exclusions": 0,
+          "contains_c_star": true,
+          "reduction_rate": 0.6,
+          "reduction_per_evidence": 0.5,
+          "certs_accepted": 3,
+          "cert_total_bytes": 138,
+          "additional_reduction_over_baseline": 0,
+          "approx_loss_recovery_rate": 1.0
+        },
+        "M3_GlobalSheafCSP": {
+          "mode": "M3_GlobalSheafCSP",
+          "remaining_units": [
+            0,
+            1
+          ],
+          "remaining_count": 2,
+          "excluded_count": 3,
+          "false_exclusions": 0,
+          "contains_c_star": true,
+          "reduction_rate": 0.6,
+          "reduction_per_evidence": 0.5,
+          "certs_accepted": 0,
+          "cert_total_bytes": 0,
+          "additional_reduction_over_baseline": 0,
+          "approx_loss_recovery_rate": 1.0
+        },
+        "M4_HigherOrderComp": {
+          "mode": "M4_HigherOrderComp",
+          "remaining_units": [
+            0,
+            1
+          ],
+          "remaining_count": 2,
+          "excluded_count": 3,
+          "false_exclusions": 0,
+          "contains_c_star": true,
+          "reduction_rate": 0.6,
+          "reduction_per_evidence": 0.5,
+          "certs_accepted": 0,
+          "cert_total_bytes": 0,
+          "additional_reduction_over_baseline": 0,
+          "approx_loss_recovery_rate": 1.0
+        },
+        "M5_MultiWarpPrism": {
+          "mode": "M5_MultiWarpPrism",
+          "remaining_units": [
+            0,
+            1
+          ],
+          "remaining_count": 2,
+          "excluded_count": 3,
+          "false_exclusions": 0,
+          "contains_c_star": true,
+          "reduction_rate": 0.6,
+          "reduction_per_evidence": 0.5,
+          "certs_accepted": 0,
+          "cert_total_bytes": 0,
+          "additional_reduction_over_baseline": 0,
+          "approx_loss_recovery_rate": 1.0
+        },
+        "M6_Phase3_Integrated": {
+          "mode": "M6_Phase3_Integrated",
+          "remaining_units": [
+            0,
+            1
+          ],
+          "remaining_count": 2,
+          "excluded_count": 3,
+          "false_exclusions": 0,
+          "contains_c_star": true,
+          "reduction_rate": 0.6,
+          "reduction_per_evidence": 0.5,
+          "certs_accepted": 3,
+          "cert_total_bytes": 138,
+          "additional_reduction_over_baseline": 0,
+          "approx_loss_recovery_rate": 1.0
+        }
+      },
+      "mobius_order3": null,
+      "gap_diagnostics_phase3": {
+        "c_ideal_k0_size": 2,
+        "c_ideal_k_size": 2,
+        "c_robust_size": 2,
+        "c_alg_size": 2,
+        "inference_deficit_units": [],
+        "fault_margin_units": [],
+        "information_floor_units": [
+          0,
+          1
+        ],
+        "per_unit_diagnosis": {
+          "0": "information_deficit_ideal_floor",
+          "1": "information_deficit_ideal_floor"
+        }
+      },
+      "gap_diagnostics_baseline": {
+        "c_ideal_k0_size": 2,
+        "c_ideal_k_size": 2,
+        "c_robust_size": 2,
+        "c_alg_size": 2,
+        "inference_deficit_units": [],
+        "fault_margin_units": [],
+        "information_floor_units": [
+          0,
+          1
+        ],
+        "per_unit_diagnosis": {
+          "0": "information_deficit_ideal_floor",
+          "1": "information_deficit_ideal_floor"
+        }
+      },
+      "voi_analysis": null
+    },
+    {
+      "sid": "S06_SparseObservation_VOI",
+      "name": "疎観測と追加観測設計（Minimax VOI vs 期待VOIの乖離）",
+      "description": "疎観測で6単位が残存。最悪ケース保証削減（Minimax）最大と期待削減最大の追加観測が一致しない例。",
+      "total_units": 8,
+      "true_unit": 0,
+      "fault_budget_k": 0,
+      "admissible_evidence_count": 1,
+      "c_ideal_k0": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "c_ideal_k": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "baseline_approx_loss": 0,
+      "min_cause_cover_per_unit": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 1,
+        "7": 1
+      },
+      "modes": {
+        "M0_Baseline": {
+          "mode": "M0_Baseline",
+          "remaining_units": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "remaining_count": 6,
+          "excluded_count": 2,
+          "false_exclusions": 0,
+          "contains_c_star": true,
+          "reduction_rate": 0.25,
+          "reduction_per_evidence": 2.0,
+          "certs_accepted": 0,
+          "cert_total_bytes": 0,
+          "additional_reduction_over_baseline": 0,
+          "approx_loss_recovery_rate": 1.0
+        },
+        "M1_ExactOracle": {
+          "mode": "M1_ExactOracle",
+          "remaining_units": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "remaining_count": 6,
+          "excluded_count": 2,
+          "false_exclusions": 0,
+          "contains_c_star": true,
+          "reduction_rate": 0.25,
+          "reduction_per_evidence": 2.0,
+          "certs_accepted": 0,
+          "cert_total_bytes": 0,
+          "additional_reduction_over_baseline": 0,
+          "approx_loss_recovery_rate": 1.0
+        },
+        "M2_Phase2_PCE": {
+          "mode": "M2_Phase2_PCE",
+          "remaining_units": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "remaining_count": 6,
+          "excluded_count": 2,
+          "false_exclusions": 0,
+          "contains_c_star": true,
+          "reduction_rate": 0.25,
+          "reduction_per_evidence": 2.0,
+          "certs_accepted": 2,
+          "cert_total_bytes": 94,
+          "additional_reduction_over_baseline": 0,
+          "approx_loss_recovery_rate": 1.0
+        },
+        "M3_GlobalSheafCSP": {
+          "mode": "M3_GlobalSheafCSP",
+          "remaining_units": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "remaining_count": 6,
+          "excluded_count": 2,
+          "false_exclusions": 0,
+          "contains_c_star": true,
+          "reduction_rate": 0.25,
+          "reduction_per_evidence": 2.0,
+          "certs_accepted": 0,
+          "cert_total_bytes": 0,
+          "additional_reduction_over_baseline": 0,
+          "approx_loss_recovery_rate": 1.0
+        },
+        "M4_HigherOrderComp": {
+          "mode": "M4_HigherOrderComp",
+          "remaining_units": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "remaining_count": 6,
+          "excluded_count": 2,
+          "false_exclusions": 0,
+          "contains_c_star": true,
+          "reduction_rate": 0.25,
+          "reduction_per_evidence": 2.0,
+          "certs_accepted": 0,
+          "cert_total_bytes": 0,
+          "additional_reduction_over_baseline": 0,
+          "approx_loss_recovery_rate": 1.0
+        },
+        "M5_MultiWarpPrism": {
+          "mode": "M5_MultiWarpPrism",
+          "remaining_units": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "remaining_count": 6,
+          "excluded_count": 2,
+          "false_exclusions": 0,
+          "contains_c_star": true,
+          "reduction_rate": 0.25,
+          "reduction_per_evidence": 2.0,
+          "certs_accepted": 0,
+          "cert_total_bytes": 0,
+          "additional_reduction_over_baseline": 0,
+          "approx_loss_recovery_rate": 1.0
+        },
+        "M6_Phase3_Integrated": {
+          "mode": "M6_Phase3_Integrated",
+          "remaining_units": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "remaining_count": 6,
+          "excluded_count": 2,
+          "false_exclusions": 0,
+          "contains_c_star": true,
+          "reduction_rate": 0.25,
+          "reduction_per_evidence": 2.0,
+          "certs_accepted": 2,
+          "cert_total_bytes": 94,
+          "additional_reduction_over_baseline": 0,
+          "approx_loss_recovery_rate": 1.0
+        }
+      },
+      "mobius_order3": null,
+      "gap_diagnostics_phase3": {
+        "c_ideal_k0_size": 6,
+        "c_ideal_k_size": 6,
+        "c_robust_size": 6,
+        "c_alg_size": 6,
+        "inference_deficit_units": [],
+        "fault_margin_units": [],
+        "information_floor_units": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "per_unit_diagnosis": {
+          "0": "information_deficit_ideal_floor",
+          "1": "information_deficit_ideal_floor",
+          "2": "information_deficit_ideal_floor",
+          "3": "information_deficit_ideal_floor",
+          "4": "information_deficit_ideal_floor",
+          "5": "information_deficit_ideal_floor"
+        }
+      },
+      "gap_diagnostics_baseline": {
+        "c_ideal_k0_size": 6,
+        "c_ideal_k_size": 6,
+        "c_robust_size": 6,
+        "c_alg_size": 6,
+        "inference_deficit_units": [],
+        "fault_margin_units": [],
+        "information_floor_units": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "per_unit_diagnosis": {
+          "0": "information_deficit_ideal_floor",
+          "1": "information_deficit_ideal_floor",
+          "2": "information_deficit_ideal_floor",
+          "3": "information_deficit_ideal_floor",
+          "4": "information_deficit_ideal_floor",
+          "5": "information_deficit_ideal_floor"
+        }
+      },
+      "voi_analysis": {
+        "current_candidate_size": 6,
+        "options": [
+          {
+            "obs_id": "Obs_Balanced_Station",
+            "description": "中央駅ゲート通過確認（3 vs 3 の均衡分割）",
+            "minimax_guaranteed_reduction": 3,
+            "expected_reduction": 3.0,
+            "max_reduction": 3
+          },
+          {
+            "obs_id": "Obs_Skewed_Shelter",
+            "description": "避難所A受付確認（高確率で1点特定だが外れると5単位残存）",
+            "minimax_guaranteed_reduction": 1,
+            "expected_reduction": 3.8,
+            "max_reduction": 5
+          }
+        ],
+        "best_minimax_obs": "Obs_Balanced_Station",
+        "best_expected_obs": "Obs_Skewed_Shelter",
+        "minimax_vs_expected_diverge": true
+      }
+    },
+    {
+      "sid": "S07_DelayedRetractionAndCutoff",
+      "name": "遅延到着・撤回・非公開証拠の遮断",
+      "description": "受領カットオフτ=5後の証拠、撤回済み誤証拠、非公開証拠を厳密に遮断し安全性を維持。",
+      "total_units": 5,
+      "true_unit": 0,
+      "fault_budget_k": 0,
+      "admissible_evidence_count": 1,
+      "c_ideal_k0": [
+        0,
+        1,
+        2
+      ],
+      "c_ideal_k": [
+        0,
+        1,
+        2
+      ],
+      "baseline_approx_loss": 0,
+      "min_cause_cover_per_unit": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 1,
+        "4": 1
+      },
+      "modes": {
+        "M0_Baseline": {
+          "mode": "M0_Baseline",
+          "remaining_units": [
+            0,
+            1,
+            2
+          ],
+          "remaining_count": 3,
+          "excluded_count": 2,
+          "false_exclusions": 0,
+          "contains_c_star": true,
+          "reduction_rate": 0.4,
+          "reduction_per_evidence": 2.0,
+          "certs_accepted": 0,
+          "cert_total_bytes": 0,
+          "additional_reduction_over_baseline": 0,
+          "approx_loss_recovery_rate": 1.0
+        },
+        "M1_ExactOracle": {
+          "mode": "M1_ExactOracle",
+          "remaining_units": [
+            0,
+            1,
+            2
+          ],
+          "remaining_count": 3,
+          "excluded_count": 2,
+          "false_exclusions": 0,
+          "contains_c_star": true,
+          "reduction_rate": 0.4,
+          "reduction_per_evidence": 2.0,
+          "certs_accepted": 0,
+          "cert_total_bytes": 0,
+          "additional_reduction_over_baseline": 0,
+          "approx_loss_recovery_rate": 1.0
+        },
+        "M2_Phase2_PCE": {
+          "mode": "M2_Phase2_PCE",
+          "remaining_units": [
+            0,
+            1,
+            2
+          ],
+          "remaining_count": 3,
+          "excluded_count": 2,
+          "false_exclusions": 0,
+          "contains_c_star": true,
+          "reduction_rate": 0.4,
+          "reduction_per_evidence": 2.0,
+          "certs_accepted": 2,
+          "cert_total_bytes": 102,
+          "additional_reduction_over_baseline": 0,
+          "approx_loss_recovery_rate": 1.0
+        },
+        "M3_GlobalSheafCSP": {
+          "mode": "M3_GlobalSheafCSP",
+          "remaining_units": [
+            0,
+            1,
+            2
+          ],
+          "remaining_count": 3,
+          "excluded_count": 2,
+          "false_exclusions": 0,
+          "contains_c_star": true,
+          "reduction_rate": 0.4,
+          "reduction_per_evidence": 2.0,
+          "certs_accepted": 0,
+          "cert_total_bytes": 0,
+          "additional_reduction_over_baseline": 0,
+          "approx_loss_recovery_rate": 1.0
+        },
+        "M4_HigherOrderComp": {
+          "mode": "M4_HigherOrderComp",
+          "remaining_units": [
+            0,
+            1,
+            2
+          ],
+          "remaining_count": 3,
+          "excluded_count": 2,
+          "false_exclusions": 0,
+          "contains_c_star": true,
+          "reduction_rate": 0.4,
+          "reduction_per_evidence": 2.0,
+          "certs_accepted": 0,
+          "cert_total_bytes": 0,
+          "additional_reduction_over_baseline": 0,
+          "approx_loss_recovery_rate": 1.0
+        },
+        "M5_MultiWarpPrism": {
+          "mode": "M5_MultiWarpPrism",
+          "remaining_units": [
+            0,
+            1,
+            2
+          ],
+          "remaining_count": 3,
+          "excluded_count": 2,
+          "false_exclusions": 0,
+          "contains_c_star": true,
+          "reduction_rate": 0.4,
+          "reduction_per_evidence": 2.0,
+          "certs_accepted": 0,
+          "cert_total_bytes": 0,
+          "additional_reduction_over_baseline": 0,
+          "approx_loss_recovery_rate": 1.0
+        },
+        "M6_Phase3_Integrated": {
+          "mode": "M6_Phase3_Integrated",
+          "remaining_units": [
+            0,
+            1,
+            2
+          ],
+          "remaining_count": 3,
+          "excluded_count": 2,
+          "false_exclusions": 0,
+          "contains_c_star": true,
+          "reduction_rate": 0.4,
+          "reduction_per_evidence": 2.0,
+          "certs_accepted": 2,
+          "cert_total_bytes": 102,
+          "additional_reduction_over_baseline": 0,
+          "approx_loss_recovery_rate": 1.0
+        }
+      },
+      "mobius_order3": null,
+      "gap_diagnostics_phase3": {
+        "c_ideal_k0_size": 3,
+        "c_ideal_k_size": 3,
+        "c_robust_size": 3,
+        "c_alg_size": 3,
+        "inference_deficit_units": [],
+        "fault_margin_units": [],
+        "information_floor_units": [
+          0,
+          1,
+          2
+        ],
+        "per_unit_diagnosis": {
+          "0": "information_deficit_ideal_floor",
+          "1": "information_deficit_ideal_floor",
+          "2": "information_deficit_ideal_floor"
+        }
+      },
+      "gap_diagnostics_baseline": {
+        "c_ideal_k0_size": 3,
+        "c_ideal_k_size": 3,
+        "c_robust_size": 3,
+        "c_alg_size": 3,
+        "inference_deficit_units": [],
+        "fault_margin_units": [],
+        "information_floor_units": [
+          0,
+          1,
+          2
+        ],
+        "per_unit_diagnosis": {
+          "0": "information_deficit_ideal_floor",
+          "1": "information_deficit_ideal_floor",
+          "2": "information_deficit_ideal_floor"
+        }
+      },
+      "voi_analysis": null
+    },
+    {
+      "sid": "S08_PersonDeviceSeparation",
+      "name": "Person–Device 分離（端末観測と人物所在の非同一視）",
+      "description": "端末は単位4にあるが人物は単位0にいる状況。entity_kind分離により端末証拠で人物を誤除外しない。",
+      "total_units": 5,
+      "true_unit": 0,
+      "fault_budget_k": 0,
+      "admissible_evidence_count": 1,
+      "c_ideal_k0": [
+        0,
+        1,
+        2
+      ],
+      "c_ideal_k": [
+        0,
+        1,
+        2
+      ],
+      "baseline_approx_loss": 0,
+      "min_cause_cover_per_unit": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 1,
+        "4": 1
+      },
+      "modes": {
+        "M0_Baseline": {
+          "mode": "M0_Baseline",
+          "remaining_units": [
+            0,
+            1,
+            2
+          ],
+          "remaining_count": 3,
+          "excluded_count": 2,
+          "false_exclusions": 0,
+          "contains_c_star": true,
+          "reduction_rate": 0.4,
+          "reduction_per_evidence": 2.0,
+          "certs_accepted": 0,
+          "cert_total_bytes": 0,
+          "additional_reduction_over_baseline": 0,
+          "approx_loss_recovery_rate": 1.0
+        },
+        "M1_ExactOracle": {
+          "mode": "M1_ExactOracle",
+          "remaining_units": [
+            0,
+            1,
+            2
+          ],
+          "remaining_count": 3,
+          "excluded_count": 2,
+          "false_exclusions": 0,
+          "contains_c_star": true,
+          "reduction_rate": 0.4,
+          "reduction_per_evidence": 2.0,
+          "certs_accepted": 0,
+          "cert_total_bytes": 0,
+          "additional_reduction_over_baseline": 0,
+          "approx_loss_recovery_rate": 1.0
+        },
+        "M2_Phase2_PCE": {
+          "mode": "M2_Phase2_PCE",
+          "remaining_units": [
+            0,
+            1,
+            2
+          ],
+          "remaining_count": 3,
+          "excluded_count": 2,
+          "false_exclusions": 0,
+          "contains_c_star": true,
+          "reduction_rate": 0.4,
+          "reduction_per_evidence": 2.0,
+          "certs_accepted": 2,
+          "cert_total_bytes": 108,
+          "additional_reduction_over_baseline": 0,
+          "approx_loss_recovery_rate": 1.0
+        },
+        "M3_GlobalSheafCSP": {
+          "mode": "M3_GlobalSheafCSP",
+          "remaining_units": [
+            0,
+            1,
+            2
+          ],
+          "remaining_count": 3,
+          "excluded_count": 2,
+          "false_exclusions": 0,
+          "contains_c_star": true,
+          "reduction_rate": 0.4,
+          "reduction_per_evidence": 2.0,
+          "certs_accepted": 0,
+          "cert_total_bytes": 0,
+          "additional_reduction_over_baseline": 0,
+          "approx_loss_recovery_rate": 1.0
+        },
+        "M4_HigherOrderComp": {
+          "mode": "M4_HigherOrderComp",
+          "remaining_units": [
+            0,
+            1,
+            2
+          ],
+          "remaining_count": 3,
+          "excluded_count": 2,
+          "false_exclusions": 0,
+          "contains_c_star": true,
+          "reduction_rate": 0.4,
+          "reduction_per_evidence": 2.0,
+          "certs_accepted": 0,
+          "cert_total_bytes": 0,
+          "additional_reduction_over_baseline": 0,
+          "approx_loss_recovery_rate": 1.0
+        },
+        "M5_MultiWarpPrism": {
+          "mode": "M5_MultiWarpPrism",
+          "remaining_units": [
+            0,
+            1,
+            2
+          ],
+          "remaining_count": 3,
+          "excluded_count": 2,
+          "false_exclusions": 0,
+          "contains_c_star": true,
+          "reduction_rate": 0.4,
+          "reduction_per_evidence": 2.0,
+          "certs_accepted": 0,
+          "cert_total_bytes": 0,
+          "additional_reduction_over_baseline": 0,
+          "approx_loss_recovery_rate": 1.0
+        },
+        "M6_Phase3_Integrated": {
+          "mode": "M6_Phase3_Integrated",
+          "remaining_units": [
+            0,
+            1,
+            2
+          ],
+          "remaining_count": 3,
+          "excluded_count": 2,
+          "false_exclusions": 0,
+          "contains_c_star": true,
+          "reduction_rate": 0.4,
+          "reduction_per_evidence": 2.0,
+          "certs_accepted": 2,
+          "cert_total_bytes": 108,
+          "additional_reduction_over_baseline": 0,
+          "approx_loss_recovery_rate": 1.0
+        }
+      },
+      "mobius_order3": null,
+      "gap_diagnostics_phase3": {
+        "c_ideal_k0_size": 3,
+        "c_ideal_k_size": 3,
+        "c_robust_size": 4,
+        "c_alg_size": 3,
+        "inference_deficit_units": [],
+        "fault_margin_units": [],
+        "information_floor_units": [
+          0,
+          1,
+          2
+        ],
+        "per_unit_diagnosis": {
+          "0": "information_deficit_ideal_floor",
+          "1": "information_deficit_ideal_floor",
+          "2": "information_deficit_ideal_floor"
+        }
+      },
+      "gap_diagnostics_baseline": {
+        "c_ideal_k0_size": 3,
+        "c_ideal_k_size": 3,
+        "c_robust_size": 4,
+        "c_alg_size": 3,
+        "inference_deficit_units": [],
+        "fault_margin_units": [],
+        "information_floor_units": [
+          0,
+          1,
+          2
+        ],
+        "per_unit_diagnosis": {
+          "0": "information_deficit_ideal_floor",
+          "1": "information_deficit_ideal_floor",
+          "2": "information_deficit_ideal_floor"
+        }
+      },
+      "voi_analysis": null
+    },
+    {
+      "sid": "S09_CommonCauseFault_k1",
+      "name": "共通原因誤証拠（k=1）下での複合コアパッキング証明",
+      "description": "1件の誤証拠が真値0を攻撃する状況。無防備なk=0大域MUCは真値0を誤除外するが、Phase 3複合FT検証器は真値0を守りつつ2組の原因素な相補コアで単位1を安全除外。",
+      "total_units": 3,
+      "true_unit": 0,
+      "fault_budget_k": 1,
+      "admissible_evidence_count": 6,
+      "c_ideal_k0": [],
+      "c_ideal_k": [
+        0,
+        2
+      ],
+      "baseline_approx_loss": 1,
+      "min_cause_cover_per_unit": {
+        "0": 1,
+        "1": 2,
+        "2": 1
+      },
+      "modes": {
+        "M0_Baseline": {
+          "mode": "M0_Baseline",
+          "remaining_units": [
+            0,
+            1,
+            2
+          ],
+          "remaining_count": 3,
+          "excluded_count": 0,
+          "false_exclusions": 0,
+          "contains_c_star": true,
+          "reduction_rate": 0.0,
+          "reduction_per_evidence": 0.0,
+          "certs_accepted": 0,
+          "cert_total_bytes": 0,
+          "additional_reduction_over_baseline": 0,
+          "approx_loss_recovery_rate": 0.0
+        },
+        "M1_ExactOracle": {
+          "mode": "M1_ExactOracle",
+          "remaining_units": [
+            0,
+            2
+          ],
+          "remaining_count": 2,
+          "excluded_count": 1,
+          "false_exclusions": 0,
+          "contains_c_star": true,
+          "reduction_rate": 0.3333,
+          "reduction_per_evidence": 0.1667,
+          "certs_accepted": 0,
+          "cert_total_bytes": 0,
+          "additional_reduction_over_baseline": 1,
+          "approx_loss_recovery_rate": 1.0
+        },
+        "M2_Phase2_PCE": {
+          "mode": "M2_Phase2_PCE",
+          "remaining_units": [
+            0,
+            1,
+            2
+          ],
+          "remaining_count": 3,
+          "excluded_count": 0,
+          "false_exclusions": 0,
+          "contains_c_star": true,
+          "reduction_rate": 0.0,
+          "reduction_per_evidence": 0.0,
+          "certs_accepted": 0,
+          "cert_total_bytes": 0,
+          "additional_reduction_over_baseline": 0,
+          "approx_loss_recovery_rate": 0.0
+        },
+        "M3_GlobalSheafCSP": {
+          "mode": "M3_GlobalSheafCSP",
+          "remaining_units": [
+            1
+          ],
+          "remaining_count": 1,
+          "excluded_count": 2,
+          "false_exclusions": 1,
+          "contains_c_star": false,
+          "reduction_rate": 0.6667,
+          "reduction_per_evidence": 0.3333,
+          "certs_accepted": 0,
+          "cert_total_bytes": 0,
+          "additional_reduction_over_baseline": 0,
+          "approx_loss_recovery_rate": 0.0
+        },
+        "M4_HigherOrderComp": {
+          "mode": "M4_HigherOrderComp",
+          "remaining_units": [
+            0,
+            2
+          ],
+          "remaining_count": 2,
+          "excluded_count": 1,
+          "false_exclusions": 0,
+          "contains_c_star": true,
+          "reduction_rate": 0.3333,
+          "reduction_per_evidence": 0.1667,
+          "certs_accepted": 0,
+          "cert_total_bytes": 0,
+          "additional_reduction_over_baseline": 1,
+          "approx_loss_recovery_rate": 1.0
+        },
+        "M5_MultiWarpPrism": {
+          "mode": "M5_MultiWarpPrism",
+          "remaining_units": [
+            0,
+            1,
+            2
+          ],
+          "remaining_count": 3,
+          "excluded_count": 0,
+          "false_exclusions": 0,
+          "contains_c_star": true,
+          "reduction_rate": 0.0,
+          "reduction_per_evidence": 0.0,
+          "certs_accepted": 0,
+          "cert_total_bytes": 0,
+          "additional_reduction_over_baseline": 0,
+          "approx_loss_recovery_rate": 0.0
+        },
+        "M6_Phase3_Integrated": {
+          "mode": "M6_Phase3_Integrated",
+          "remaining_units": [
+            0,
+            2
+          ],
+          "remaining_count": 2,
+          "excluded_count": 1,
+          "false_exclusions": 0,
+          "contains_c_star": true,
+          "reduction_rate": 0.3333,
+          "reduction_per_evidence": 0.1667,
+          "certs_accepted": 1,
+          "cert_total_bytes": 74,
+          "additional_reduction_over_baseline": 1,
+          "approx_loss_recovery_rate": 1.0
+        }
+      },
+      "mobius_order3": null,
+      "gap_diagnostics_phase3": {
+        "c_ideal_k0_size": 0,
+        "c_ideal_k_size": 2,
+        "c_robust_size": 0,
+        "c_alg_size": 2,
+        "inference_deficit_units": [],
+        "fault_margin_units": [
+          0,
+          2
+        ],
+        "information_floor_units": [],
+        "per_unit_diagnosis": {
+          "0": "fault_tolerance_margin",
+          "2": "fault_tolerance_margin"
+        }
+      },
+      "gap_diagnostics_baseline": {
+        "c_ideal_k0_size": 0,
+        "c_ideal_k_size": 2,
+        "c_robust_size": 0,
+        "c_alg_size": 3,
+        "inference_deficit_units": [
+          1
+        ],
+        "fault_margin_units": [
+          0,
+          2
+        ],
+        "information_floor_units": [],
+        "per_unit_diagnosis": {
+          "0": "fault_tolerance_margin",
+          "1": "inference_deficit_approximation_loss",
+          "2": "fault_tolerance_margin"
+        }
+      },
+      "voi_analysis": null
+    },
+    {
+      "sid": "S10_FundamentallyNonIdentifiable",
+      "name": "原理的識別不能（情報不足の下界 C* = {0, 1}）",
+      "description": "全証拠が単位0と単位1に完全対称。いかなる健全アルゴリズムもC*={0,1}を縮小できない。",
+      "total_units": 4,
+      "true_unit": 0,
+      "fault_budget_k": 0,
+      "admissible_evidence_count": 2,
+      "c_ideal_k0": [
+        0,
+        1
+      ],
+      "c_ideal_k": [
+        0,
+        1
+      ],
+      "baseline_approx_loss": 0,
+      "min_cause_cover_per_unit": {
+        "0": 0,
+        "1": 0,
+        "2": 2,
+        "3": 2
+      },
+      "modes": {
+        "M0_Baseline": {
+          "mode": "M0_Baseline",
+          "remaining_units": [
+            0,
+            1
+          ],
+          "remaining_count": 2,
+          "excluded_count": 2,
+          "false_exclusions": 0,
+          "contains_c_star": true,
+          "reduction_rate": 0.5,
+          "reduction_per_evidence": 1.0,
+          "certs_accepted": 0,
+          "cert_total_bytes": 0,
+          "additional_reduction_over_baseline": 0,
+          "approx_loss_recovery_rate": 1.0
+        },
+        "M1_ExactOracle": {
+          "mode": "M1_ExactOracle",
+          "remaining_units": [
+            0,
+            1
+          ],
+          "remaining_count": 2,
+          "excluded_count": 2,
+          "false_exclusions": 0,
+          "contains_c_star": true,
+          "reduction_rate": 0.5,
+          "reduction_per_evidence": 1.0,
+          "certs_accepted": 0,
+          "cert_total_bytes": 0,
+          "additional_reduction_over_baseline": 0,
+          "approx_loss_recovery_rate": 1.0
+        },
+        "M2_Phase2_PCE": {
+          "mode": "M2_Phase2_PCE",
+          "remaining_units": [
+            0,
+            1
+          ],
+          "remaining_count": 2,
+          "excluded_count": 2,
+          "false_exclusions": 0,
+          "contains_c_star": true,
+          "reduction_rate": 0.5,
+          "reduction_per_evidence": 1.0,
+          "certs_accepted": 2,
+          "cert_total_bytes": 96,
+          "additional_reduction_over_baseline": 0,
+          "approx_loss_recovery_rate": 1.0
+        },
+        "M3_GlobalSheafCSP": {
+          "mode": "M3_GlobalSheafCSP",
+          "remaining_units": [
+            0,
+            1
+          ],
+          "remaining_count": 2,
+          "excluded_count": 2,
+          "false_exclusions": 0,
+          "contains_c_star": true,
+          "reduction_rate": 0.5,
+          "reduction_per_evidence": 1.0,
+          "certs_accepted": 0,
+          "cert_total_bytes": 0,
+          "additional_reduction_over_baseline": 0,
+          "approx_loss_recovery_rate": 1.0
+        },
+        "M4_HigherOrderComp": {
+          "mode": "M4_HigherOrderComp",
+          "remaining_units": [
+            0,
+            1
+          ],
+          "remaining_count": 2,
+          "excluded_count": 2,
+          "false_exclusions": 0,
+          "contains_c_star": true,
+          "reduction_rate": 0.5,
+          "reduction_per_evidence": 1.0,
+          "certs_accepted": 0,
+          "cert_total_bytes": 0,
+          "additional_reduction_over_baseline": 0,
+          "approx_loss_recovery_rate": 1.0
+        },
+        "M5_MultiWarpPrism": {
+          "mode": "M5_MultiWarpPrism",
+          "remaining_units": [
+            0,
+            1
+          ],
+          "remaining_count": 2,
+          "excluded_count": 2,
+          "false_exclusions": 0,
+          "contains_c_star": true,
+          "reduction_rate": 0.5,
+          "reduction_per_evidence": 1.0,
+          "certs_accepted": 0,
+          "cert_total_bytes": 0,
+          "additional_reduction_over_baseline": 0,
+          "approx_loss_recovery_rate": 1.0
+        },
+        "M6_Phase3_Integrated": {
+          "mode": "M6_Phase3_Integrated",
+          "remaining_units": [
+            0,
+            1
+          ],
+          "remaining_count": 2,
+          "excluded_count": 2,
+          "false_exclusions": 0,
+          "contains_c_star": true,
+          "reduction_rate": 0.5,
+          "reduction_per_evidence": 1.0,
+          "certs_accepted": 2,
+          "cert_total_bytes": 96,
+          "additional_reduction_over_baseline": 0,
+          "approx_loss_recovery_rate": 1.0
+        }
+      },
+      "mobius_order3": null,
+      "gap_diagnostics_phase3": {
+        "c_ideal_k0_size": 2,
+        "c_ideal_k_size": 2,
+        "c_robust_size": 2,
+        "c_alg_size": 2,
+        "inference_deficit_units": [],
+        "fault_margin_units": [],
+        "information_floor_units": [
+          0,
+          1
+        ],
+        "per_unit_diagnosis": {
+          "0": "information_deficit_ideal_floor",
+          "1": "information_deficit_ideal_floor"
+        }
+      },
+      "gap_diagnostics_baseline": {
+        "c_ideal_k0_size": 2,
+        "c_ideal_k_size": 2,
+        "c_robust_size": 2,
+        "c_alg_size": 2,
+        "inference_deficit_units": [],
+        "fault_margin_units": [],
+        "information_floor_units": [
+          0,
+          1
+        ],
+        "per_unit_diagnosis": {
+          "0": "information_deficit_ideal_floor",
+          "1": "information_deficit_ideal_floor"
+        }
+      },
+      "voi_analysis": null
+    },
+    {
+      "sid": "S11_BaselineAlreadyOptimal",
+      "name": "新手法がベースラインを上回れないケース（独立直接観測）",
+      "description": "独立した直接観測のみでベースラインが既にC*={0}に到達。高度推論による追加削減は0。",
+      "total_units": 6,
+      "true_unit": 0,
+      "fault_budget_k": 0,
+      "admissible_evidence_count": 3,
+      "c_ideal_k0": [
+        0
+      ],
+      "c_ideal_k": [
+        0
+      ],
+      "baseline_approx_loss": 0,
+      "min_cause_cover_per_unit": {
+        "0": 0,
+        "1": 2,
+        "2": 2,
+        "3": 2,
+        "4": 2,
+        "5": 2
+      },
+      "modes": {
+        "M0_Baseline": {
+          "mode": "M0_Baseline",
+          "remaining_units": [
+            0
+          ],
+          "remaining_count": 1,
+          "excluded_count": 5,
+          "false_exclusions": 0,
+          "contains_c_star": true,
+          "reduction_rate": 0.8333,
+          "reduction_per_evidence": 1.6667,
+          "certs_accepted": 0,
+          "cert_total_bytes": 0,
+          "additional_reduction_over_baseline": 0,
+          "approx_loss_recovery_rate": 1.0
+        },
+        "M1_ExactOracle": {
+          "mode": "M1_ExactOracle",
+          "remaining_units": [
+            0
+          ],
+          "remaining_count": 1,
+          "excluded_count": 5,
+          "false_exclusions": 0,
+          "contains_c_star": true,
+          "reduction_rate": 0.8333,
+          "reduction_per_evidence": 1.6667,
+          "certs_accepted": 0,
+          "cert_total_bytes": 0,
+          "additional_reduction_over_baseline": 0,
+          "approx_loss_recovery_rate": 1.0
+        },
+        "M2_Phase2_PCE": {
+          "mode": "M2_Phase2_PCE",
+          "remaining_units": [
+            0
+          ],
+          "remaining_count": 1,
+          "excluded_count": 5,
+          "false_exclusions": 0,
+          "contains_c_star": true,
+          "reduction_rate": 0.8333,
+          "reduction_per_evidence": 1.6667,
+          "certs_accepted": 5,
+          "cert_total_bytes": 230,
+          "additional_reduction_over_baseline": 0,
+          "approx_loss_recovery_rate": 1.0
+        },
+        "M3_GlobalSheafCSP": {
+          "mode": "M3_GlobalSheafCSP",
+          "remaining_units": [
+            0
+          ],
+          "remaining_count": 1,
+          "excluded_count": 5,
+          "false_exclusions": 0,
+          "contains_c_star": true,
+          "reduction_rate": 0.8333,
+          "reduction_per_evidence": 1.6667,
+          "certs_accepted": 0,
+          "cert_total_bytes": 0,
+          "additional_reduction_over_baseline": 0,
+          "approx_loss_recovery_rate": 1.0
+        },
+        "M4_HigherOrderComp": {
+          "mode": "M4_HigherOrderComp",
+          "remaining_units": [
+            0
+          ],
+          "remaining_count": 1,
+          "excluded_count": 5,
+          "false_exclusions": 0,
+          "contains_c_star": true,
+          "reduction_rate": 0.8333,
+          "reduction_per_evidence": 1.6667,
+          "certs_accepted": 0,
+          "cert_total_bytes": 0,
+          "additional_reduction_over_baseline": 0,
+          "approx_loss_recovery_rate": 1.0
+        },
+        "M5_MultiWarpPrism": {
+          "mode": "M5_MultiWarpPrism",
+          "remaining_units": [
+            0
+          ],
+          "remaining_count": 1,
+          "excluded_count": 5,
+          "false_exclusions": 0,
+          "contains_c_star": true,
+          "reduction_rate": 0.8333,
+          "reduction_per_evidence": 1.6667,
+          "certs_accepted": 0,
+          "cert_total_bytes": 0,
+          "additional_reduction_over_baseline": 0,
+          "approx_loss_recovery_rate": 1.0
+        },
+        "M6_Phase3_Integrated": {
+          "mode": "M6_Phase3_Integrated",
+          "remaining_units": [
+            0
+          ],
+          "remaining_count": 1,
+          "excluded_count": 5,
+          "false_exclusions": 0,
+          "contains_c_star": true,
+          "reduction_rate": 0.8333,
+          "reduction_per_evidence": 1.6667,
+          "certs_accepted": 5,
+          "cert_total_bytes": 230,
+          "additional_reduction_over_baseline": 0,
+          "approx_loss_recovery_rate": 1.0
+        }
+      },
+      "mobius_order3": {
+        "v_single_max": 4,
+        "v_pair_max": 5,
+        "v_triple": 5,
+        "mobius_order3": 0
+      },
+      "gap_diagnostics_phase3": {
+        "c_ideal_k0_size": 1,
+        "c_ideal_k_size": 1,
+        "c_robust_size": 1,
+        "c_alg_size": 1,
+        "inference_deficit_units": [],
+        "fault_margin_units": [],
+        "information_floor_units": [
+          0
+        ],
+        "per_unit_diagnosis": {
+          "0": "information_deficit_ideal_floor"
+        }
+      },
+      "gap_diagnostics_baseline": {
+        "c_ideal_k0_size": 1,
+        "c_ideal_k_size": 1,
+        "c_robust_size": 1,
+        "c_alg_size": 1,
+        "inference_deficit_units": [],
+        "fault_margin_units": [],
+        "information_floor_units": [
+          0
+        ],
+        "per_unit_diagnosis": {
+          "0": "information_deficit_ideal_floor"
+        }
+      },
+      "voi_analysis": null
+    }
+  ],
+  "aggregate_by_mode": {
+    "M0_Baseline": {
+      "total_false_exclusions": 0,
+      "c_star_preserved_scenarios": 11,
+      "total_excluded": 20,
+      "total_additional_over_baseline": 0,
+      "total_approx_loss_available": 10,
+      "total_approx_loss_recovered": 0,
+      "sum_cert_bytes": 0,
+      "overall_approx_loss_recovery_rate": 0.0
+    },
+    "M1_ExactOracle": {
+      "total_false_exclusions": 0,
+      "c_star_preserved_scenarios": 11,
+      "total_excluded": 30,
+      "total_additional_over_baseline": 10,
+      "total_approx_loss_available": 10,
+      "total_approx_loss_recovered": 10,
+      "sum_cert_bytes": 0,
+      "overall_approx_loss_recovery_rate": 1.0
+    },
+    "M2_Phase2_PCE": {
+      "total_false_exclusions": 0,
+      "c_star_preserved_scenarios": 11,
+      "total_excluded": 20,
+      "total_additional_over_baseline": 0,
+      "total_approx_loss_available": 10,
+      "total_approx_loss_recovered": 0,
+      "sum_cert_bytes": 952,
+      "overall_approx_loss_recovery_rate": 0.0
+    },
+    "M3_GlobalSheafCSP": {
+      "total_false_exclusions": 1,
+      "c_star_preserved_scenarios": 10,
+      "total_excluded": 25,
+      "total_additional_over_baseline": 3,
+      "total_approx_loss_available": 10,
+      "total_approx_loss_recovered": 3,
+      "sum_cert_bytes": 0,
+      "overall_approx_loss_recovery_rate": 0.3
+    },
+    "M4_HigherOrderComp": {
+      "total_false_exclusions": 0,
+      "c_star_preserved_scenarios": 11,
+      "total_excluded": 30,
+      "total_additional_over_baseline": 10,
+      "total_approx_loss_available": 10,
+      "total_approx_loss_recovered": 10,
+      "sum_cert_bytes": 0,
+      "overall_approx_loss_recovery_rate": 1.0
+    },
+    "M5_MultiWarpPrism": {
+      "total_false_exclusions": 0,
+      "c_star_preserved_scenarios": 11,
+      "total_excluded": 23,
+      "total_additional_over_baseline": 3,
+      "total_approx_loss_available": 10,
+      "total_approx_loss_recovered": 3,
+      "sum_cert_bytes": 0,
+      "overall_approx_loss_recovery_rate": 0.3
+    },
+    "M6_Phase3_Integrated": {
+      "total_false_exclusions": 0,
+      "c_star_preserved_scenarios": 11,
+      "total_excluded": 30,
+      "total_additional_over_baseline": 10,
+      "total_approx_loss_available": 10,
+      "total_approx_loss_recovered": 10,
+      "sum_cert_bytes": 1686,
+      "overall_approx_loss_recovery_rate": 1.0
+    }
+  },
+  "extra_diagnostic_scenarios": [
+    {
+      "sid": "S12_OverlappingRetentionCauses",
+      "name": "残存原因の重複（誤証拠耐性マージン ∩ モデル不確かさマージン）",
+      "description": "単位2は C_k \\ C_ideal（誤証拠耐性マージン）と C_robust \\ C_ideal（モデル不確かさマージン）の両方に属し、原因が排他でないことを示す追加診断シナリオ（11本のベンチマークには含めない）。",
+      "total_units": 3,
+      "true_unit": 0,
+      "fault_budget_k": 1,
+      "c_ideal_k0": [
+        0,
+        1
+      ],
+      "c_ideal_k": [
+        0,
+        1,
+        2
+      ],
+      "robust_extra_units": [
+        2
+      ],
+      "m0_remaining_units": [
+        0,
+        1,
+        2
+      ],
+      "m6_remaining_units": [
+        0,
+        1,
+        2
+      ],
+      "diagnosis_single_label_baseline": {
+        "0": "information_deficit_ideal_floor",
+        "1": "information_deficit_ideal_floor",
+        "2": "fault_tolerance_margin"
+      },
+      "diagnosis_single_label_phase3": {
+        "0": "information_deficit_ideal_floor",
+        "1": "information_deficit_ideal_floor",
+        "2": "fault_tolerance_margin"
+      },
+      "diagnosis_multilabel_baseline": {
+        "0": [
+          "information_deficit_ideal_floor"
+        ],
+        "1": [
+          "information_deficit_ideal_floor"
+        ],
+        "2": [
+          "fault_tolerance_margin",
+          "model_uncertainty_margin"
+        ]
+      },
+      "diagnosis_multilabel_phase3": {
+        "0": [
+          "information_deficit_ideal_floor"
+        ],
+        "1": [
+          "information_deficit_ideal_floor"
+        ],
+        "2": [
+          "fault_tolerance_margin",
+          "model_uncertainty_margin"
+        ]
+      }
+    },
+    {
+      "sid": "S13_ModelUncertaintyMarginFires",
+      "name": "モデル不確かさマージンが実際に発火するシナリオ",
+      "description": "相補ペアでのみ除外できる単位1をベースラインが残存させ、かつ robust-extra に含まれるため、単一ラベル診断で model_uncertainty_margin が発火する追加診断シナリオ（11本のベンチマークには含めない）。",
+      "total_units": 3,
+      "true_unit": 0,
+      "fault_budget_k": 0,
+      "c_ideal_k0": [
+        0
+      ],
+      "c_ideal_k": [
+        0
+      ],
+      "robust_extra_units": [
+        1
+      ],
+      "m0_remaining_units": [
+        0,
+        1
+      ],
+      "m6_remaining_units": [
+        0
+      ],
+      "diagnosis_single_label_baseline": {
+        "0": "information_deficit_ideal_floor",
+        "1": "model_uncertainty_margin"
+      },
+      "diagnosis_single_label_phase3": {
+        "0": "information_deficit_ideal_floor"
+      },
+      "diagnosis_multilabel_baseline": {
+        "0": [
+          "information_deficit_ideal_floor"
+        ],
+        "1": [
+          "model_uncertainty_margin",
+          "inference_deficit_approximation_loss"
+        ]
+      },
+      "diagnosis_multilabel_phase3": {
+        "0": [
+          "information_deficit_ideal_floor"
+        ]
+      }
+    }
+  ]
+}

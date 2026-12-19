@@ -1,0 +1,71 @@
+'FootprintWeftMath.Phase2.CompactPCE.isAdmissibleIn_true_iff' depends on axioms: [propext, Quot.sound]
+'FootprintWeftMath.Phase2.CompactPCE.verifyCompactCert_sound' depends on axioms: [propext, Quot.sound]
+'FootprintWeftMath.Phase2.CompactPCE.compact_failsafe_retention' depends on axioms: [propext, Quot.sound]
+'FootprintWeftMath.Phase2.CompactPCE.compactCert_reusable_under_addition' depends on axioms: [propext, Quot.sound]
+'FootprintWeftMath.Phase2.CompactPCE.counterexample_retraction_invalidates_cert' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Phase2.CompactPCE.counterexample_device_or_future_cert_rejected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Phase2.CommonCauseFaults.disjoint_group_fault_iff_group_count_le' depends on axioms: [propext,
+'FootprintWeftMath.Phase2.CommonCauseFaults.mem_violatedEvidence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Phase2.CommonCauseFaults.cause_fault_iff_set_cover_causes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Phase2.CommonCauseFaults.cause_fault_truth_inclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Phase2.CommonCauseFaults.cause_fault_mono_k' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Phase2.CommonCauseFaults.cause_fault_mono_affects' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Phase2.CommonCauseFaults.counterexample_distinct_roots_same_cause_breaks_group_fault' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Phase2.CommonCauseFaults.counterexample_misspecified_dependency_excludes_truth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Phase2.CommonCauseFaults.counterexample_unbounded_faults_trivializes_outer_set' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Phase2.FaultTolerantPCE.pigeonhole_cause_disjoint_not_covered' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Phase2.FaultTolerantPCE.mem_admissibleIdFinset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Phase2.FaultTolerantPCE.verifyFTCert_sound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Phase2.FaultTolerantPCE.ft_proofCarrying_failsafe_retention' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Phase2.FaultTolerantPCE.ftCert_valid_under_budget_decrease' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Phase2.FaultTolerantPCE.counterexample_budget_increase_invalidates_cert' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Phase2.FaultTolerantPCE.counterexample_shared_cause_witness_rejected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Phase2.SoundAcceleration.nested_refinement_monotone_and_bounded_below' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Phase2.SoundAcceleration.counterexample_sound_without_nesting_not_monotone' depends on axioms: [propext]
+'FootprintWeftMath.Phase2.SoundAcceleration.abstract_kFault_block_disjoint_of_witnesses' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Phase2.SoundAcceleration.abstract_kFault_pruning_sound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FootprintWeftMath.Phase2.SoundAcceleration.counterexample_coarse_abstraction_blocks_ft_pruning' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

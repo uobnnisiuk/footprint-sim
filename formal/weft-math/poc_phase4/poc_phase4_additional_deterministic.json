@@ -1,0 +1,2255 @@
+{
+  "exp7_common_cause_additional_cases": {
+    "cases": {
+      "case_a_clock_sync_shared_across_wefts": {
+        "description": "All encounter wefts in the later time window are falsified by one shared clock-synchronization cause (registered, completely tagged).",
+        "mean_faulty_items": 20.0,
+        "modes": {
+          "cause_disjoint_ft@k1": {
+            "denominator_subjects_x_seeds": 180,
+            "false_exclusion_count": 0,
+            "false_exclusion_rate": 0.0,
+            "mean_reduction_rate": 0.667
+          },
+          "cause_disjoint_ft@k2": {
+            "denominator_subjects_x_seeds": 180,
+            "false_exclusion_count": 0,
+            "false_exclusion_rate": 0.0,
+            "mean_reduction_rate": 0.3752
+          },
+          "edge_disjoint_k1@k1": {
+            "denominator_subjects_x_seeds": 180,
+            "false_exclusion_count": 1,
+            "false_exclusion_rate": 0.0056,
+            "mean_reduction_rate": 0.6838
+          },
+          "multipath_k0@k0": {
+            "denominator_subjects_x_seeds": 180,
+            "false_exclusion_count": 22,
+            "false_exclusion_rate": 0.1222,
+            "mean_reduction_rate": 0.877
+          }
+        },
+        "note": "1 active cause <= k=1; tags complete.",
+        "within_guarantee_for_k1": true
+      },
+      "case_b_single_faulty_origin_observation": {
+        "description": "A single faulty public observation on the highest-degree node; many paths share this one origin (and its single cause).",
+        "mean_faulty_items": 1.0,
+        "modes": {
+          "cause_disjoint_ft@k1": {
+            "denominator_subjects_x_seeds": 180,
+            "false_exclusion_count": 0,
+            "false_exclusion_rate": 0.0,
+            "mean_reduction_rate": 0.7317
+          },
+          "cause_disjoint_ft@k2": {
+            "denominator_subjects_x_seeds": 180,
+            "false_exclusion_count": 0,
+            "false_exclusion_rate": 0.0,
+            "mean_reduction_rate": 0.476
+          },
+          "edge_disjoint_k1@k1": {
+            "denominator_subjects_x_seeds": 180,
+            "false_exclusion_count": 0,
+            "false_exclusion_rate": 0.0,
+            "mean_reduction_rate": 0.7317
+          },
+          "multipath_k0@k0": {
+            "denominator_subjects_x_seeds": 180,
+            "false_exclusion_count": 171,
+            "false_exclusion_rate": 0.95,
+            "mean_reduction_rate": 0.9788
+          }
+        },
+        "note": "1 faulty observation, 1 cause <= k=1.",
+        "within_guarantee_for_k1": true
+      },
+      "case_c_shared_relay_device": {
+        "description": "All wefts incident to one relay node are falsified by the relay's single shared cause (registered, completely tagged).",
+        "mean_faulty_items": 2.4,
+        "modes": {
+          "cause_disjoint_ft@k1": {
+            "denominator_subjects_x_seeds": 180,
+            "false_exclusion_count": 0,
+            "false_exclusion_rate": 0.0,
+            "mean_reduction_rate": 0.6295
+          },
+          "cause_disjoint_ft@k2": {
+            "denominator_subjects_x_seeds": 180,
+            "false_exclusion_count": 0,
+            "false_exclusion_rate": 0.0,
+            "mean_reduction_rate": 0.4128
+          },
+          "edge_disjoint_k1@k1": {
+            "denominator_subjects_x_seeds": 180,
+            "false_exclusion_count": 0,
+            "false_exclusion_rate": 0.0,
+            "mean_reduction_rate": 0.6295
+          },
+          "multipath_k0@k0": {
+            "denominator_subjects_x_seeds": 180,
+            "false_exclusion_count": 0,
+            "false_exclusion_rate": 0.0,
+            "mean_reduction_rate": 0.843
+          }
+        },
+        "note": "1 active cause <= k=1; tags complete.",
+        "within_guarantee_for_k1": true
+      },
+      "case_d_two_overlapping_causes": {
+        "description": "Clock-sync fault and relay fault active simultaneously (2 independent causes). Exceeds budget k=1; covered by k=2.",
+        "mean_faulty_items": 22.4,
+        "modes": {
+          "cause_disjoint_ft@k1": {
+            "denominator_subjects_x_seeds": 180,
+            "false_exclusion_count": 0,
+            "false_exclusion_rate": 0.0,
+            "mean_reduction_rate": 0.6676
+          },
+          "cause_disjoint_ft@k2": {
+            "denominator_subjects_x_seeds": 180,
+            "false_exclusion_count": 0,
+            "false_exclusion_rate": 0.0,
+            "mean_reduction_rate": 0.3726
+          },
+          "edge_disjoint_k1@k1": {
+            "denominator_subjects_x_seeds": 180,
+            "false_exclusion_count": 1,
+            "false_exclusion_rate": 0.0056,
+            "mean_reduction_rate": 0.6843
+          },
+          "multipath_k0@k0": {
+            "denominator_subjects_x_seeds": 180,
+            "false_exclusion_count": 22,
+            "false_exclusion_rate": 0.1222,
+            "mean_reduction_rate": 0.8771
+          }
+        },
+        "note": "2 active causes: k=1 exceeded, k=2 sufficient.",
+        "within_guarantee_for_k1": false,
+        "within_guarantee_for_k2": true
+      },
+      "case_e_missing_shared_cause_tags": {
+        "description": "Same physical fault as case (a), but the shared cause is NOT modelled: every falsified weft carries a unique cause tag (cause-model under-estimation). Guarantee void by construction.",
+        "mean_faulty_items": 20.0,
+        "modes": {
+          "cause_disjoint_ft@k1": {
+            "denominator_subjects_x_seeds": 180,
+            "false_exclusion_count": 1,
+            "false_exclusion_rate": 0.0056,
+            "mean_reduction_rate": 0.6838
+          },
+          "cause_disjoint_ft@k2": {
+            "denominator_subjects_x_seeds": 180,
+            "false_exclusion_count": 0,
+            "false_exclusion_rate": 0.0,
+            "mean_reduction_rate": 0.4569
+          },
+          "edge_disjoint_k1@k1": {
+            "denominator_subjects_x_seeds": 180,
+            "false_exclusion_count": 1,
+            "false_exclusion_rate": 0.0056,
+            "mean_reduction_rate": 0.6838
+          },
+          "multipath_k0@k0": {
+            "denominator_subjects_x_seeds": 180,
+            "false_exclusion_count": 22,
+            "false_exclusion_rate": 0.1222,
+            "mean_reduction_rate": 0.877
+          }
+        },
+        "note": "Model violation: shared cause split into unique tags.",
+        "within_guarantee_for_k1": false
+      },
+      "case_f_budget_exceeded_two_cause_groups": {
+        "description": "Four faulty observations in two independent cause groups (2 active causes). Exceeds budget k=1; covered by k=2.",
+        "mean_faulty_items": 4.0,
+        "modes": {
+          "cause_disjoint_ft@k1": {
+            "denominator_subjects_x_seeds": 180,
+            "false_exclusion_count": 110,
+            "false_exclusion_rate": 0.6111,
+            "mean_reduction_rate": 0.8654
+          },
+          "cause_disjoint_ft@k2": {
+            "denominator_subjects_x_seeds": 180,
+            "false_exclusion_count": 0,
+            "false_exclusion_rate": 0.0,
+            "mean_reduction_rate": 0.5848
+          },
+          "edge_disjoint_k1@k1": {
+            "denominator_subjects_x_seeds": 180,
+            "false_exclusion_count": 128,
+            "false_exclusion_rate": 0.7111,
+            "mean_reduction_rate": 0.8824
+          },
+          "multipath_k0@k0": {
+            "denominator_subjects_x_seeds": 180,
+            "false_exclusion_count": 176,
+            "false_exclusion_rate": 0.9778,
+            "mean_reduction_rate": 0.9864
+          }
+        },
+        "note": "2 active causes: k=1 exceeded, k=2 sufficient.",
+        "within_guarantee_for_k1": false,
+        "within_guarantee_for_k2": true
+      },
+      "case_g_sparse_insufficient_disjoint_paths": {
+        "description": "Sparse network (avg degree 1.0) with one faulty origin observation: cause-disjoint refutation pairs rarely exist, so the FT mode retains almost everything.",
+        "mean_faulty_items": 1.0,
+        "modes": {
+          "cause_disjoint_ft@k1": {
+            "denominator_subjects_x_seeds": 180,
+            "false_exclusion_count": 0,
+            "false_exclusion_rate": 0.0,
+            "mean_reduction_rate": 0.1416
+          },
+          "cause_disjoint_ft@k2": {
+            "denominator_subjects_x_seeds": 180,
+            "false_exclusion_count": 0,
+            "false_exclusion_rate": 0.0,
+            "mean_reduction_rate": 0.0169
+          },
+          "edge_disjoint_k1@k1": {
+            "denominator_subjects_x_seeds": 180,
+            "false_exclusion_count": 0,
+            "false_exclusion_rate": 0.0,
+            "mean_reduction_rate": 0.1416
+          },
+          "multipath_k0@k0": {
+            "denominator_subjects_x_seeds": 180,
+            "false_exclusion_count": 29,
+            "false_exclusion_rate": 0.1611,
+            "mean_reduction_rate": 0.5379
+          }
+        },
+        "note": "1 cause <= k=1; safety by retention.",
+        "within_guarantee_for_k1": true
+      }
+    },
+    "config": {
+      "modes": [
+        "multipath_k0@k0",
+        "edge_disjoint_k1@k1",
+        "cause_disjoint_ft@k1",
+        "cause_disjoint_ft@k2"
+      ],
+      "n": 36,
+      "obs_frac": 0.25,
+      "seeds": [
+        20261218,
+        20261219,
+        20261220,
+        20261221,
+        20261222
+      ],
+      "side": 10,
+      "t_query": 2,
+      "topology": "random_er"
+    }
+  },
+  "exp8_density_sensitivity": {
+    "config": {
+      "degrees": [
+        0.5,
+        1.0,
+        1.5,
+        2.0,
+        3.0
+      ],
+      "main_seeds": [
+        20261218,
+        20261219,
+        20261220,
+        20261221,
+        20261222,
+        20261223,
+        20261224,
+        20261225,
+        20261226,
+        20261227
+      ],
+      "note": "Main grid uses 10 seeds (original Exp 3 used 3 seeds, means only). Seed values differ from Exp 3 (extra index offset), so absolute values are not expected to be identical; the shape is what is being tested.",
+      "obs_frac_default": 0.1,
+      "side_default": 12,
+      "tight_slack": {
+        "eps_dist": 1,
+        "time_slack": 0
+      },
+      "topology": "random_er",
+      "variation_seeds": [
+        20261218,
+        20261219,
+        20261220,
+        20261221,
+        20261222
+      ]
+    },
+    "main_tight": {
+      "120": {
+        "0.5": {
+          "false_exclusions": 0,
+          "giant_component_mean": 0.0667,
+          "mean_reduction": {
+            "max": 0.2048,
+            "mean": 0.1666,
+            "median": 0.161,
+            "min": 0.1277,
+            "n_seeds": 10,
+            "per_seed": [
+              0.2005,
+              0.1532,
+              0.1437,
+              0.2048,
+              0.1277,
+              0.144,
+              0.1951,
+              0.1749,
+              0.1641,
+              0.158
+            ],
+            "q1": 0.1463,
+            "q3": 0.19,
+            "std_sample": 0.0264
+          }
+        },
+        "1.0": {
+          "false_exclusions": 0,
+          "giant_component_mean": 0.175,
+          "mean_reduction": {
+            "max": 0.335,
+            "mean": 0.2589,
+            "median": 0.26,
+            "min": 0.1585,
+            "n_seeds": 10,
+            "per_seed": [
+              0.2522,
+              0.3009,
+              0.1585,
+              0.2377,
+              0.2677,
+              0.2734,
+              0.2297,
+              0.242,
+              0.292,
+              0.335
+            ],
+            "q1": 0.2388,
+            "q3": 0.2873,
+            "std_sample": 0.0479
+          }
+        },
+        "1.5": {
+          "false_exclusions": 0,
+          "giant_component_mean": 0.5567,
+          "mean_reduction": {
+            "max": 0.4506,
+            "mean": 0.3985,
+            "median": 0.3986,
+            "min": 0.3317,
+            "n_seeds": 10,
+            "per_seed": [
+              0.4062,
+              0.3887,
+              0.4388,
+              0.4166,
+              0.3412,
+              0.4506,
+              0.4338,
+              0.386,
+              0.3317,
+              0.391
+            ],
+            "q1": 0.3867,
+            "q3": 0.4295,
+            "std_sample": 0.0395
+          }
+        },
+        "2.0": {
+          "false_exclusions": 0,
+          "giant_component_mean": 0.7975,
+          "mean_reduction": {
+            "max": 0.6366,
+            "mean": 0.5813,
+            "median": 0.5845,
+            "min": 0.5227,
+            "n_seeds": 10,
+            "per_seed": [
+              0.5396,
+              0.6348,
+              0.5669,
+              0.5613,
+              0.5227,
+              0.6366,
+              0.526,
+              0.6104,
+              0.6121,
+              0.6022
+            ],
+            "q1": 0.5451,
+            "q3": 0.6117,
+            "std_sample": 0.0434
+          }
+        },
+        "3.0": {
+          "false_exclusions": 0,
+          "giant_component_mean": 0.9458,
+          "mean_reduction": {
+            "max": 0.8399,
+            "mean": 0.7151,
+            "median": 0.7143,
+            "min": 0.6341,
+            "n_seeds": 10,
+            "per_seed": [
+              0.7262,
+              0.6835,
+              0.7043,
+              0.7242,
+              0.7457,
+              0.6357,
+              0.6341,
+              0.7704,
+              0.8399,
+              0.6873
+            ],
+            "q1": 0.6845,
+            "q3": 0.7408,
+            "std_sample": 0.0619
+          }
+        }
+      },
+      "30": {
+        "0.5": {
+          "false_exclusions": 0,
+          "giant_component_mean": 0.1267,
+          "mean_reduction": {
+            "max": 0.1947,
+            "mean": 0.1492,
+            "median": 0.1544,
+            "min": 0.0965,
+            "n_seeds": 10,
+            "per_seed": [
+              0.1581,
+              0.1556,
+              0.1947,
+              0.128,
+              0.0965,
+              0.1278,
+              0.1854,
+              0.0984,
+              0.1532,
+              0.1942
+            ],
+            "q1": 0.1278,
+            "q3": 0.1786,
+            "std_sample": 0.0362
+          }
+        },
+        "1.0": {
+          "false_exclusions": 0,
+          "giant_component_mean": 0.3633,
+          "mean_reduction": {
+            "max": 0.3845,
+            "mean": 0.2602,
+            "median": 0.3076,
+            "min": 0.0975,
+            "n_seeds": 10,
+            "per_seed": [
+              0.3275,
+              0.3845,
+              0.3079,
+              0.0984,
+              0.2306,
+              0.3074,
+              0.3241,
+              0.0975,
+              0.3167,
+              0.2072
+            ],
+            "q1": 0.213,
+            "q3": 0.3222,
+            "std_sample": 0.0989
+          }
+        },
+        "1.5": {
+          "false_exclusions": 0,
+          "giant_component_mean": 0.5633,
+          "mean_reduction": {
+            "max": 0.528,
+            "mean": 0.4012,
+            "median": 0.4336,
+            "min": 0.1815,
+            "n_seeds": 10,
+            "per_seed": [
+              0.4093,
+              0.1894,
+              0.528,
+              0.4713,
+              0.4898,
+              0.5125,
+              0.3627,
+              0.4153,
+              0.1815,
+              0.4519
+            ],
+            "q1": 0.3744,
+            "q3": 0.4852,
+            "std_sample": 0.1241
+          }
+        },
+        "2.0": {
+          "false_exclusions": 0,
+          "giant_component_mean": 0.79,
+          "mean_reduction": {
+            "max": 0.5917,
+            "mean": 0.5464,
+            "median": 0.5417,
+            "min": 0.5141,
+            "n_seeds": 10,
+            "per_seed": [
+              0.5141,
+              0.5356,
+              0.5792,
+              0.5243,
+              0.5234,
+              0.5917,
+              0.5477,
+              0.5194,
+              0.5572,
+              0.5715
+            ],
+            "q1": 0.5236,
+            "q3": 0.5679,
+            "std_sample": 0.0274
+          }
+        },
+        "3.0": {
+          "false_exclusions": 0,
+          "giant_component_mean": 0.9367,
+          "mean_reduction": {
+            "max": 0.8394,
+            "mean": 0.7128,
+            "median": 0.7193,
+            "min": 0.5333,
+            "n_seeds": 10,
+            "per_seed": [
+              0.7759,
+              0.7456,
+              0.7102,
+              0.5333,
+              0.7285,
+              0.6859,
+              0.8394,
+              0.7539,
+              0.6509,
+              0.7039
+            ],
+            "q1": 0.6904,
+            "q3": 0.7519,
+            "std_sample": 0.0816
+          }
+        }
+      },
+      "60": {
+        "0.5": {
+          "false_exclusions": 0,
+          "giant_component_mean": 0.0833,
+          "mean_reduction": {
+            "max": 0.2245,
+            "mean": 0.1635,
+            "median": 0.1566,
+            "min": 0.1126,
+            "n_seeds": 10,
+            "per_seed": [
+              0.1126,
+              0.2042,
+              0.1532,
+              0.1209,
+              0.138,
+              0.16,
+              0.2245,
+              0.1734,
+              0.1951,
+              0.1529
+            ],
+            "q1": 0.1417,
+            "q3": 0.1897,
+            "std_sample": 0.0361
+          }
+        },
+        "1.0": {
+          "false_exclusions": 0,
+          "giant_component_mean": 0.2433,
+          "mean_reduction": {
+            "max": 0.359,
+            "mean": 0.2805,
+            "median": 0.2667,
+            "min": 0.2168,
+            "n_seeds": 10,
+            "per_seed": [
+              0.359,
+              0.2345,
+              0.2346,
+              0.2662,
+              0.3045,
+              0.2671,
+              0.3542,
+              0.2168,
+              0.253,
+              0.3153
+            ],
+            "q1": 0.2392,
+            "q3": 0.3126,
+            "std_sample": 0.0503
+          }
+        },
+        "1.5": {
+          "false_exclusions": 0,
+          "giant_component_mean": 0.605,
+          "mean_reduction": {
+            "max": 0.5222,
+            "mean": 0.4042,
+            "median": 0.4182,
+            "min": 0.2374,
+            "n_seeds": 10,
+            "per_seed": [
+              0.5222,
+              0.2374,
+              0.4447,
+              0.4088,
+              0.3669,
+              0.3521,
+              0.4275,
+              0.3848,
+              0.4296,
+              0.4678
+            ],
+            "q1": 0.3714,
+            "q3": 0.4409,
+            "std_sample": 0.0768
+          }
+        },
+        "2.0": {
+          "false_exclusions": 0,
+          "giant_component_mean": 0.845,
+          "mean_reduction": {
+            "max": 0.6883,
+            "mean": 0.5621,
+            "median": 0.5917,
+            "min": 0.3677,
+            "n_seeds": 10,
+            "per_seed": [
+              0.54,
+              0.3677,
+              0.6883,
+              0.616,
+              0.4541,
+              0.6706,
+              0.475,
+              0.5674,
+              0.6219,
+              0.6199
+            ],
+            "q1": 0.4913,
+            "q3": 0.6214,
+            "std_sample": 0.1028
+          }
+        },
+        "3.0": {
+          "false_exclusions": 0,
+          "giant_component_mean": 0.9417,
+          "mean_reduction": {
+            "max": 0.8456,
+            "mean": 0.7016,
+            "median": 0.6906,
+            "min": 0.5994,
+            "n_seeds": 10,
+            "per_seed": [
+              0.8456,
+              0.5994,
+              0.6274,
+              0.7697,
+              0.662,
+              0.6958,
+              0.6516,
+              0.6853,
+              0.7222,
+              0.7564
+            ],
+            "q1": 0.6542,
+            "q3": 0.7478,
+            "std_sample": 0.0739
+          }
+        }
+      }
+    },
+    "vary_obs_frac_n120": {
+      "obs_frac=0.05": {
+        "1.0": {
+          "false_exclusions": 0,
+          "giant_component_mean": 0.1517,
+          "mean_reduction": {
+            "max": 0.1523,
+            "mean": 0.1351,
+            "median": 0.1448,
+            "min": 0.1096,
+            "n_seeds": 5,
+            "per_seed": [
+              0.119,
+              0.1498,
+              0.1096,
+              0.1523,
+              0.1448
+            ],
+            "q1": 0.119,
+            "q3": 0.1498,
+            "std_sample": 0.0195
+          }
+        },
+        "2.0": {
+          "false_exclusions": 0,
+          "giant_component_mean": 0.785,
+          "mean_reduction": {
+            "max": 0.4322,
+            "mean": 0.3907,
+            "median": 0.3961,
+            "min": 0.3514,
+            "n_seeds": 5,
+            "per_seed": [
+              0.3961,
+              0.3742,
+              0.3514,
+              0.4322,
+              0.3998
+            ],
+            "q1": 0.3742,
+            "q3": 0.3998,
+            "std_sample": 0.0302
+          }
+        }
+      },
+      "obs_frac=0.2": {
+        "1.0": {
+          "false_exclusions": 0,
+          "giant_component_mean": 0.1517,
+          "mean_reduction": {
+            "max": 0.4637,
+            "mean": 0.4138,
+            "median": 0.4207,
+            "min": 0.3397,
+            "n_seeds": 5,
+            "per_seed": [
+              0.4594,
+              0.4637,
+              0.3397,
+              0.4207,
+              0.3854
+            ],
+            "q1": 0.3854,
+            "q3": 0.4594,
+            "std_sample": 0.0522
+          }
+        },
+        "2.0": {
+          "false_exclusions": 0,
+          "giant_component_mean": 0.785,
+          "mean_reduction": {
+            "max": 0.7363,
+            "mean": 0.6873,
+            "median": 0.6822,
+            "min": 0.6601,
+            "n_seeds": 5,
+            "per_seed": [
+              0.7363,
+              0.692,
+              0.6601,
+              0.6822,
+              0.6657
+            ],
+            "q1": 0.6657,
+            "q3": 0.692,
+            "std_sample": 0.0302
+          }
+        }
+      }
+    },
+    "vary_side_n120": {
+      "side=16": {
+        "1.0": {
+          "false_exclusions": 0,
+          "giant_component_mean": 0.1783,
+          "mean_reduction": {
+            "max": 0.3492,
+            "mean": 0.2867,
+            "median": 0.3132,
+            "min": 0.2218,
+            "n_seeds": 5,
+            "per_seed": [
+              0.2218,
+              0.3206,
+              0.3132,
+              0.2286,
+              0.3492
+            ],
+            "q1": 0.2286,
+            "q3": 0.3206,
+            "std_sample": 0.0577
+          }
+        },
+        "2.0": {
+          "false_exclusions": 0,
+          "giant_component_mean": 0.7833,
+          "mean_reduction": {
+            "max": 0.6754,
+            "mean": 0.6157,
+            "median": 0.6187,
+            "min": 0.5716,
+            "n_seeds": 5,
+            "per_seed": [
+              0.6187,
+              0.6334,
+              0.6754,
+              0.5716,
+              0.5794
+            ],
+            "q1": 0.5794,
+            "q3": 0.6334,
+            "std_sample": 0.0423
+          }
+        }
+      },
+      "side=8": {
+        "1.0": {
+          "false_exclusions": 0,
+          "giant_component_mean": 0.1617,
+          "mean_reduction": {
+            "max": 0.3061,
+            "mean": 0.24,
+            "median": 0.2094,
+            "min": 0.1859,
+            "n_seeds": 5,
+            "per_seed": [
+              0.3061,
+              0.304,
+              0.1944,
+              0.2094,
+              0.1859
+            ],
+            "q1": 0.1944,
+            "q3": 0.304,
+            "std_sample": 0.06
+          }
+        },
+        "2.0": {
+          "false_exclusions": 0,
+          "giant_component_mean": 0.8,
+          "mean_reduction": {
+            "max": 0.4573,
+            "mean": 0.3519,
+            "median": 0.3497,
+            "min": 0.2552,
+            "n_seeds": 5,
+            "per_seed": [
+              0.3497,
+              0.2552,
+              0.4573,
+              0.3061,
+              0.3911
+            ],
+            "q1": 0.3061,
+            "q3": 0.3911,
+            "std_sample": 0.0776
+          }
+        }
+      }
+    },
+    "vary_slack_n120": {
+      "slack=1,eps=1": {
+        "1.0": {
+          "false_exclusions": 0,
+          "giant_component_mean": 0.1517,
+          "mean_reduction": {
+            "max": 0.2059,
+            "mean": 0.1712,
+            "median": 0.1758,
+            "min": 0.1311,
+            "n_seeds": 5,
+            "per_seed": [
+              0.1758,
+              0.2059,
+              0.1311,
+              0.164,
+              0.1792
+            ],
+            "q1": 0.164,
+            "q3": 0.1792,
+            "std_sample": 0.0272
+          }
+        },
+        "2.0": {
+          "false_exclusions": 0,
+          "giant_component_mean": 0.785,
+          "mean_reduction": {
+            "max": 0.3595,
+            "mean": 0.298,
+            "median": 0.2863,
+            "min": 0.2741,
+            "n_seeds": 5,
+            "per_seed": [
+              0.2954,
+              0.3595,
+              0.2863,
+              0.2741,
+              0.2746
+            ],
+            "q1": 0.2746,
+            "q3": 0.2954,
+            "std_sample": 0.0355
+          }
+        }
+      },
+      "slack=2,eps=2": {
+        "1.0": {
+          "false_exclusions": 0,
+          "giant_component_mean": 0.1517,
+          "mean_reduction": {
+            "max": 0.1407,
+            "mean": 0.1246,
+            "median": 0.1256,
+            "min": 0.111,
+            "n_seeds": 5,
+            "per_seed": [
+              0.1293,
+              0.1407,
+              0.111,
+              0.1163,
+              0.1256
+            ],
+            "q1": 0.1163,
+            "q3": 0.1293,
+            "std_sample": 0.0116
+          }
+        },
+        "2.0": {
+          "false_exclusions": 0,
+          "giant_component_mean": 0.785,
+          "mean_reduction": {
+            "max": 0.1961,
+            "mean": 0.1665,
+            "median": 0.1645,
+            "min": 0.1471,
+            "n_seeds": 5,
+            "per_seed": [
+              0.173,
+              0.1961,
+              0.1519,
+              0.1471,
+              0.1645
+            ],
+            "q1": 0.1519,
+            "q3": 0.173,
+            "std_sample": 0.0194
+          }
+        }
+      },
+      "slack=3,eps=4": {
+        "1.0": {
+          "false_exclusions": 0,
+          "giant_component_mean": 0.1517,
+          "mean_reduction": {
+            "max": 0.1085,
+            "mean": 0.1015,
+            "median": 0.102,
+            "min": 0.0968,
+            "n_seeds": 5,
+            "per_seed": [
+              0.1031,
+              0.1085,
+              0.0969,
+              0.0968,
+              0.102
+            ],
+            "q1": 0.0969,
+            "q3": 0.1031,
+            "std_sample": 0.0049
+          }
+        },
+        "2.0": {
+          "false_exclusions": 0,
+          "giant_component_mean": 0.785,
+          "mean_reduction": {
+            "max": 0.1321,
+            "mean": 0.118,
+            "median": 0.1195,
+            "min": 0.1061,
+            "n_seeds": 5,
+            "per_seed": [
+              0.126,
+              0.1321,
+              0.1061,
+              0.1061,
+              0.1195
+            ],
+            "q1": 0.1061,
+            "q3": 0.126,
+            "std_sample": 0.0117
+          }
+        }
+      }
+    }
+  },
+  "exp9_cluster_adoption_fair_comparison": {
+    "config": {
+      "fairness_note": "Per seed, all modes share the SAME generated world (identical seed for world generation); only adopter selection differs. This removes the original Exp 4 confound where uniform and clustered modes used different underlying worlds.",
+      "modes": [
+        "uniform",
+        "clustered_aligned",
+        "clustered_partial",
+        "clustered_misaligned",
+        "low_obs_concentration",
+        "dispersed_multicommunity"
+      ],
+      "n": 60,
+      "obs_frac": 0.15,
+      "rates": [
+        0.1,
+        0.2,
+        0.3,
+        0.5
+      ],
+      "seeds": [
+        20261218,
+        20261219,
+        20261220,
+        20261221,
+        20261222
+      ],
+      "side": 10,
+      "strata_definitions": {
+        "adopters": "the n_adopt adopter subjects only",
+        "all": "all n subjects",
+        "non_adopters": "the n - n_adopt non-adopter subjects only",
+        "unobserved": "subjects with no direct public observation on themselves"
+      },
+      "target_edges": 120,
+      "topology": "community_clustered"
+    },
+    "results": {
+      "0.1": {
+        "clustered_aligned": {
+          "active_wefts_mean": 2.8,
+          "false_exclusions": 0,
+          "strata": {
+            "adopters": {
+              "denominator_subjects_per_seed": 6,
+              "mean_reduction": 0.2503,
+              "per_seed": [
+                0.1583,
+                0.0,
+                0.0,
+                0.3033,
+                0.79
+              ]
+            },
+            "all": {
+              "denominator_subjects_per_seed": 60,
+              "mean_reduction": 0.157,
+              "per_seed": [
+                0.1432,
+                0.146,
+                0.1445,
+                0.1583,
+                0.1932
+              ]
+            },
+            "non_adopters": {
+              "denominator_subjects_per_seed": 54,
+              "mean_reduction": 0.1467,
+              "per_seed": [
+                0.1415,
+                0.1622,
+                0.1606,
+                0.1422,
+                0.1269
+              ]
+            },
+            "unobserved": {
+              "denominator_subjects_per_seed": 51,
+              "mean_reduction": 0.0145,
+              "per_seed": [
+                0.0,
+                0.0,
+                0.0,
+                0.0171,
+                0.0553
+              ]
+            }
+          }
+        },
+        "clustered_misaligned": {
+          "active_wefts_mean": 1.2,
+          "false_exclusions": 0,
+          "strata": {
+            "adopters": {
+              "denominator_subjects_per_seed": 6,
+              "mean_reduction": 0.2173,
+              "per_seed": [
+                0.3167,
+                0.0,
+                0.2867,
+                0.0,
+                0.4833
+              ]
+            },
+            "all": {
+              "denominator_subjects_per_seed": 60,
+              "mean_reduction": 0.1474,
+              "per_seed": [
+                0.1432,
+                0.146,
+                0.1572,
+                0.1438,
+                0.1468
+              ]
+            },
+            "non_adopters": {
+              "denominator_subjects_per_seed": 54,
+              "mean_reduction": 0.1396,
+              "per_seed": [
+                0.1239,
+                0.1622,
+                0.1428,
+                0.1598,
+                0.1094
+              ]
+            },
+            "unobserved": {
+              "denominator_subjects_per_seed": 51,
+              "mean_reduction": 0.003,
+              "per_seed": [
+                0.0,
+                0.0,
+                0.0149,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "clustered_partial": {
+          "active_wefts_mean": 0.8,
+          "false_exclusions": 0,
+          "strata": {
+            "adopters": {
+              "denominator_subjects_per_seed": 6,
+              "mean_reduction": 0.18,
+              "per_seed": [
+                0.3167,
+                0.0,
+                0.16,
+                0.0,
+                0.4233
+              ]
+            },
+            "all": {
+              "denominator_subjects_per_seed": 60,
+              "mean_reduction": 0.15,
+              "per_seed": [
+                0.1432,
+                0.146,
+                0.1445,
+                0.1438,
+                0.1725
+              ]
+            },
+            "non_adopters": {
+              "denominator_subjects_per_seed": 54,
+              "mean_reduction": 0.1467,
+              "per_seed": [
+                0.1239,
+                0.1622,
+                0.1428,
+                0.1598,
+                0.1446
+              ]
+            },
+            "unobserved": {
+              "denominator_subjects_per_seed": 51,
+              "mean_reduction": 0.0062,
+              "per_seed": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.031
+              ]
+            }
+          }
+        },
+        "dispersed_multicommunity": {
+          "active_wefts_mean": 0.6,
+          "false_exclusions": 0,
+          "strata": {
+            "adopters": {
+              "denominator_subjects_per_seed": 6,
+              "mean_reduction": 0.1283,
+              "per_seed": [
+                0.1583,
+                0.0,
+                0.16,
+                0.1583,
+                0.165
+              ]
+            },
+            "all": {
+              "denominator_subjects_per_seed": 60,
+              "mean_reduction": 0.1447,
+              "per_seed": [
+                0.1432,
+                0.146,
+                0.1445,
+                0.1438,
+                0.1462
+              ]
+            },
+            "non_adopters": {
+              "denominator_subjects_per_seed": 54,
+              "mean_reduction": 0.1466,
+              "per_seed": [
+                0.1415,
+                0.1622,
+                0.1428,
+                0.1422,
+                0.1441
+              ]
+            },
+            "unobserved": {
+              "denominator_subjects_per_seed": 51,
+              "mean_reduction": 0.0,
+              "per_seed": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "low_obs_concentration": {
+          "active_wefts_mean": 1.0,
+          "false_exclusions": 0,
+          "strata": {
+            "adopters": {
+              "denominator_subjects_per_seed": 6,
+              "mean_reduction": 0.0,
+              "per_seed": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "all": {
+              "denominator_subjects_per_seed": 60,
+              "mean_reduction": 0.1447,
+              "per_seed": [
+                0.1432,
+                0.146,
+                0.1445,
+                0.1438,
+                0.1462
+              ]
+            },
+            "non_adopters": {
+              "denominator_subjects_per_seed": 54,
+              "mean_reduction": 0.1608,
+              "per_seed": [
+                0.1591,
+                0.1622,
+                0.1606,
+                0.1598,
+                0.1624
+              ]
+            },
+            "unobserved": {
+              "denominator_subjects_per_seed": 51,
+              "mean_reduction": 0.0,
+              "per_seed": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "uniform": {
+          "active_wefts_mean": 0.6,
+          "false_exclusions": 0,
+          "strata": {
+            "adopters": {
+              "denominator_subjects_per_seed": 6,
+              "mean_reduction": 0.1187,
+              "per_seed": [
+                0.2633,
+                0.165,
+                0.0,
+                0.0,
+                0.165
+              ]
+            },
+            "all": {
+              "denominator_subjects_per_seed": 60,
+              "mean_reduction": 0.1468,
+              "per_seed": [
+                0.1537,
+                0.146,
+                0.1445,
+                0.1438,
+                0.1462
+              ]
+            },
+            "non_adopters": {
+              "denominator_subjects_per_seed": 54,
+              "mean_reduction": 0.15,
+              "per_seed": [
+                0.1415,
+                0.1439,
+                0.1606,
+                0.1598,
+                0.1441
+              ]
+            },
+            "unobserved": {
+              "denominator_subjects_per_seed": 51,
+              "mean_reduction": 0.0025,
+              "per_seed": [
+                0.0124,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        }
+      },
+      "0.2": {
+        "clustered_aligned": {
+          "active_wefts_mean": 17.6,
+          "false_exclusions": 0,
+          "strata": {
+            "adopters": {
+              "denominator_subjects_per_seed": 12,
+              "mean_reduction": 0.6803,
+              "per_seed": [
+                0.8542,
+                0.7642,
+                0.5592,
+                0.7358,
+                0.4883
+              ]
+            },
+            "all": {
+              "denominator_subjects_per_seed": 60,
+              "mean_reduction": 0.252,
+              "per_seed": [
+                0.2842,
+                0.2657,
+                0.24,
+                0.2438,
+                0.2262
+              ]
+            },
+            "non_adopters": {
+              "denominator_subjects_per_seed": 48,
+              "mean_reduction": 0.1449,
+              "per_seed": [
+                0.1417,
+                0.141,
+                0.1602,
+                0.1208,
+                0.1606
+              ]
+            },
+            "unobserved": {
+              "denominator_subjects_per_seed": 51,
+              "mean_reduction": 0.1263,
+              "per_seed": [
+                0.1633,
+                0.1418,
+                0.1129,
+                0.1173,
+                0.0963
+              ]
+            }
+          }
+        },
+        "clustered_misaligned": {
+          "active_wefts_mean": 3.8,
+          "false_exclusions": 0,
+          "strata": {
+            "adopters": {
+              "denominator_subjects_per_seed": 12,
+              "mean_reduction": 0.2448,
+              "per_seed": [
+                0.2767,
+                0.3683,
+                0.1592,
+                0.08,
+                0.34
+              ]
+            },
+            "all": {
+              "denominator_subjects_per_seed": 60,
+              "mean_reduction": 0.1649,
+              "per_seed": [
+                0.1687,
+                0.1872,
+                0.144,
+                0.1442,
+                0.1803
+              ]
+            },
+            "non_adopters": {
+              "denominator_subjects_per_seed": 48,
+              "mean_reduction": 0.1449,
+              "per_seed": [
+                0.1417,
+                0.1419,
+                0.1402,
+                0.1602,
+                0.1404
+              ]
+            },
+            "unobserved": {
+              "denominator_subjects_per_seed": 51,
+              "mean_reduction": 0.0238,
+              "per_seed": [
+                0.0275,
+                0.0494,
+                0.0,
+                0.0,
+                0.0424
+              ]
+            }
+          }
+        },
+        "clustered_partial": {
+          "active_wefts_mean": 7.6,
+          "false_exclusions": 0,
+          "strata": {
+            "adopters": {
+              "denominator_subjects_per_seed": 12,
+              "mean_reduction": 0.3458,
+              "per_seed": [
+                0.7342,
+                0.5017,
+                0.0,
+                0.2933,
+                0.2
+              ]
+            },
+            "all": {
+              "denominator_subjects_per_seed": 60,
+              "mean_reduction": 0.1783,
+              "per_seed": [
+                0.2277,
+                0.1967,
+                0.144,
+                0.1547,
+                0.1685
+              ]
+            },
+            "non_adopters": {
+              "denominator_subjects_per_seed": 48,
+              "mean_reduction": 0.1364,
+              "per_seed": [
+                0.101,
+                0.1204,
+                0.18,
+                0.12,
+                0.1606
+              ]
+            },
+            "unobserved": {
+              "denominator_subjects_per_seed": 51,
+              "mean_reduction": 0.0396,
+              "per_seed": [
+                0.0969,
+                0.0606,
+                0.0,
+                0.0124,
+                0.0284
+              ]
+            }
+          }
+        },
+        "dispersed_multicommunity": {
+          "active_wefts_mean": 2.2,
+          "false_exclusions": 0,
+          "strata": {
+            "adopters": {
+              "denominator_subjects_per_seed": 12,
+              "mean_reduction": 0.1422,
+              "per_seed": [
+                0.0792,
+                0.1617,
+                0.0792,
+                0.1525,
+                0.2383
+              ]
+            },
+            "all": {
+              "denominator_subjects_per_seed": 60,
+              "mean_reduction": 0.1506,
+              "per_seed": [
+                0.1453,
+                0.1452,
+                0.144,
+                0.1588,
+                0.1595
+              ]
+            },
+            "non_adopters": {
+              "denominator_subjects_per_seed": 48,
+              "mean_reduction": 0.1527,
+              "per_seed": [
+                0.1619,
+                0.141,
+                0.1602,
+                0.1604,
+                0.1398
+              ]
+            },
+            "unobserved": {
+              "denominator_subjects_per_seed": 51,
+              "mean_reduction": 0.007,
+              "per_seed": [
+                0.0,
+                0.0,
+                0.0,
+                0.0173,
+                0.0178
+              ]
+            }
+          }
+        },
+        "low_obs_concentration": {
+          "active_wefts_mean": 6.2,
+          "false_exclusions": 0,
+          "strata": {
+            "adopters": {
+              "denominator_subjects_per_seed": 12,
+              "mean_reduction": 0.0,
+              "per_seed": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "all": {
+              "denominator_subjects_per_seed": 60,
+              "mean_reduction": 0.1446,
+              "per_seed": [
+                0.1453,
+                0.1452,
+                0.144,
+                0.1442,
+                0.1443
+              ]
+            },
+            "non_adopters": {
+              "denominator_subjects_per_seed": 48,
+              "mean_reduction": 0.1808,
+              "per_seed": [
+                0.1817,
+                0.1815,
+                0.18,
+                0.1802,
+                0.1804
+              ]
+            },
+            "unobserved": {
+              "denominator_subjects_per_seed": 51,
+              "mean_reduction": 0.0,
+              "per_seed": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "uniform": {
+          "active_wefts_mean": 4.4,
+          "false_exclusions": 0,
+          "strata": {
+            "adopters": {
+              "denominator_subjects_per_seed": 12,
+              "mean_reduction": 0.1818,
+              "per_seed": [
+                0.285,
+                0.2642,
+                0.0792,
+                0.2808,
+                0.0
+              ]
+            },
+            "all": {
+              "denominator_subjects_per_seed": 60,
+              "mean_reduction": 0.1615,
+              "per_seed": [
+                0.17,
+                0.1815,
+                0.144,
+                0.1678,
+                0.1443
+              ]
+            },
+            "non_adopters": {
+              "denominator_subjects_per_seed": 48,
+              "mean_reduction": 0.1565,
+              "per_seed": [
+                0.1413,
+                0.1608,
+                0.1602,
+                0.1396,
+                0.1804
+              ]
+            },
+            "unobserved": {
+              "denominator_subjects_per_seed": 51,
+              "mean_reduction": 0.0199,
+              "per_seed": [
+                0.029,
+                0.0427,
+                0.0,
+                0.0278,
+                0.0
+              ]
+            }
+          }
+        }
+      },
+      "0.3": {
+        "clustered_aligned": {
+          "active_wefts_mean": 30.0,
+          "false_exclusions": 0,
+          "strata": {
+            "adopters": {
+              "denominator_subjects_per_seed": 18,
+              "mean_reduction": 0.6702,
+              "per_seed": [
+                0.6706,
+                0.7283,
+                0.6244,
+                0.7694,
+                0.5583
+              ]
+            },
+            "all": {
+              "denominator_subjects_per_seed": 60,
+              "mean_reduction": 0.3098,
+              "per_seed": [
+                0.3137,
+                0.3145,
+                0.2823,
+                0.3423,
+                0.2962
+              ]
+            },
+            "non_adopters": {
+              "denominator_subjects_per_seed": 42,
+              "mean_reduction": 0.1553,
+              "per_seed": [
+                0.1607,
+                0.1371,
+                0.1357,
+                0.1593,
+                0.1838
+              ]
+            },
+            "unobserved": {
+              "denominator_subjects_per_seed": 51,
+              "mean_reduction": 0.1955,
+              "per_seed": [
+                0.199,
+                0.2012,
+                0.1645,
+                0.2343,
+                0.1784
+              ]
+            }
+          }
+        },
+        "clustered_misaligned": {
+          "active_wefts_mean": 8.6,
+          "false_exclusions": 0,
+          "strata": {
+            "adopters": {
+              "denominator_subjects_per_seed": 18,
+              "mean_reduction": 0.2842,
+              "per_seed": [
+                0.2967,
+                0.4333,
+                0.2933,
+                0.345,
+                0.0528
+              ]
+            },
+            "all": {
+              "denominator_subjects_per_seed": 60,
+              "mean_reduction": 0.1781,
+              "per_seed": [
+                0.1697,
+                0.21,
+                0.183,
+                0.1833,
+                0.1445
+              ]
+            },
+            "non_adopters": {
+              "denominator_subjects_per_seed": 42,
+              "mean_reduction": 0.1326,
+              "per_seed": [
+                0.1152,
+                0.1143,
+                0.1357,
+                0.114,
+                0.1838
+              ]
+            },
+            "unobserved": {
+              "denominator_subjects_per_seed": 51,
+              "mean_reduction": 0.0403,
+              "per_seed": [
+                0.0296,
+                0.0782,
+                0.0476,
+                0.0461,
+                0.0
+              ]
+            }
+          }
+        },
+        "clustered_partial": {
+          "active_wefts_mean": 17.2,
+          "false_exclusions": 0,
+          "strata": {
+            "adopters": {
+              "denominator_subjects_per_seed": 18,
+              "mean_reduction": 0.4003,
+              "per_seed": [
+                0.4939,
+                0.5294,
+                0.4289,
+                0.4744,
+                0.075
+              ]
+            },
+            "all": {
+              "denominator_subjects_per_seed": 60,
+              "mean_reduction": 0.2224,
+              "per_seed": [
+                0.261,
+                0.2548,
+                0.2237,
+                0.2215,
+                0.1512
+              ]
+            },
+            "non_adopters": {
+              "denominator_subjects_per_seed": 42,
+              "mean_reduction": 0.1462,
+              "per_seed": [
+                0.1612,
+                0.1371,
+                0.1357,
+                0.1131,
+                0.1838
+              ]
+            },
+            "unobserved": {
+              "denominator_subjects_per_seed": 51,
+              "mean_reduction": 0.0927,
+              "per_seed": [
+                0.1371,
+                0.131,
+                0.0955,
+                0.0922,
+                0.0078
+              ]
+            }
+          }
+        },
+        "dispersed_multicommunity": {
+          "active_wefts_mean": 7.6,
+          "false_exclusions": 0,
+          "strata": {
+            "adopters": {
+              "denominator_subjects_per_seed": 18,
+              "mean_reduction": 0.2039,
+              "per_seed": [
+                0.095,
+                0.0,
+                0.2967,
+                0.3039,
+                0.3239
+              ]
+            },
+            "all": {
+              "denominator_subjects_per_seed": 60,
+              "mean_reduction": 0.1697,
+              "per_seed": [
+                0.157,
+                0.1435,
+                0.184,
+                0.171,
+                0.1928
+              ]
+            },
+            "non_adopters": {
+              "denominator_subjects_per_seed": 42,
+              "mean_reduction": 0.155,
+              "per_seed": [
+                0.1836,
+                0.205,
+                0.1357,
+                0.114,
+                0.1367
+              ]
+            },
+            "unobserved": {
+              "denominator_subjects_per_seed": 51,
+              "mean_reduction": 0.0306,
+              "per_seed": [
+                0.0147,
+                0.0,
+                0.0488,
+                0.0327,
+                0.0569
+              ]
+            }
+          }
+        },
+        "low_obs_concentration": {
+          "active_wefts_mean": 11.6,
+          "false_exclusions": 0,
+          "strata": {
+            "adopters": {
+              "denominator_subjects_per_seed": 18,
+              "mean_reduction": 0.0,
+              "per_seed": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "all": {
+              "denominator_subjects_per_seed": 60,
+              "mean_reduction": 0.1436,
+              "per_seed": [
+                0.1445,
+                0.1435,
+                0.1425,
+                0.1432,
+                0.1445
+              ]
+            },
+            "non_adopters": {
+              "denominator_subjects_per_seed": 42,
+              "mean_reduction": 0.2052,
+              "per_seed": [
+                0.2064,
+                0.205,
+                0.2036,
+                0.2045,
+                0.2064
+              ]
+            },
+            "unobserved": {
+              "denominator_subjects_per_seed": 51,
+              "mean_reduction": 0.0,
+              "per_seed": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "uniform": {
+          "active_wefts_mean": 9.8,
+          "false_exclusions": 0,
+          "strata": {
+            "adopters": {
+              "denominator_subjects_per_seed": 18,
+              "mean_reduction": 0.3937,
+              "per_seed": [
+                0.365,
+                0.3789,
+                0.5717,
+                0.3461,
+                0.3067
+              ]
+            },
+            "all": {
+              "denominator_subjects_per_seed": 60,
+              "mean_reduction": 0.2077,
+              "per_seed": [
+                0.2382,
+                0.2095,
+                0.2348,
+                0.1837,
+                0.1725
+              ]
+            },
+            "non_adopters": {
+              "denominator_subjects_per_seed": 42,
+              "mean_reduction": 0.128,
+              "per_seed": [
+                0.1838,
+                0.1369,
+                0.0905,
+                0.114,
+                0.115
+              ]
+            },
+            "unobserved": {
+              "denominator_subjects_per_seed": 51,
+              "mean_reduction": 0.0754,
+              "per_seed": [
+                0.1102,
+                0.0776,
+                0.1086,
+                0.0476,
+                0.0329
+              ]
+            }
+          }
+        }
+      },
+      "0.5": {
+        "clustered_aligned": {
+          "active_wefts_mean": 54.6,
+          "false_exclusions": 0,
+          "strata": {
+            "adopters": {
+              "denominator_subjects_per_seed": 30,
+              "mean_reduction": 0.7475,
+              "per_seed": [
+                0.8177,
+                0.7273,
+                0.6903,
+                0.7363,
+                0.766
+              ]
+            },
+            "all": {
+              "denominator_subjects_per_seed": 60,
+              "mean_reduction": 0.4408,
+              "per_seed": [
+                0.4737,
+                0.4278,
+                0.4245,
+                0.4157,
+                0.4622
+              ]
+            },
+            "non_adopters": {
+              "denominator_subjects_per_seed": 30,
+              "mean_reduction": 0.134,
+              "per_seed": [
+                0.1297,
+                0.1283,
+                0.1587,
+                0.095,
+                0.1583
+              ]
+            },
+            "unobserved": {
+              "denominator_subjects_per_seed": 51,
+              "mean_reduction": 0.3486,
+              "per_seed": [
+                0.3863,
+                0.3335,
+                0.33,
+                0.318,
+                0.3751
+              ]
+            }
+          }
+        },
+        "clustered_misaligned": {
+          "active_wefts_mean": 27.4,
+          "false_exclusions": 0,
+          "strata": {
+            "adopters": {
+              "denominator_subjects_per_seed": 30,
+              "mean_reduction": 0.5148,
+              "per_seed": [
+                0.539,
+                0.4283,
+                0.5767,
+                0.4757,
+                0.5543
+              ]
+            },
+            "all": {
+              "denominator_subjects_per_seed": 60,
+              "mean_reduction": 0.3246,
+              "per_seed": [
+                0.3335,
+                0.2783,
+                0.3525,
+                0.3018,
+                0.357
+              ]
+            },
+            "non_adopters": {
+              "denominator_subjects_per_seed": 30,
+              "mean_reduction": 0.1345,
+              "per_seed": [
+                0.128,
+                0.1283,
+                0.1283,
+                0.128,
+                0.1597
+              ]
+            },
+            "unobserved": {
+              "denominator_subjects_per_seed": 51,
+              "mean_reduction": 0.2124,
+              "per_seed": [
+                0.2214,
+                0.1586,
+                0.2453,
+                0.1851,
+                0.2514
+              ]
+            }
+          }
+        },
+        "clustered_partial": {
+          "active_wefts_mean": 38.6,
+          "false_exclusions": 0,
+          "strata": {
+            "adopters": {
+              "denominator_subjects_per_seed": 30,
+              "mean_reduction": 0.5471,
+              "per_seed": [
+                0.6497,
+                0.4643,
+                0.5283,
+                0.6397,
+                0.4537
+              ]
+            },
+            "all": {
+              "denominator_subjects_per_seed": 60,
+              "mean_reduction": 0.3471,
+              "per_seed": [
+                0.3895,
+                0.3117,
+                0.3442,
+                0.368,
+                0.322
+              ]
+            },
+            "non_adopters": {
+              "denominator_subjects_per_seed": 30,
+              "mean_reduction": 0.147,
+              "per_seed": [
+                0.1293,
+                0.159,
+                0.16,
+                0.0963,
+                0.1903
+              ]
+            },
+            "unobserved": {
+              "denominator_subjects_per_seed": 51,
+              "mean_reduction": 0.2387,
+              "per_seed": [
+                0.2873,
+                0.1978,
+                0.2355,
+                0.2629,
+                0.2102
+              ]
+            }
+          }
+        },
+        "dispersed_multicommunity": {
+          "active_wefts_mean": 29.6,
+          "false_exclusions": 0,
+          "strata": {
+            "adopters": {
+              "denominator_subjects_per_seed": 30,
+              "mean_reduction": 0.4006,
+              "per_seed": [
+                0.2987,
+                0.4873,
+                0.26,
+                0.321,
+                0.636
+              ]
+            },
+            "all": {
+              "denominator_subjects_per_seed": 60,
+              "mean_reduction": 0.2896,
+              "per_seed": [
+                0.2617,
+                0.3388,
+                0.2092,
+                0.2403,
+                0.398
+              ]
+            },
+            "non_adopters": {
+              "denominator_subjects_per_seed": 30,
+              "mean_reduction": 0.1786,
+              "per_seed": [
+                0.2247,
+                0.1903,
+                0.1583,
+                0.1597,
+                0.16
+              ]
+            },
+            "unobserved": {
+              "denominator_subjects_per_seed": 51,
+              "mean_reduction": 0.171,
+              "per_seed": [
+                0.1369,
+                0.2298,
+                0.0761,
+                0.1127,
+                0.2996
+              ]
+            }
+          }
+        },
+        "low_obs_concentration": {
+          "active_wefts_mean": 33.2,
+          "false_exclusions": 0,
+          "strata": {
+            "adopters": {
+              "denominator_subjects_per_seed": 30,
+              "mean_reduction": 0.0,
+              "per_seed": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "all": {
+              "denominator_subjects_per_seed": 60,
+              "mean_reduction": 0.1441,
+              "per_seed": [
+                0.1453,
+                0.1435,
+                0.144,
+                0.1445,
+                0.1433
+              ]
+            },
+            "non_adopters": {
+              "denominator_subjects_per_seed": 30,
+              "mean_reduction": 0.2883,
+              "per_seed": [
+                0.2907,
+                0.287,
+                0.288,
+                0.289,
+                0.2867
+              ]
+            },
+            "unobserved": {
+              "denominator_subjects_per_seed": 51,
+              "mean_reduction": 0.0,
+              "per_seed": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "uniform": {
+          "active_wefts_mean": 29.4,
+          "false_exclusions": 0,
+          "strata": {
+            "adopters": {
+              "denominator_subjects_per_seed": 30,
+              "mean_reduction": 0.4977,
+              "per_seed": [
+                0.4743,
+                0.4513,
+                0.5787,
+                0.3823,
+                0.6017
+              ]
+            },
+            "all": {
+              "denominator_subjects_per_seed": 60,
+              "mean_reduction": 0.3158,
+              "per_seed": [
+                0.3013,
+                0.2732,
+                0.3368,
+                0.2868,
+                0.3808
+              ]
+            },
+            "non_adopters": {
+              "denominator_subjects_per_seed": 30,
+              "mean_reduction": 0.1339,
+              "per_seed": [
+                0.1283,
+                0.095,
+                0.095,
+                0.1913,
+                0.16
+              ]
+            },
+            "unobserved": {
+              "denominator_subjects_per_seed": 51,
+              "mean_reduction": 0.2018,
+              "per_seed": [
+                0.1835,
+                0.1525,
+                0.2263,
+                0.1675,
+                0.2794
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "meta": {
+    "base_suite": "run_phase4_experiments.py (Exp 1-6)",
+    "date": "2026-12-18",
+    "deterministic": true,
+    "suite": "phase4_additional_experiments_independent_verification"
+  }
+}

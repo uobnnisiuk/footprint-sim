@@ -1,0 +1,42 @@
+import FootprintWeftMath.Phase4.Phase4_A_TemporalWeftNetwork
+import FootprintWeftMath.Phase4.Phase4_B_GeneralPropagationLimits
+import FootprintWeftMath.Phase4.Phase4_C_PercolationAndLimits
+import FootprintWeftMath.Phase4.Phase4_E_WeftValueAndDesign
+import FootprintWeftMath.Phase4.Phase4_F_FaultPropagationAndResilience
+import FootprintWeftMath.Phase4.Phase4_G_PathCoreConnection
+
+-- Phase 4 Research A (2 declarations)
+#print axioms FootprintWeftMath.Phase4.TemporalWeftNetwork.cutoff_monotonicity_candidates
+#print axioms FootprintWeftMath.Phase4.TemporalWeftNetwork.counterexample_connected_network_zero_reduction
+
+-- Phase 4 Research B (5 declarations)
+#print axioms FootprintWeftMath.Phase4.GeneralPropagation.timeDiff_le_maxWindowGap
+#print axioms FootprintWeftMath.Phase4.GeneralPropagation.arbitrary_chain_propagation_sound
+#print axioms FootprintWeftMath.Phase4.GeneralPropagation.multipath_intersection_sound
+#print axioms FootprintWeftMath.Phase4.GeneralPropagation.witness_shortest_path_not_optimal_candidate_set
+#print axioms FootprintWeftMath.Phase4.GeneralPropagation.counterexample_device_separation_breaks_chain
+
+-- Phase 4 Research C & G (3 declarations)
+#print axioms FootprintWeftMath.Phase4.PercolationLimits.propagation_horizon_trivial_ball
+#print axioms FootprintWeftMath.Phase4.PercolationLimits.witness_connected_giant_component_zero_reduction
+#print axioms FootprintWeftMath.Phase4.PercolationLimits.witness_bridge_weft_multi_entity_jump
+
+-- Phase 4 Research E (2 declarations)
+#print axioms FootprintWeftMath.Phase4.WeftValue.witness_centrality_fails_to_explain_weft_value
+#print axioms FootprintWeftMath.Phase4.WeftValue.witness_superadditive_weft_pair_intersection
+
+-- Phase 4 Research F (3 declarations)
+#print axioms FootprintWeftMath.Phase4.FaultResilience.counterexample_single_fault_propagates_to_distant_target
+#print axioms FootprintWeftMath.Phase4.FaultResilience.counterexample_edge_disjoint_paths_share_cause
+#print axioms FootprintWeftMath.Phase4.FaultResilience.network_cause_disjoint_paths_sound
+
+-- Phase 4 connection formalization (stage-2 addition, 9 declarations)
+#print axioms FootprintWeftMath.Phase4.PathCoreConnection.mem_evidenceCauses
+#print axioms FootprintWeftMath.Phase4.PathCoreConnection.cause_of_origin_mem
+#print axioms FootprintWeftMath.Phase4.PathCoreConnection.evidenceCauses_mono
+#print axioms FootprintWeftMath.Phase4.PathCoreConnection.pairwiseCoreCauseDisjoint_iff_evidenceCauses
+#print axioms FootprintWeftMath.Phase4.PathCoreConnection.counterexample_truncated_cores_fake_disjointness
+#print axioms FootprintWeftMath.Phase4.PathCoreConnection.path_cores_connection_accepted
+#print axioms FootprintWeftMath.Phase4.PathCoreConnection.path_cores_connection_sound
+#print axioms FootprintWeftMath.Phase4.PathCoreConnection.counterexample_device_separation_breaks_chain_strengthened
+#print axioms FootprintWeftMath.Phase4.PathCoreConnection.witness_bridge_weft_multi_entity_jump_strengthened
